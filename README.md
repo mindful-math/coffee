@@ -1,5 +1,9 @@
 # Coffee Economics
 
+<img width="1261" height="737" alt="Screenshot 2026-01-25 at 12 07 49 PM" src="https://github.com/user-attachments/assets/c8e51114-1150-4b76-80ed-4379a8824bca" />
+<img width="1284" height="475" alt="Screenshot 2026-01-25 at 12 09 03 PM" src="https://github.com/user-attachments/assets/5557d8f1-c761-43ea-bc68-1fe61cf62598" />
+
+
 caveat: This only works for roasters using shopify. If you have one you like w/o shopify, then you have to work out how exactly you need to parse the products and metadata associated w/ them. Also just use groq if you want to parse the variety, origin, etc... other rate limits are too low I think
 
 Goal is to layout what each roaster charges because I'm banking too much on top results from Google/Reddit - have to put SEO aside and figure out if everyone's being honest or not and who's offering what. Don't judge code - I just practiced my flawless PM skills by asking Gemini to do the work for me :). I was actually taken aback by the variance amongst roasters. I don't want to call any out in particular but take a look yourself... A lot do not get parsed actually. This is a work in progress - perhaps I go the newsletter LLM parsing route or just make a spreadsheet myself and internalize forever.
