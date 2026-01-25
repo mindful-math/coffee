@@ -4,10 +4,10 @@ import json
 import time
 from bs4 import BeautifulSoup
 from datetime import datetime
+from urllib.parse import urlparse
+import os
 
 # --- CONFIGURATION ---
-# Add your roasters here. 
-# 'type': 'shopify' is the easy path. 'type': 'custom' requires you to write code in the function below.
 ROASTER_LIST = [
     {'name': 'Onyx', 'url': 'https://onyxcoffeelab.com/collections/coffee', 'type': 'shopify'},
     {'name': 'Sey', 'url': 'https://www.seycoffee.com/collections/coffee', 'type': 'shopify'},
@@ -20,77 +20,139 @@ ROASTER_LIST = [
     {'name': 'Brandywine', 'url': 'https://www.brandywinecoffeeroasters.com/collections/all-coffee-1', 'type': 'shopify'},
     {'name': 'Colorfull', 'url': 'https://colorfullcoffee.com/collections/all', 'type': 'shopify'},
     {'name': 'Traffic', 'url': 'https://www.trafficcoffee.com/collections/coffee', 'type': 'shopify'}
-    # Example of a non-Shopify site you'd need to manually code:
-    # {'name': 'Blue Bottle', 'url': 'https://bluebottlecoffee.com', 'type': 'custom_bluebottle'}, 
 ]
 
-USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+
+def get_base_url(url):
+    """Extract base URL (scheme + netloc) from a full URL."""
+    parsed = urlparse(url)
+    return f"{parsed.scheme}://{parsed.netloc}"
 
 def scrape_shopify(roaster):
     """
-    Scrapes a standard Shopify site using the hidden /products.json endpoint.
-    This avoids complex HTML parsing for many sites.
+    Scrapes a standard Shopify site using the /products.json endpoint.
+    Handles pagination to get all products.
     """
-    products_url = f"{roaster['url']}/products.json?limit=250"
-    print(f"Scraping {roaster['name']} via API...")
+    base_url = get_base_url(roaster['url'])
+    extracted_beans = []
+    page = 1
     
-    try:
-        r = requests.get(products_url, headers={'User-Agent': USER_AGENT}, timeout=10)
-        if r.status_code != 200:
-            print(f"Failed to fetch {roaster['name']}")
-            return []
+    print(f"\n{'='*60}")
+    print(f"Scraping {roaster['name']}...")
+    print(f"{'='*60}")
+    
+    while True:
+        products_url = f"{base_url}/products.json?limit=250&page={page}"
+        print(f"  Fetching page {page}: {products_url}")
+        
+        try:
+            r = requests.get(products_url, headers={'User-Agent': USER_AGENT}, timeout=15)
             
-        data = r.json()
-        extracted_beans = []
-
-        for product in data.get('products', []):
-            # FILTER: We only want coffee beans, not merch/subscriptions
-            # This keyword check is basic; you might need to tune it per roaster.
-            title = product.get('title', '').lower()
-            product_type = product.get('product_type', '').lower()
-            tags = [t.lower() for t in product.get('tags', [])]
-            
-            # Skip if it looks like merch, subscription, or instant coffee
-            if 'subscription' in title or 'merch' in product_type or 'instant' in title:
-                continue
+            if r.status_code != 200:
+                print(f"  ⚠️  Status {r.status_code} for {roaster['name']} (page {page})")
+                break
                 
-            # Attempt to extract fields
-            # Note: "Notes", "Process", and "Variety" are often buried in the HTML body_html
-            # or tags. This requires text parsing.
+            data = r.json()
+            products = data.get('products', [])
             
-            body_html = product.get('body_html', '') or ''
-            soup = BeautifulSoup(body_html, 'html.parser')
-            text_description = soup.get_text(separator=' ', strip=True)
+            if not products:
+                print(f"  ✓ No more products on page {page}")
+                break
+            
+            print(f"  → Found {len(products)} products on page {page}")
 
-            # Get Variant Price (taking the first variant usually)
-            variants = product.get('variants', [])
-            if not variants:
-                continue
+            for product in products:
+                # FILTER: We only want coffee beans, not merch/subscriptions
+                title = product.get('title', '').lower()
+                product_type = product.get('product_type', '').lower()
                 
-            price_str = variants[0].get('price', '0')
-            weight_grams = variants[0].get('grams', 0)
-            
-            price = float(price_str)
-            price_per_gram = round(price / weight_grams, 4) if weight_grams > 0 else 0
+                # Skip unwanted items
+                skip_keywords = ['subscription', 'instant', 'gift card', 'merch', 'apparel', 
+                                'mug', 'cup', 'brewer', 'grinder', 'equipment', 'accessory']
+                
+                if any(keyword in title for keyword in skip_keywords):
+                    continue
+                if any(keyword in product_type for keyword in ['subscription', 'merchandise', 
+                                                                'gift', 'apparel', 'equipment']):
+                    continue
+                    
+                # Get variants
+                variants = product.get('variants', [])
+                if not variants:
+                    continue
+                
+                # Try to find an available variant, otherwise use first
+                available_variants = [v for v in variants if v.get('available', False)]
+                variant = available_variants[0] if available_variants else variants[0]
+                
+                # Extract price and weight
+                try:
+                    price_str = variant.get('price', '0')
+                    price = float(price_str)
+                except (ValueError, TypeError):
+                    print(f"    ⚠️  Invalid price for {product.get('title')}: {price_str}")
+                    continue
+                
+                weight_grams = variant.get('grams', 0)
+                if weight_grams == 0:
+                    # Try to extract from title (e.g., "Coffee Name - 12oz")
+                    import re
+                    title_text = product.get('title', '')
+                    
+                    # Look for weight patterns
+                    oz_match = re.search(r'(\d+\.?\d*)\s*oz', title_text, re.IGNORECASE)
+                    g_match = re.search(r'(\d+)\s*g', title_text, re.IGNORECASE)
+                    
+                    if oz_match:
+                        weight_grams = float(oz_match.group(1)) * 28.3495
+                    elif g_match:
+                        weight_grams = float(g_match.group(1))
+                
+                price_per_gram = round(price / weight_grams, 4) if weight_grams > 0 else 0
 
-            bean = {
-                'Roaster': roaster['name'],
-                'Bean Name': product.get('title'),
-                'Price ($)': price,
-                'Weight (g)': weight_grams,
-                'Price/Gram': price_per_gram,
-                'URL': f"{roaster['url']}/products/{product.get('handle')}",
-                'Description_Snippet': text_description[:200] # Save snippet to manually check notes later
-            }
-            extracted_beans.append(bean)
-            
-        return extracted_beans
+                # Extract description
+                body_html = product.get('body_html', '') or ''
+                soup = BeautifulSoup(body_html, 'html.parser')
+                text_description = soup.get_text(separator=' ', strip=True)
 
-    except Exception as e:
-        print(f"Error scraping {roaster['name']}: {e}")
-        return []
+                bean = {
+                    'Roaster': roaster['name'],
+                    'Bean Name': product.get('title'),
+                    'Price ($)': price,
+                    'Weight (g)': round(weight_grams, 2),
+                    'Price/Gram': price_per_gram,
+                    'Available': variant.get('available', False),
+                    'URL': f"{base_url}/products/{product.get('handle')}",
+                    'Description_Snippet': text_description[:200]
+                }
+                extracted_beans.append(bean)
+            
+            # Move to next page
+            page += 1
+            time.sleep(1)  # Be polite between pages
+            
+        except requests.exceptions.Timeout:
+            print(f"  ⚠️  Timeout for {roaster['name']} on page {page}")
+            break
+        except requests.exceptions.RequestException as e:
+            print(f"  ❌ Network error for {roaster['name']}: {e}")
+            break
+        except json.JSONDecodeError as e:
+            print(f"  ❌ JSON error for {roaster['name']}: {e}")
+            break
+        except Exception as e:
+            print(f"  ❌ Unexpected error for {roaster['name']}: {e}")
+            break
+    
+    print(f"  ✓ Extracted {len(extracted_beans)} coffee beans from {roaster['name']}")
+    return extracted_beans
 
 def run_scraper():
+    print("\n" + "="*60)
+    print("COFFEE ROASTER SCRAPER")
+    print("="*60)
+    
     all_data = []
     
     for roaster in ROASTER_LIST:
@@ -107,15 +169,27 @@ def run_scraper():
     # Save to CSV
     df = pd.DataFrame(all_data)
     
-    # Simple data cleaning (optional)
     if not df.empty:
+        # Sort and save
         df = df.sort_values(by=['Roaster', 'Price/Gram'])
-        timestamp = datetime.now().strftime("%Y%m%d")
+        
+        # Create data directory if it doesn't exist
+        os.makedirs('data', exist_ok=True)
+        
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         filename = f'data/raw_data_{timestamp}.csv'
         df.to_csv(filename, index=False)
-        print(f"Success! Scraped {len(df)} beans. Saved to {filename}")
+        
+        print("\n" + "="*60)
+        print("SCRAPING COMPLETE")
+        print("="*60)
+        print(f"Total beans scraped: {len(df)}")
+        print(f"Saved to: {filename}")
+        print("\nBreakdown by roaster:")
+        print(df.groupby('Roaster').size().to_string())
+        print("="*60)
     else:
-        print("No data found.")
+        print("\n⚠️  No data found.")
 
 if __name__ == "__main__":
     run_scraper()
