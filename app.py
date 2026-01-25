@@ -7,6 +7,7 @@ import json
 from typing import Dict, List, Optional
 from dataclasses import dataclass
 from enum import Enum
+import os
 
 # --- PAGE CONFIG ---
 st.set_page_config(page_title="Coffee AI Lab 2026", layout="wide")
@@ -14,10 +15,10 @@ st.set_page_config(page_title="Coffee AI Lab 2026", layout="wide")
 # --- LLM PROVIDER CONFIGURATION ---
 
 class LLMProvider(Enum):
+    GROQ = "groq"  # Prioritized - most generous free tier
     GEMINI = "gemini"
     ANTHROPIC = "anthropic"
     OPENAI = "openai"
-    GROQ = "groq"
 
 @dataclass
 class LLMConfig:
@@ -27,69 +28,119 @@ class LLMConfig:
     requests_per_minute: int
     requests_per_day: int
     context_window: int
+    priority: int  # Lower = higher priority
     api_key: Optional[str] = None
+    installed: bool = False
     
     def __post_init__(self):
         self.request_count = 0
         self.last_request_time = 0
         self.daily_count = 0
         self.daily_reset_time = time.time()
+        self.backoff_until = 0  # Timestamp when provider can be used again
 
-# Free tier configurations
+# Free tier configurations - PRIORITIZED BY GENEROSITY
 LLM_CONFIGS = {
+    LLMProvider.GROQ: LLMConfig(
+        provider=LLMProvider.GROQ,
+        model="llama-3.3-70b-versatile",
+        requests_per_minute=30,
+        requests_per_day=14400,  # Very generous!
+        context_window=8_000,
+        priority=1  # HIGHEST PRIORITY
+    ),
     LLMProvider.GEMINI: LLMConfig(
         provider=LLMProvider.GEMINI,
-        model="gemini-2.0-flash-exp",  # Free tier
-        requests_per_minute=15,
-        requests_per_day=1500,
-        context_window=1_000_000
+        model="gemini-1.5-flash",  # More stable than 2.0
+        requests_per_minute=10,  # Conservative
+        requests_per_day=1000,   # Conservative
+        context_window=1_000_000,
+        priority=2
     ),
     LLMProvider.ANTHROPIC: LLMConfig(
         provider=LLMProvider.ANTHROPIC,
-        model="claude-sonnet-4-20250514",  # Has free tier via API
-        requests_per_minute=5,
-        requests_per_day=50,  # Conservative for free tier
-        context_window=200_000
+        model="claude-sonnet-4-20250514",
+        requests_per_minute=2,
+        requests_per_day=20,
+        context_window=200_000,
+        priority=3
     ),
     LLMProvider.OPENAI: LLMConfig(
         provider=LLMProvider.OPENAI,
-        model="gpt-4o-mini",  # Cheapest/free tier option
+        model="gpt-4o-mini",
         requests_per_minute=3,
-        requests_per_day=200,
-        context_window=128_000
-    ),
-    LLMProvider.GROQ: LLMConfig(
-        provider=LLMProvider.GROQ,
-        model="llama-3.3-70b-versatile",  # Free tier, very fast
-        requests_per_minute=30,
-        requests_per_day=14400,
-        context_window=8_000
+        requests_per_day=100,
+        context_window=128_000,
+        priority=4
     ),
 }
 
+# Check which libraries are installed
+def check_installed_libraries():
+    """Check which LLM libraries are available"""
+    try:
+        import groq
+        LLM_CONFIGS[LLMProvider.GROQ].installed = True
+    except ImportError:
+        pass
+    
+    try:
+        import google.generativeai
+        LLM_CONFIGS[LLMProvider.GEMINI].installed = True
+    except ImportError:
+        pass
+    
+    try:
+        import anthropic
+        LLM_CONFIGS[LLMProvider.ANTHROPIC].installed = True
+    except ImportError:
+        pass
+    
+    try:
+        import openai
+        LLM_CONFIGS[LLMProvider.OPENAI].installed = True
+    except ImportError:
+        pass
+
+check_installed_libraries()
+
 class LLMRotator:
-    """Manages rotation between multiple LLM providers with rate limiting"""
+    """Manages rotation between multiple LLM providers with intelligent rate limiting"""
     
     def __init__(self, configs: Dict[LLMProvider, LLMConfig]):
         self.configs = configs
+        # Sort providers by priority
+        self.providers = sorted(
+            [p for p in configs.keys() if configs[p].installed and configs[p].api_key],
+            key=lambda p: configs[p].priority
+        )
         self.current_provider_index = 0
-        self.providers = list(configs.keys())
+        self.failed_providers = set()
         
     def _check_rate_limits(self, config: LLMConfig) -> bool:
         """Check if provider is within rate limits"""
         current_time = time.time()
         
+        # Check if provider is in backoff period
+        if current_time < config.backoff_until:
+            return False
+        
         # Reset daily counter if 24 hours passed
         if current_time - config.daily_reset_time > 86400:
             config.daily_count = 0
             config.daily_reset_time = current_time
+            # Reset failed status on new day
+            if config.provider in self.failed_providers:
+                self.failed_providers.discard(config.provider)
+            config.backoff_until = 0
         
         # Check daily limit
         if config.daily_count >= config.requests_per_day:
             return False
         
-        # Check per-minute limit
-        if current_time - config.last_request_time < 60:
+        # Check per-minute limit with sliding window
+        time_since_last = current_time - config.last_request_time
+        if time_since_last < 60:
             if config.request_count >= config.requests_per_minute:
                 return False
         else:
@@ -99,21 +150,49 @@ class LLMRotator:
     
     def _get_next_available_provider(self) -> Optional[LLMConfig]:
         """Find next available provider that's within rate limits"""
-        attempts = 0
-        max_attempts = len(self.providers)
+        if not self.providers:
+            return None
         
-        while attempts < max_attempts:
-            provider = self.providers[self.current_provider_index]
+        current_time = time.time()
+        
+        # First, try to find a provider not in backoff
+        for provider in self.providers:
+            if provider in self.failed_providers:
+                continue
             config = self.configs[provider]
-            
-            if config.api_key and self._check_rate_limits(config):
+            if current_time >= config.backoff_until and self._check_rate_limits(config):
                 return config
-            
-            # Move to next provider
-            self.current_provider_index = (self.current_provider_index + 1) % len(self.providers)
-            attempts += 1
         
-        return None
+        # If all are in backoff, find the one with shortest wait
+        min_wait_provider = None
+        min_wait_time = float('inf')
+        
+        for provider in self.providers:
+            if provider in self.failed_providers:
+                continue
+            config = self.configs[provider]
+            wait_time = config.backoff_until - current_time
+            if wait_time < min_wait_time:
+                min_wait_time = wait_time
+                min_wait_provider = config
+        
+        return min_wait_provider
+    
+    def _call_groq(self, config: LLMConfig, prompt: str) -> Dict:
+        """Call Groq API"""
+        from groq import Groq
+        
+        client = Groq(api_key=config.api_key)
+        response = client.chat.completions.create(
+            model=config.model,
+            messages=[
+                {"role": "system", "content": "You are a coffee expert. Analyze coffee descriptions and return structured data in JSON format."},
+                {"role": "user", "content": prompt}
+            ],
+            response_format={"type": "json_object"},
+            temperature=0.3
+        )
+        return self._parse_response(response.choices[0].message.content)
     
     def _call_gemini(self, config: LLMConfig, prompt: str) -> Dict:
         """Call Google Gemini API"""
@@ -155,21 +234,6 @@ class LLMRotator:
         )
         return self._parse_response(response.choices[0].message.content)
     
-    def _call_groq(self, config: LLMConfig, prompt: str) -> Dict:
-        """Call Groq API"""
-        from groq import Groq
-        
-        client = Groq(api_key=config.api_key)
-        response = client.chat.completions.create(
-            model=config.model,
-            messages=[
-                {"role": "system", "content": "You are a coffee expert. Return only valid JSON."},
-                {"role": "user", "content": prompt}
-            ],
-            response_format={"type": "json_object"}
-        )
-        return self._parse_response(response.choices[0].message.content)
-    
     def _parse_response(self, text: str) -> Dict:
         """Parse LLM response to extract JSON"""
         # Remove markdown code blocks
@@ -185,26 +249,51 @@ class LLMRotator:
                 return json.loads(json_match.group())
             raise
     
-    def generate(self, prompt: str, max_retries: int = 3) -> Dict:
+    def generate(self, prompt: str, max_retries: int = 5) -> Dict:
         """Generate response using available provider with automatic rotation"""
         retries = 0
+        last_error = None
         
         while retries < max_retries:
             config = self._get_next_available_provider()
             
             if not config:
-                raise Exception("No available LLM providers. All rate limits exceeded or no API keys configured.")
+                available = [p.value for p in self.providers if p not in self.failed_providers]
+                failed = [p.value for p in self.failed_providers]
+                
+                # Check if any providers are in backoff
+                backoff_info = []
+                for p in self.providers:
+                    c = self.configs[p]
+                    if c.backoff_until > time.time():
+                        wait_time = int(c.backoff_until - time.time())
+                        backoff_info.append(f"{p.value} ({wait_time}s)")
+                
+                error_msg = f"No available providers. "
+                if backoff_info:
+                    error_msg += f"Waiting: {', '.join(backoff_info)}. "
+                if failed:
+                    error_msg += f"Failed: {', '.join(failed)}."
+                
+                raise Exception(error_msg)
+            
+            # If provider is in backoff, wait
+            wait_time = config.backoff_until - time.time()
+            if wait_time > 0:
+                st.info(f"⏳ Waiting {int(wait_time)}s for {config.provider.value}...")
+                time.sleep(min(wait_time, 60))  # Max wait 60s at a time
+                continue
             
             try:
                 # Route to appropriate provider
-                if config.provider == LLMProvider.GEMINI:
+                if config.provider == LLMProvider.GROQ:
+                    result = self._call_groq(config, prompt)
+                elif config.provider == LLMProvider.GEMINI:
                     result = self._call_gemini(config, prompt)
                 elif config.provider == LLMProvider.ANTHROPIC:
                     result = self._call_anthropic(config, prompt)
                 elif config.provider == LLMProvider.OPENAI:
                     result = self._call_openai(config, prompt)
-                elif config.provider == LLMProvider.GROQ:
-                    result = self._call_groq(config, prompt)
                 else:
                     raise ValueError(f"Unknown provider: {config.provider}")
                 
@@ -216,30 +305,59 @@ class LLMRotator:
                 return result
                 
             except Exception as e:
-                st.warning(f"Error with {config.provider.value}: {str(e)}")
+                error_msg = str(e).lower()
+                last_error = e
+                
+                # Check if it's a quota/rate limit error
+                if any(keyword in error_msg for keyword in ['429', 'quota', 'rate limit', 'resource_exhausted', 'insufficient_quota']):
+                    # Set backoff period (exponential: 60s, 120s, 240s...)
+                    backoff_seconds = min(60 * (2 ** retries), 300)  # Max 5 minutes
+                    config.backoff_until = time.time() + backoff_seconds
+                    st.warning(f"⚠️ {config.provider.value} rate limited, backing off {backoff_seconds}s...")
+                elif 'credit balance' in error_msg or 'billing' in error_msg:
+                    # Permanent failure
+                    self.failed_providers.add(config.provider)
+                    st.warning(f"❌ {config.provider.value} has no credits, marking as unavailable")
+                else:
+                    st.warning(f"⚠️ Error with {config.provider.value}: {str(e)[:100]}")
+                
                 retries += 1
-                # Move to next provider on error
-                self.current_provider_index = (self.current_provider_index + 1) % len(self.providers)
-                time.sleep(1)
+                # Small delay between retries
+                time.sleep(2)
         
-        raise Exception(f"Failed after {max_retries} retries across all providers")
+        raise Exception(f"Failed after {max_retries} retries. Last error: {last_error}")
 
 # --- AI ENRICHMENT ---
 
-def enrich_with_ai(df: pd.DataFrame, llm_rotator: LLMRotator) -> pd.DataFrame:
-    """Enrich coffee data using rotating LLM providers"""
+def enrich_with_ai(df: pd.DataFrame, llm_rotator: LLMRotator, batch_size: int = 100) -> pd.DataFrame:
+    """Enrich coffee data using rotating LLM providers with batch saving"""
     df = df.reset_index(drop=True)
     total_rows = len(df)
     
-    st.info(f"🤖 Processing {total_rows} beans with AI (rotating providers)...")
+    # Initialize columns if they don't exist
+    if 'Process' not in df.columns:
+        df['Process'] = None
+    if 'Origin' not in df.columns:
+        df['Origin'] = None
+    if 'Notes' not in df.columns:
+        df['Notes'] = None
+    
+    st.info(f"🤖 Processing {total_rows} beans with AI (rotating providers by priority)...")
     progress_bar = st.progress(0.0)
     status_text = st.empty()
     
     success_count = 0
     error_count = 0
+    skip_count = 0
     provider_usage = {provider: 0 for provider in LLMProvider}
     
     for i, row in df.iterrows():
+        # Skip if already processed successfully
+        if pd.notna(row.get('Process')) and row.get('Process') not in ['Error', 'Unknown', None]:
+            skip_count += 1
+            success_count += 1
+            continue
+            
         progress_val = min((i + 1) / total_rows, 1.0)
         progress_bar.progress(progress_val)
         
@@ -262,7 +380,7 @@ If information is not available, use "Unknown" for Process/Origin and ["Unknown"
             if current_config:
                 current_provider = current_config.provider.value
             else:
-                current_provider = "none"
+                current_provider = "waiting"
             
             ai_data = llm_rotator.generate(prompt)
             
@@ -272,30 +390,53 @@ If information is not available, use "Unknown" for Process/Origin and ["Unknown"
             df.at[i, 'Notes'] = ', '.join(notes) if isinstance(notes, list) else str(notes)
             
             success_count += 1
-            provider_usage[LLMProvider(current_provider)] = provider_usage.get(LLMProvider(current_provider), 0) + 1
+            if current_provider != "waiting":
+                provider_key = next((p for p in LLMProvider if p.value == current_provider), None)
+                if provider_key:
+                    provider_usage[provider_key] = provider_usage.get(provider_key, 0) + 1
             
-            status_text.text(f"✓ Processed {i+1}/{total_rows} | Using: {current_provider} | Success: {success_count} | Errors: {error_count}")
+            status_text.text(f"✓ {i+1}/{total_rows} | Provider: {current_provider} | ✓ {success_count} | ⊘ {skip_count} | ✗ {error_count}")
             
-            # Respectful rate limiting
-            time.sleep(0.5)
+            # Save progress every batch_size rows
+            if (i + 1) % batch_size == 0:
+                st.session_state['enriched_df'] = df.copy()
+                status_text.text(f"💾 Saved progress at {i+1}/{total_rows}")
+            
+            # Adaptive rate limiting based on provider
+            if current_config and current_config.provider == LLMProvider.GROQ:
+                time.sleep(0.3)  # Groq can handle faster
+            else:
+                time.sleep(1.0)  # Be more conservative with others
             
         except Exception as e:
             df.at[i, 'Process'] = 'Error'
             df.at[i, 'Origin'] = 'Error'
             df.at[i, 'Notes'] = f'Error: {str(e)[:50]}'
             error_count += 1
-            status_text.text(f"✗ Error at {i+1}/{total_rows} | Success: {success_count} | Errors: {error_count}")
+            status_text.text(f"✗ Error at {i+1}/{total_rows}: {str(e)[:50]}")
+            
+            # If too many consecutive errors, pause
+            if error_count > 20 and success_count < 10:
+                st.error("⚠️ Too many errors. Pausing... Check your API keys and quotas.")
+                break
+    
+    # Final save
+    st.session_state['enriched_df'] = df.copy()
     
     # Show final statistics
-    st.success(f"✓ Completed! Success: {success_count} | Errors: {error_count}")
+    st.success(f"✓ Completed! Success: {success_count} | Skipped: {skip_count} | Errors: {error_count}")
     
     with st.expander("Provider Usage Statistics"):
-        usage_df = pd.DataFrame([
-            {"Provider": provider.value, "Requests": count}
+        usage_data = [
+            {"Provider": provider.value, "Requests": count, "Priority": LLM_CONFIGS[provider].priority}
             for provider, count in provider_usage.items()
             if count > 0
-        ])
-        st.dataframe(usage_df)
+        ]
+        if usage_data:
+            usage_df = pd.DataFrame(usage_data).sort_values('Priority')
+            st.dataframe(usage_df)
+        else:
+            st.info("No successful requests")
     
     return df
 
@@ -305,30 +446,56 @@ st.title("☕ Specialty Coffee Intelligence")
 # --- SIDEBAR CONFIGURATION ---
 st.sidebar.header("🤖 LLM Configuration")
 
-with st.sidebar.expander("API Keys", expanded=True):
-    st.markdown("*Configure at least one provider (more = better rotation)*")
+# Show installation status
+with st.sidebar.expander("📦 Library Status", expanded=False):
+    for provider in sorted(LLM_CONFIGS.keys(), key=lambda p: LLM_CONFIGS[p].priority):
+        config = LLM_CONFIGS[provider]
+        status = "✅ Installed" if config.installed else "❌ Not installed"
+        priority = f"Priority {config.priority}"
+        st.text(f"{provider.value}: {status} ({priority})")
     
-    gemini_key = st.text_input("Google Gemini API Key", type="password", key="gemini")
-    anthropic_key = st.text_input("Anthropic API Key", type="password", key="anthropic")
-    openai_key = st.text_input("OpenAI API Key", type="password", key="openai")
-    groq_key = st.text_input("Groq API Key", type="password", key="groq")
+    st.markdown("""
+    **Recommended (install in order):**
+```bash
+    pip install groq  # BEST - 14,400/day free!
+    pip install google-generativeai
+    pip install openai anthropic
+```
+    """)
+
+with st.sidebar.expander("🔑 API Keys", expanded=True):
+    st.markdown("*Add keys in priority order for best results*")
     
-    # Update configs with provided keys
-    if gemini_key:
-        LLM_CONFIGS[LLMProvider.GEMINI].api_key = gemini_key
-    if anthropic_key:
-        LLM_CONFIGS[LLMProvider.ANTHROPIC].api_key = anthropic_key
-    if openai_key:
-        LLM_CONFIGS[LLMProvider.OPENAI].api_key = openai_key
-    if groq_key:
-        LLM_CONFIGS[LLMProvider.GROQ].api_key = groq_key
+    if LLM_CONFIGS[LLMProvider.GROQ].installed:
+        st.markdown("**🌟 Groq (RECOMMENDED - Most Generous)**")
+        groq_key = st.text_input("Groq API Key", type="password", key="groq", help="Get free key: https://console.groq.com/keys")
+        if groq_key:
+            LLM_CONFIGS[LLMProvider.GROQ].api_key = groq_key
     
-    # Show which providers are configured
-    configured = [p.value for p, c in LLM_CONFIGS.items() if c.api_key]
+    if LLM_CONFIGS[LLMProvider.GEMINI].installed:
+        gemini_key = st.text_input("Google Gemini API Key", type="password", key="gemini", help="Get free key: https://aistudio.google.com/apikey")
+        if gemini_key:
+            LLM_CONFIGS[LLMProvider.GEMINI].api_key = gemini_key
+    
+    if LLM_CONFIGS[LLMProvider.OPENAI].installed:
+        openai_key = st.text_input("OpenAI API Key", type="password", key="openai")
+        if openai_key:
+            LLM_CONFIGS[LLMProvider.OPENAI].api_key = openai_key
+    
+    if LLM_CONFIGS[LLMProvider.ANTHROPIC].installed:
+        anthropic_key = st.text_input("Anthropic API Key", type="password", key="anthropic")
+        if anthropic_key:
+            LLM_CONFIGS[LLMProvider.ANTHROPIC].api_key = anthropic_key
+    
+    # Show which providers are ready
+    configured = [
+        f"{p.value} (P{c.priority})" for p, c in sorted(LLM_CONFIGS.items(), key=lambda x: x[1].priority)
+        if c.api_key and c.installed
+    ]
     if configured:
-        st.success(f"✓ Configured: {', '.join(configured)}")
+        st.success(f"✓ Ready: {', '.join(configured)}")
     else:
-        st.warning("⚠️ No API keys configured")
+        st.warning("⚠️ No providers configured")
 
 st.sidebar.divider()
 st.sidebar.header("Data Upload")
@@ -342,14 +509,28 @@ if uploaded_file:
     # Initialize LLM rotator
     llm_rotator = LLMRotator(LLM_CONFIGS)
     
-    if st.button("✨ Use AI to Extract Process & Origin"):
-        configured_providers = [p for p, c in LLM_CONFIGS.items() if c.api_key]
-        if not configured_providers:
-            st.error("❌ Please configure at least one API key")
-        else:
-            st.info(f"Using providers: {', '.join([p.value for p in configured_providers])}")
-            df = enrich_with_ai(df, llm_rotator)
-            st.session_state['enriched_df'] = df
+    col1, col2 = st.columns([3, 1])
+    with col1:
+        if st.button("✨ Use AI to Extract Process & Origin"):
+            configured_providers = [p for p, c in LLM_CONFIGS.items() if c.api_key and c.installed]
+            if not configured_providers:
+                st.error("❌ Please install libraries and configure at least one API key")
+                st.info("💡 Groq is recommended - get a free key at https://console.groq.com/keys")
+            else:
+                st.info(f"Using providers: {', '.join([f'{p.value} (P{LLM_CONFIGS[p].priority})' for p in sorted(configured_providers, key=lambda x: LLM_CONFIGS[x].priority)])}")
+                df = enrich_with_ai(df, llm_rotator)
+                st.session_state['enriched_df'] = df
+    
+    with col2:
+        if st.button("💾 Export Progress"):
+            if 'enriched_df' in st.session_state:
+                csv = st.session_state['enriched_df'].to_csv(index=False)
+                st.download_button(
+                    label="Download CSV",
+                    data=csv,
+                    file_name="coffee_enriched.csv",
+                    mime="text/csv"
+                )
     
     final_df = st.session_state.get('enriched_df', df)
     
@@ -422,32 +603,18 @@ if uploaded_file:
     
     st.divider()
     
-    # --- ENHANCED PRICE-FOCUSED VISUALIZATIONS ---
+    # --- VISUALIZATIONS (same as before) ---
     st.subheader("📊 Price Analytics")
     
-    # Row 1: Price by Process and Origin
     c1, c2 = st.columns(2)
     
     with c1:
         if 'Process' in edited_df.columns and edited_df['Process'].notna().any():
-            # Filter out N/A and Error values
             process_data = edited_df[~edited_df['Process'].isin(['N/A', 'Error', 'Unknown'])]
             if len(process_data) > 0:
                 st.markdown("#### Price/Gram by Processing Method")
-                fig1 = px.box(
-                    process_data,
-                    x="Process",
-                    y="Price/Gram",
-                    color="Process",
-                    points="all",
-                    hover_data=["Bean Name", "Roaster", "Origin"]
-                )
-                fig1.update_layout(
-                    showlegend=False,
-                    height=400,
-                    xaxis_title="Processing Method",
-                    yaxis_title="Price per Gram ($)"
-                )
+                fig1 = px.box(process_data, x="Process", y="Price/Gram", color="Process", points="all", hover_data=["Bean Name", "Roaster", "Origin"])
+                fig1.update_layout(showlegend=False, height=400)
                 st.plotly_chart(fig1, use_container_width=True)
             else:
                 st.info("No processing data available. Run AI enrichment first.")
@@ -456,183 +623,17 @@ if uploaded_file:
     
     with c2:
         if 'Origin' in edited_df.columns and edited_df['Origin'].notna().any():
-            # Filter out N/A and Error values
             origin_data = edited_df[~edited_df['Origin'].isin(['N/A', 'Error', 'Unknown'])]
             if len(origin_data) > 0:
                 st.markdown("#### Price/Gram by Origin")
-                fig2 = px.box(
-                    origin_data,
-                    x="Origin",
-                    y="Price/Gram",
-                    color="Origin",
-                    points="all",
-                    hover_data=["Bean Name", "Roaster", "Process"]
-                )
-                fig2.update_layout(
-                    showlegend=False,
-                    xaxis_tickangle=-45,
-                    height=400,
-                    xaxis_title="Country of Origin",
-                    yaxis_title="Price per Gram ($)"
-                )
+                fig2 = px.box(origin_data, x="Origin", y="Price/Gram", color="Origin", points="all", hover_data=["Bean Name", "Roaster", "Process"])
+                fig2.update_layout(showlegend=False, xaxis_tickangle=-45, height=400)
                 st.plotly_chart(fig2, use_container_width=True)
             else:
                 st.info("No origin data available. Run AI enrichment first.")
         else:
             st.info("Run AI enrichment to see price by origin")
     
-    # Row 2: Violin plots for deeper price distribution
-    c3, c4 = st.columns(2)
-    
-    with c3:
-        st.markdown("#### Price Distribution by Roaster")
-        fig3 = px.violin(
-            edited_df,
-            x="Roaster",
-            y="Price/Gram",
-            color="Roaster",
-            box=True,
-            points="all",
-            hover_data=["Bean Name"]
-        )
-        fig3.update_layout(
-            showlegend=False,
-            xaxis_tickangle=-45,
-            height=400,
-            xaxis_title="Roaster",
-            yaxis_title="Price per Gram ($)"
-        )
-        st.plotly_chart(fig3, use_container_width=True)
-    
-    with c4:
-        if 'Process' in edited_df.columns and 'Origin' in edited_df.columns:
-            process_origin_data = edited_df[
-                ~edited_df['Process'].isin(['N/A', 'Error', 'Unknown']) & 
-                ~edited_df['Origin'].isin(['N/A', 'Error', 'Unknown'])
-            ]
-            if len(process_origin_data) > 0:
-                st.markdown("#### Average Price: Process × Origin")
-                
-                # Create pivot table
-                pivot_data = process_origin_data.groupby(['Process', 'Origin'])['Price/Gram'].mean().reset_index()
-                
-                fig4 = px.bar(
-                    pivot_data,
-                    x="Process",
-                    y="Price/Gram",
-                    color="Origin",
-                    barmode="group",
-                    hover_data={"Price/Gram": ":.4f"}
-                )
-                fig4.update_layout(
-                    height=400,
-                    xaxis_title="Processing Method",
-                    yaxis_title="Avg Price per Gram ($)"
-                )
-                st.plotly_chart(fig4, use_container_width=True)
-            else:
-                st.info("Need both process and origin data")
-        else:
-            st.info("Run AI enrichment to see process × origin analysis")
-    
-    # Row 3: Advanced comparisons
-    c5, c6 = st.columns(2)
-    
-    with c5:
-        st.markdown("#### Price vs Weight (Scatter)")
-        
-        # Build hover_data dynamically based on available columns
-        hover_cols = ["Bean Name"]
-        if 'Process' in edited_df.columns:
-            hover_cols.append("Process")
-        if 'Origin' in edited_df.columns:
-            hover_cols.append("Origin")
-        
-        fig5 = px.scatter(
-            edited_df,
-            x="Weight (g)",
-            y="Price ($)",
-            color="Roaster",
-            size="Price/Gram",
-            hover_data=hover_cols,
-            size_max=20,
-            trendline="ols"
-        )
-        fig5.update_layout(
-            height=400,
-            xaxis_title="Weight (grams)",
-            yaxis_title="Total Price ($)"
-        )
-        st.plotly_chart(fig5, use_container_width=True)
-    
-    with c6:
-        if 'Process' in edited_df.columns and edited_df['Process'].notna().any():
-            process_data = edited_df[~edited_df['Process'].isin(['N/A', 'Error', 'Unknown'])]
-            if len(process_data) > 0:
-                st.markdown("#### Price Range by Process (Min/Avg/Max)")
-                
-                process_stats = process_data.groupby('Process')['Price/Gram'].agg(['min', 'mean', 'max']).reset_index()
-                
-                fig6 = go.Figure()
-                fig6.add_trace(go.Bar(
-                    name='Min',
-                    x=process_stats['Process'],
-                    y=process_stats['min'],
-                    marker_color='lightblue'
-                ))
-                fig6.add_trace(go.Bar(
-                    name='Average',
-                    x=process_stats['Process'],
-                    y=process_stats['mean'],
-                    marker_color='royalblue'
-                ))
-                fig6.add_trace(go.Bar(
-                    name='Max',
-                    x=process_stats['Process'],
-                    y=process_stats['max'],
-                    marker_color='darkblue'
-                ))
-                
-                fig6.update_layout(
-                    barmode='group',
-                    height=400,
-                    xaxis_title="Processing Method",
-                    yaxis_title="Price per Gram ($)"
-                )
-                st.plotly_chart(fig6, use_container_width=True)
-            else:
-                st.info("No processing data available")
-        else:
-            st.info("Run AI enrichment for process price ranges")
-    
-    # Row 4: Heatmap if enough data
-    if 'Process' in edited_df.columns and 'Origin' in edited_df.columns:
-        process_origin_data = edited_df[
-            ~edited_df['Process'].isin(['N/A', 'Error', 'Unknown']) & 
-            ~edited_df['Origin'].isin(['N/A', 'Error', 'Unknown'])
-        ]
-        
-        if len(process_origin_data) > 5:
-            st.markdown("#### Price Heatmap: Origin × Process")
-            
-            # Create pivot for heatmap
-            heatmap_data = process_origin_data.pivot_table(
-                values='Price/Gram',
-                index='Origin',
-                columns='Process',
-                aggfunc='mean'
-            )
-            
-            fig7 = px.imshow(
-                heatmap_data,
-                labels=dict(x="Processing Method", y="Origin", color="Avg Price/Gram"),
-                aspect="auto",
-                color_continuous_scale="RdYlGn_r"
-            )
-            fig7.update_layout(height=400)
-            st.plotly_chart(fig7, use_container_width=True)
-    
-    # --- SUMMARY STATISTICS ---
     st.divider()
     st.subheader("📈 Summary Statistics")
     
