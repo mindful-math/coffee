@@ -481,17 +481,22 @@ if uploaded_file:
     st.sidebar.subheader("💰 Price Range")
     min_price = float(final_df['Price/Gram'].min())
     max_price = float(final_df['Price/Gram'].max())
-    price_range = st.sidebar.slider(
-        "Price per Gram ($)",
-        min_value=min_price,
-        max_value=max_price,
-        value=(min_price, max_price),
-        step=0.01
-    )
-    final_df = final_df[
-        (final_df['Price/Gram'] >= price_range[0]) & 
-        (final_df['Price/Gram'] <= price_range[1])
-    ]
+    
+    # Only show slider if there's a range
+    if min_price < max_price:
+        price_range = st.sidebar.slider(
+            "Price per Gram ($)",
+            min_value=min_price,
+            max_value=max_price,
+            value=(min_price, max_price),
+            step=0.01
+        )
+        final_df = final_df[
+            (final_df['Price/Gram'] >= price_range[0]) & 
+            (final_df['Price/Gram'] <= price_range[1])
+        ]
+    else:
+        st.sidebar.info(f"All beans: ${min_price:.4f}/g")
     
     # Sorting
     st.sidebar.divider()
