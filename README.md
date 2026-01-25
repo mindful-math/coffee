@@ -1,5 +1,7 @@
 # Coffee Economics
 
+caveat: This only works for roasters using shopify. If you have one you like w/o shopify, then you have to work out how exactly you need to parse the products and metadata associated w/ them.
+
 Goal is to layout what each roaster charges because I'm banking too much on top results from Google/Reddit - have to put SEO aside and figure out if everyone's being honest or not and who's offering what. Don't judge code - I just practiced my flawless PM skills by asking Gemini to do the work for me :). I was actually taken aback by the variance amongst roasters. I don't want to call any out in particular but take a look yourself... A lot do not get parsed actually. This is a work in progress - perhaps I go the newsletter LLM parsing route or just make a spreadsheet myself and internalize forever.
 
 ## Code
