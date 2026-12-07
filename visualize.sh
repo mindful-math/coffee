@@ -1,3 +1,4 @@
-source venv/bin/activate
-pip install statsmodels streamlit plotly pandas google-genai anthropic openai groq
-streamlit run app.py
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+exec venv/bin/python -m streamlit run app.py "$@"

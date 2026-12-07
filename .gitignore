@@ -1,4 +1,10 @@
 *.swp
 venv/
 __pycache__/
+reports/
+data/raw_data_*.status.json
+data/raw_data_????????_??????_*.csv
+.pytest_cache/
 
+
+weekly.log

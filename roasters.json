@@ -1,0 +1,344 @@
+[
+  {
+    "name": "Onyx",
+    "url": "https://onyxcoffeelab.com/collections/coffee",
+    "coffee_collection": true,
+    "state": "Arkansas",
+    "country": "US"
+  },
+  {
+    "name": "Sey",
+    "url": "https://www.seycoffee.com/collections/coffee",
+    "coffee_collection": true,
+    "state": "New York",
+    "country": "US"
+  },
+  {
+    "name": "Verve",
+    "url": "https://www.vervecoffee.com/collections/all-coffee",
+    "coffee_collection": true,
+    "state": "California",
+    "country": "US"
+  },
+  {
+    "name": "Prodigal",
+    "url": "https://getprodigal.com/collections/roasted-coffee",
+    "coffee_collection": true,
+    "state": "Colorado",
+    "country": "US"
+  },
+  {
+    "name": "Hydrangea",
+    "url": "https://hydrangea.coffee/",
+    "state": "California",
+    "country": "US"
+  },
+  {
+    "name": "B&W",
+    "url": "https://www.blackwhiteroasters.com/collections/all-coffee",
+    "coffee_collection": true,
+    "state": "North Carolina",
+    "country": "US"
+  },
+  {
+    "name": "Counter Culture",
+    "url": "https://counterculturecoffee.com/collections/coffee",
+    "coffee_collection": true,
+    "state": "North Carolina",
+    "country": "US"
+  },
+  {
+    "name": "September",
+    "url": "https://september.coffee/collections/coffee",
+    "coffee_collection": true,
+    "state": "Ontario",
+    "country": "CA"
+  },
+  {
+    "name": "Brandywine",
+    "url": "https://www.brandywinecoffeeroasters.com/collections/all-coffee-1",
+    "coffee_collection": true,
+    "state": "Delaware",
+    "country": "US"
+  },
+  {
+    "name": "Colorfull",
+    "url": "https://colorfullcoffee.com/collections/all",
+    "state": "Quebec",
+    "country": "CA"
+  },
+  {
+    "name": "Traffic",
+    "url": "https://www.trafficcoffee.com/collections/coffee",
+    "coffee_collection": true,
+    "state": "Quebec",
+    "country": "CA"
+  },
+  {
+    "name": "Little Wolf",
+    "url": "https://littlewolf.coffee/",
+    "state": "Massachusetts",
+    "country": "US"
+  },
+  {
+    "name": "Passenger",
+    "url": "https://passengercoffee.com/",
+    "state": "Pennsylvania",
+    "country": "US"
+  },
+  {
+    "name": "Regalia",
+    "url": "https://regaliacoffee.com/",
+    "state": "New York",
+    "country": "US"
+  },
+  {
+    "name": "Flower Child",
+    "url": "https://flowerchildcoffee.com/",
+    "state": "California",
+    "country": "US"
+  },
+  {
+    "name": "Ilse",
+    "url": "https://ilsecoffee.com/",
+    "state": "Connecticut",
+    "country": "US"
+  },
+  {
+    "name": "Heart",
+    "url": "https://www.heartroasters.com/",
+    "state": "Oregon",
+    "country": "US"
+  },
+  {
+    "name": "Gracenote",
+    "url": "https://www.gracenotecoffee.com",
+    "state": "Massachusetts",
+    "country": "US"
+  },
+  {
+    "name": "Broadsheet",
+    "url": "https://www.broadsheetcoffee.com",
+    "state": "Massachusetts",
+    "country": "US"
+  },
+  {
+    "name": "George Howell",
+    "url": "https://georgehowellcoffee.com",
+    "state": "Massachusetts",
+    "country": "US"
+  },
+  {
+    "name": "Tandem",
+    "url": "https://www.tandemcoffee.com",
+    "state": "Maine",
+    "country": "US"
+  },
+  {
+    "name": "New Harvest",
+    "url": "https://newharvestcoffee.com",
+    "state": "Rhode Island",
+    "country": "US"
+  },
+  {
+    "name": "Abracadabra",
+    "url": "https://abracadabracoffeeco.com",
+    "state": "Vermont",
+    "country": "US"
+  },
+  {
+    "name": "Uncommon",
+    "url": "https://www.uncommonvt.com",
+    "state": "Vermont",
+    "country": "US"
+  },
+  {
+    "name": "Touchy",
+    "url": "https://touchycoffee.com",
+    "state": "New York",
+    "country": "US"
+  },
+  {
+    "name": "Parlor",
+    "url": "https://parlorcoffee.com",
+    "state": "New York",
+    "country": "US"
+  },
+  {
+    "name": "Partners",
+    "url": "https://www.partnerscoffee.com",
+    "state": "New York",
+    "country": "US"
+  },
+  {
+    "name": "Joe",
+    "url": "https://joecoffeecompany.com",
+    "state": "New York",
+    "country": "US"
+  },
+  {
+    "name": "Gimme",
+    "url": "https://gimmecoffee.com",
+    "state": "New York",
+    "country": "US"
+  },
+  {
+    "name": "Elixr",
+    "url": "https://elixrcoffee.com",
+    "state": "Pennsylvania",
+    "country": "US"
+  },
+  {
+    "name": "ReAnimator",
+    "url": "https://www.reanimatorcoffee.com",
+    "state": "Pennsylvania",
+    "country": "US"
+  },
+  {
+    "name": "Ceremony",
+    "url": "https://shop.ceremonycoffee.com",
+    "state": "Maryland",
+    "country": "US"
+  },
+  {
+    "name": "Proud Mary",
+    "url": "https://proudmarycoffee.com",
+    "state": "Oregon",
+    "country": "US"
+  },
+  {
+    "name": "Luminous",
+    "url": "https://www.loveluminous.coffee",
+    "state": "Nevada",
+    "country": "US"
+  },
+  {
+    "name": "Little Waves",
+    "url": "https://littlewaves.coffee/collections/current-coffees",
+    "state": "North Carolina",
+    "country": "US",
+    "coffee_collection": true
+  },
+  {
+    "name": "Methodical",
+    "url": "https://methodicalcoffee.com",
+    "state": "South Carolina",
+    "country": "US"
+  },
+  {
+    "name": "Huckleberry",
+    "url": "https://huckleberryroasters.com",
+    "state": "Colorado",
+    "country": "US"
+  },
+  {
+    "name": "Sweet Bloom",
+    "url": "https://sweetbloomcoffee.com",
+    "state": "Colorado",
+    "country": "US"
+  },
+  {
+    "name": "Metric",
+    "url": "https://metriccoffee.com",
+    "state": "Illinois",
+    "country": "US"
+  },
+  {
+    "name": "Madcap",
+    "url": "https://www.madcapcoffee.com",
+    "state": "Michigan",
+    "country": "US"
+  },
+  {
+    "name": "Ruby",
+    "url": "https://rubycoffeeroasters.com/collections/coffee",
+    "state": "Wisconsin",
+    "country": "US",
+    "coffee_collection": true
+  },
+  {
+    "name": "Botz",
+    "url": "https://botz-coffee.com",
+    "state": "Indiana",
+    "country": "US"
+  },
+  {
+    "name": "Subtext",
+    "url": "https://www.subtext.coffee",
+    "state": "Ontario",
+    "country": "CA"
+  },
+  {
+    "name": "Perc",
+    "url": "https://perccoffee.com",
+    "state": "Georgia",
+    "country": "US"
+  },
+  {
+    "name": "Atomic",
+    "url": "https://atomicroastery.com",
+    "state": "Massachusetts",
+    "country": "US"
+  },
+  {
+    "name": "Modcup",
+    "url": "https://www.modcup.com",
+    "state": "New Jersey",
+    "country": "US"
+  },
+  {
+    "name": "Royal Mile",
+    "url": "https://royalmilecoffee.com",
+    "state": "New Jersey",
+    "country": "US"
+  },
+  {
+    "name": "Black River",
+    "url": "https://blackriverroasters.com",
+    "state": "New Jersey",
+    "country": "US"
+  },
+  {
+    "name": "Coffee By Design",
+    "url": "https://coffeebydesign.com",
+    "state": "Maine",
+    "country": "US"
+  },
+  {
+    "name": "Dune",
+    "url": "https://www.dunecoffee.com",
+    "state": "California",
+    "country": "US"
+  },
+  {
+    "name": "Go Get Em Tiger",
+    "url": "https://gget.com",
+    "state": "California",
+    "country": "US"
+  },
+  {
+    "name": "Kuma",
+    "url": "https://www.kumacoffee.com",
+    "state": "Washington",
+    "country": "US"
+  },
+  {
+    "name": "Anchorhead",
+    "url": "https://anchorheadcoffee.com",
+    "state": "Washington",
+    "country": "US"
+  },
+  {
+    "name": "Tiny Arms",
+    "url": "https://tinyarms.co/collections/coffee",
+    "state": "Massachusetts",
+    "country": "US",
+    "coffee_collection": true
+  },
+  {
+    "name": "Flight",
+    "url": "https://flightcoffeeco.com",
+    "state": "New Hampshire",
+    "country": "US"
+  }
+]

@@ -1,0 +1,8 @@
+# One keyword or phrase per line. Matches in names, full descriptions and tags.
+# Case insensitive; spaces and hyphens are interchangeable (SL9 also finds SL-9).
+# More matched lines = higher placement; ties are sorted by relative price.
+# Optional: aliases on one line separated by | count as one preference.
+pink bourbon
+juicy
+java
+sl9

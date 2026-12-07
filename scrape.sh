@@ -1,5 +1,4 @@
-rm -rf venv build
-python -m venv venv
-source venv/bin/activate
-pip install requests pandas beautifulsoup4
-python scrape.py
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+exec venv/bin/python scrape.py "$@"
