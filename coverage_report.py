@@ -1,6 +1,7 @@
 """Expose actual catalog and product-page checks, separately from directory discovery."""
 
 import pandas as pd
+from urllib.parse import urlsplit
 
 
 def coverage_records(inventory, offers, roasters):
@@ -22,3 +23,40 @@ def coverage_records(inventory, offers, roasters):
                         'country_known_offers':sum(bool(row['origin_country']) for row in listed),
                         'discovered_from':roaster.get('discovered_from','')})
     return sorted(records,key=lambda row:row['roaster'].casefold())
+
+
+def merge_coverage(coverage, discovery=(), statuses=()):
+    """Keep every checked roaster visible without inventing catalog/stock facts."""
+    def domain(url):
+        return (urlsplit(url).hostname or '').casefold().removeprefix('www.')
+
+    def latest(*values):
+        dates = pd.to_datetime(pd.Series([v for v in values if v]), utc=True, errors='coerce', format='mixed').dropna()
+        return dates.max().isoformat() if not dates.empty else ''
+
+    sources = {domain(row['url']): row for row in discovery}
+    checks = {row['roaster']: row for row in statuses}
+    records, imported = [], set()
+    for original in coverage:
+        row = dict(original)
+        host = domain(row['roaster_url'])
+        imported.add(host)
+        source, check = sources.get(host, {}), checks.get(row['roaster'], {})
+        row['checked_at'] = latest(row.get('checked_at'), row.get('catalog_fetched_at'), source.get('checked_at'), check.get('checked_at'))
+        if check.get('status') == 'failed':
+            row['coverage_status'] = ('Fetch failed; retained catalog' if row.get('catalog_fetched_at') else 'Fetch failed; no imported catalog')
+            if check.get('error'):
+                row['coverage_status'] += ': ' + str(check['error'])
+        else:
+            row['coverage_status'] = 'Catalog imported' if row.get('catalog_fetched_at') else source.get('adapter_status', 'No imported catalog')
+        records.append(row)
+    for host, source in sources.items():
+        if host in imported:
+            continue
+        records.append({'roaster':source['name'], 'roaster_url':source['url'],
+            'checked_at':source.get('checked_at', ''), 'catalog_fetched_at':'',
+            'coverage_status':source.get('adapter_status', 'Discovery check only'),
+            'available_coffees':None, 'available_offers':None, 'pages_checked':None,
+            'excluded_coffees':None, 'country_known_offers':None,
+            'discovered_from':source.get('discovered_from', '')})
+    return sorted(records, key=lambda row:row['roaster'].casefold())

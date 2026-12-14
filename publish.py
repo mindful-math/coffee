@@ -12,11 +12,11 @@ from xml.etree import ElementTree as ET
 
 import pandas as pd
 
-from coffee_metadata import clean_field, declared_catalog_fields, extract_metadata, process_group, FIELDS as METADATA_FIELDS, known_varieties
+from coffee_metadata import clean_field, extract_metadata, process_group, known_varieties
 from scrape import ROOT, MULTIPACK, EXCLUDE_VARIANT, is_coffee, parse_weight
 from normalization import places, process as normalize_process, varieties, roast_level, roaster_place, blend_status, multiple_varieties
-from coverage_report import coverage_records
-from roaster_rules import corrected_metadata, variety_conflict
+from coverage_report import coverage_records, merge_coverage
+from roaster_rules import corrected_metadata, variety_conflict, extracted_metadata, active_override
 from roaster_locations import coordinates_valid
 
 DEFAULT_SITE = ROOT.parent / "mindful-math" / "coffee"
@@ -86,12 +86,9 @@ def table_records(raw, roasters):
             continue
         if MULTIPACK.search(str(row.get("Variant", ""))) or EXCLUDE_VARIANT.search(str(row.get('Variant', ''))):
             continue
-        recovered = declared_catalog_fields(str(row.get('Description','')),str(row.get('Bean Name','')),str(row.get('Tags','')))
-        for field, value in recovered.items():
-            if (field in METADATA_FIELDS and row.get(field) and
-                    re.search(rf'(?:^|;\s*){re.escape(field)} from (?:technical label|product summary):', str(row.get('Metadata evidence','')))):
-                continue  # Flat text must not overwrite a bounded, explicitly labeled HTML value.
-            row[field] = value
+        row = extracted_metadata(row)
+        declared_varietals = varieties(row.get('Variety', ''))
+        correction = active_override(row, registry.get(row.get('Roaster'), {}))
         row = corrected_metadata(row, registry.get(row.get('Roaster'), {}))
         price, weight = number(row.get("Price ($)")), number(row.get("Weight (g)"))
         labeled_weight = parse_weight(row.get('Variant', '')) or parse_weight(row.get('Bean Name', ''))
@@ -115,9 +112,12 @@ def table_records(raw, roasters):
             varietals = varietals or varieties(explicit['Variety'])
             process = process or normalize_process(explicit['Process'])
         metadata_review = ''
-        declared_varietals = varieties(row.get('Variety', ''))
         varietal_source = 'Declared variety' if declared_varietals else 'Product name / tags' if varietals else ''
-        if variety_conflict(row):
+        if correction and 'Variety' in correction['fields']:
+            varietal_source = f'Reviewed correction: {correction["source_url"]}'
+            if correction.get('note'):
+                varietal_source += f' — {correction["note"]}'
+        elif variety_conflict(row):
             varietals = varieties(', '.join(known_varieties(row.get('Bean Name', ''))))
             varietal_source = 'Product name (conflicting variety field)'
             metadata_review = f'Product name: {", ".join(varietals)}. Declared variety: {", ".join(declared_varietals)}. Using the product name for filtering; source needs review.'
@@ -235,7 +235,9 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
     output.mkdir(parents=True, exist_ok=True)
     inventory = current_inventory(raw, previous, statuses)
     records = table_records(inventory, roasters)
-    coverage = coverage_records(inventory,records,roasters)
+    discovery_path = ROOT / 'roaster_candidates.json'
+    discovery = json.loads(discovery_path.read_text()) if discovery_path.exists() else []
+    coverage = merge_coverage(coverage_records(inventory,records,roasters), discovery, statuses)
     facet_aliases = {}
     if site_dir is not None and (site_dir / 'data.json').exists():
         old_payload = json.loads((site_dir / 'data.json').read_text())
@@ -255,7 +257,7 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
             old_farm, new_farm = old.get('origin_farm'), current_farms.get(old.get('coffee_url'))
             if old_farm and new_farm and old_farm != new_farm:
                 farm_aliases[old_farm] = [new_farm]
-    pd.DataFrame(coverage).to_csv(output / 'coverage.csv',index=False)
+    pd.DataFrame(coverage).convert_dtypes().to_csv(output / 'coverage.csv',index=False)
     previous_records = table_records(previous, roasters)
     history_path = output / "table_history.csv"
     history = pd.read_csv(history_path, keep_default_na=False).to_dict("records") if history_path.exists() else []
@@ -314,8 +316,6 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
     if config.get("group_email"):
         from notify import draft
         (output / "newsletter.eml").write_bytes(draft(summary, config["group_email"]).as_bytes())
-    discovery_path = ROOT / 'roaster_candidates.json'
-    discovery = json.loads(discovery_path.read_text()) if discovery_path.exists() else []
     payload = {"schema_version": 3, "generated_at": datetime.now(timezone.utc).isoformat(), "source": Path(source).name,
                "statuses": statuses, "summary": summary, "coverage":coverage, "discovery":discovery, "facet_aliases":facet_aliases, "offers": records}
     (output / "table.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

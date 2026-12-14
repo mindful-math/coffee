@@ -269,21 +269,21 @@
     "review_report": "reports/tests/weirdbrothers.com/review.md"
   },
   {
-    "name": "caffeamouri.com",
+    "name": "Caffè Amouri",
     "url": "https://www.caffeamouri.com/",
     "checked_at": "2026-12-14T00:07:01.431915+00:00",
     "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
     "review_report": "reports/tests/caffeamouri.com/review.md"
   },
   {
-    "name": "rarebirdcoffee.com",
+    "name": "Rare Bird Coffee Roasters",
     "url": "https://www.rarebirdcoffee.com/",
     "checked_at": "2026-12-14T00:07:01.826000+00:00",
     "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
     "review_report": "reports/tests/rarebirdcoffee.com/review.md"
   },
   {
-    "name": "foundation-coffee.com",
+    "name": "Foundation Coffee",
     "url": "https://www.foundation-coffee.com/",
     "checked_at": "2026-12-14T00:07:24.687866+00:00",
     "adapter_status": "Square Online detected; its catalog needs a separate adapter. No supported priced bean catalog was found; nothing added",

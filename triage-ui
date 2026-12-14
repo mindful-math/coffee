@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+if [[ ! -x venv/bin/python ]]; then
+  echo 'First run: python3 -m venv venv && venv/bin/python -m pip install -r requirements.txt' >&2
+  exit 1
+fi
+exec venv/bin/python -m streamlit run triage_app.py \
+  --server.address 127.0.0.1 \
+  --server.port "${COFFEE_TRIAGE_PORT:-8502}" \
+  --server.headless false \
+  --browser.gatherUsageStats false \
+  --theme.base light \
+  --theme.primaryColor '#1a1a18' \
+  --theme.backgroundColor '#faf9f6' \
+  --theme.secondaryBackgroundColor '#f2f1ed' \
+  --theme.textColor '#1a1a18' \
+  --theme.borderColor '#d8d8d0' \
+  --theme.font 'Work Sans:https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap' \
+  --theme.baseRadius 3px \
+  --theme.buttonRadius 3px \
+  "$@"

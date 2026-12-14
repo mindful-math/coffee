@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+:root {
+  --coffee-paper: #faf9f6;
+  --coffee-paper-2: #f2f1ed;
+  --coffee-ink: #1a1a18;
+  --coffee-muted: #5a5a54;
+  --coffee-rule: #d8d8d0;
+}
+
+html, body, [data-testid="stApp"] {
+  font-family: 'Work Sans', Arial, Helvetica, sans-serif;
+  color: var(--coffee-ink);
+}
+[data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: var(--coffee-paper); }
+[data-testid="stSidebar"] { background: var(--coffee-paper-2); border-right: 1px solid var(--coffee-rule); }
+[data-testid="stAppDeployButton"] { display: none; }
+[data-testid="stMainBlockContainer"] { max-width: 1440px; padding: 2.5rem 2rem 4rem; }
+[data-testid="stApp"] :is(p, label, input, textarea, button, select, h1, h2, h3, h4, h5, h6, [role="combobox"], [role="tab"]) {
+  font-family: 'Work Sans', Arial, Helvetica, sans-serif;
+}
+[data-testid="stApp"] p { font-size: .9rem; line-height: 1.7; }
+[data-testid="stApp"] h1 { font-size: 2.5rem; font-style: italic; font-weight: 400; letter-spacing: -.025em; }
+[data-testid="stApp"] h2 { font-size: 1.2rem; font-weight: 500; }
+[data-testid="stApp"] h3 { font-size: 1.35rem; font-weight: 500; }
+[data-testid="stApp"] :is(h4, h5, h6) { font-weight: 500; }
+[data-testid="stSidebar"] h2 { font-size: 1.1rem; font-weight: 400; }
+[data-testid="stCaptionContainer"] p { color: var(--coffee-muted); font-size: .8rem; }
+[data-testid="stApp"] :is(button, input, textarea, [data-baseweb="select"] > div) { border-radius: 3px; }
+[data-testid="stApp"] button { font-weight: 400; }
+[data-testid="stApp"] button p { font-size: .85rem; }
+[data-testid="stApp"] input, [data-testid="stApp"] textarea { font-size: .9rem; }
+.source-values { width: 100%; border-collapse: collapse; font: .85rem/1.6 'Work Sans', Arial, sans-serif; }
+.source-values th, .source-values td { padding: .65rem .5rem; border-bottom: 1px solid var(--coffee-rule); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.source-values th { font-weight: 500; color: var(--coffee-muted); }
+.source-values td { font-weight: 400; }
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] { padding: 1.5rem 1rem 3rem; }
+  [data-testid="stApp"] h1 { font-size: 2rem; }
+}

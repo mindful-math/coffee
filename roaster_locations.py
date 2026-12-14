@@ -71,11 +71,12 @@ def refresh(roaster):
     overrides_path = ROOT / 'roaster_location_overrides.json'
     overrides = json.loads(overrides_path.read_text()) if overrides_path.exists() else {}
     domain = (urlsplit(result.get('url', '')).hostname or '').removeprefix('www.')
-    override = overrides.get(domain)
+    override = {**overrides.get(domain, {}), **result.get('location_override', {})}
     if override:
         if any(result.get(k) != override[k] for k in ['city', 'state', 'country'] if k in override):
             result.pop('latitude', None); result.pop('longitude', None)
-        result.update({k:v for k,v in override.items() if k in {'city','state','country','postal_code','location_source'}})
+        result.update({k:v for k,v in override.items() if k in {'city','state','country','postal_code','location_source',
+                      'latitude','longitude','location_accuracy','geocoding_source'}})
     try:
         with make_session() as session:
             if not result.get('city') and result.get('type', 'shopify') == 'shopify':
