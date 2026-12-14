@@ -10,10 +10,16 @@ import unicodedata
 import pandas as pd
 
 from scrape import ROOT, collect, load_roasters, save_snapshot
+from coffee_metadata import (DATE_COLUMNS, METADATA_COLUMNS, extract_metadata,
+                             process_group, variety_key)
+from publish import DEFAULT_SITE, publish
 
-SEARCH_COLUMNS = ["Bean Name", "Description", "Description_Snippet", "Tags", "Origin", "Process", "Notes"]
-FEED_COLUMNS = ["Roaster", "Bean Name", "Matched preferences", "Change", "Price ($)", "Currency",
-                "Weight (g)", "Bag group", "Price /250g", "Vs peers (%)", "Value", "Comparison",
+SEARCH_COLUMNS = ["Bean Name", "Description", "Description_Snippet", "Tags", "Origin", "Region", "Variety", "Process", "Notes", "Producer", "Farm"]
+FEED_COLUMNS = ["Roaster", "Bean Name", "Variant", "Matched preferences", "Change", "Price ($)", "Currency",
+                "Weight (g)", "Bag group", "Coffee type", "Variety", "Process", "Process group",
+                "Origin", "Region", "Producer", "Farm", "Elevation", "Notes", "Roast level", "Harvest",
+                "Roast date", "Rest guidance", "Rested listing", "Roast schedule", *DATE_COLUMNS,
+                "Catalog age (days)", "Freshness", "Metadata evidence", "Price /250g", "Vs peers (%)", "Value", "Comparison",
                 "Peer coffees", "Peer roasters", "Peer median /250g", "URL"]
 
 
@@ -37,12 +43,29 @@ def available(series):
     return series.fillna("").astype(str).str.strip().str.lower().isin(["true", "1", "1.0", "yes"])
 
 
-def prepare_inventory(raw):
+def prepare_inventory(raw, max_age_days=7, now=None):
     df = raw.copy()
-    for column in ["Roaster", "Bean Name", "URL", "Variant ID", "Currency", *SEARCH_COLUMNS]:
+    # Older snapshots can recover description metadata, but never gain a new check date.
+    for column in ["Roaster", "Bean Name", "URL", "Variant ID", "Currency", *SEARCH_COLUMNS, *METADATA_COLUMNS, *DATE_COLUMNS]:
         if column not in df:
             df[column] = ""
         df[column] = df[column].fillna("").astype(str)
+    for index, row in df.iterrows():
+        if not row["Coffee type"]:
+            metadata = extract_metadata(title=row["Bean Name"], tags=row["Tags"], description=row["Description"])
+            for key, value in metadata.items():
+                if not row[key]:
+                    df.at[index, key] = value
+    df["Process group"] = df["Process"].map(process_group)
+    df["_varieties"] = df["Variety"].map(variety_key)
+    checked = pd.to_datetime(df["Fetched At"], utc=True, errors="coerce", format="mixed")
+    now = pd.Timestamp(now or datetime.now(timezone.utc))
+    if now.tzinfo is None:
+        now = now.tz_localize("UTC")
+    df["Catalog age (days)"] = (now - checked).dt.total_seconds() / 86400
+    df["Freshness"] = df["Catalog age (days)"].map(
+        lambda days: "Unknown check date" if pd.isna(days) else "Future check date" if days < -0.01
+        else "STALE catalog" if days > max_age_days else "Recent catalog check")
     df["Currency"] = df["Currency"].str.upper().replace("", "Unknown")
     for column in ["Price ($)", "Weight (g)"]:
         if column not in df:
@@ -56,8 +79,8 @@ def prepare_inventory(raw):
     return df
 
 
-def rank_coffees(raw, preferences, bag_group="Standard offers"):
-    df = prepare_inventory(raw)
+def rank_coffees(raw, preferences, bag_group="Standard offers", max_age_days=7):
+    df = prepare_inventory(raw, max_age_days=max_age_days)
     df = df[df["Available"] & df["Price ($)"].gt(0) & df["Price ($)"].lt(float("inf"))
             & df["Weight (g)"].gt(0) & df["Weight (g)"].lt(float("inf"))].copy()
     if bag_group not in ["All", "Standard offers"]:
@@ -81,19 +104,36 @@ def rank_coffees(raw, preferences, bag_group="Standard offers"):
     df["Comparison"] = "Insufficient peers"
     df["Value"] = "Insufficient peers"
     for index, row in df.iterrows():
+        if row["Freshness"] != "Recent catalog check":
+            df.at[index, "Comparison"] = row["Freshness"] + "; refresh before comparing"
+            df.at[index, "Value"] = "Not rated: " + row["Freshness"]
+            continue
         if row["Currency"] == "Unknown":
             df.at[index, "Comparison"] = "Currency unknown"
+            df.at[index, "Value"] = "Not rated: currency unknown"
             continue
         peers = df[(df["Roaster"] != row["Roaster"]) & (df["Currency"] == row["Currency"])
-                   & (df["Bag group"] == row["Bag group"]) & (df["Decaf"] == row["Decaf"])]
-        # Use the narrowest supported shared preference, otherwise disclose the broad baseline.
-        cohorts = [(p, peers[peers["_matches"].map(lambda values: p in values)]) for p in row["_matches"]]
+                   & (df["Bag group"] == row["Bag group"]) & (df["Decaf"] == row["Decaf"])
+                   & (df["Coffee type"] == row["Coffee type"])
+                   & (df["Freshness"] == "Recent catalog check")]
+        # Same declared blend/lot category always; metadata cohorts precede flavor keywords.
+        same_variety = peers.loc[peers["_varieties"].map(lambda values: bool(row["_varieties"]) and values == row["_varieties"]).astype(bool)]
+        same_process = peers[peers["Process group"] == row["Process group"]]
+        cohorts = []
+        if row["_varieties"] and row["Process group"] != "Unknown":
+            cohorts.append((f"Variety + process: {row['Variety']} / {row['Process group']}",
+                            same_variety[same_variety["Process group"] == row["Process group"]]))
+        if row["_varieties"]:
+            cohorts.append((f"Variety: {row['Variety']} (process may differ)", same_variety))
+        if row["Process group"] != "Unknown":
+            cohorts.append((f"Process: {row['Process group']} (variety may differ)", same_process))
+        cohorts += [(f"Keyword: {p}", peers.loc[peers["_matches"].map(lambda values: p in values).astype(bool)]) for p in row["_matches"]]
         cohorts = [(p, cohort) for p, cohort in cohorts if len(cohort) >= 3 and cohort["Roaster"].nunique() >= 2]
         if cohorts:
-            label, peers = min(cohorts, key=lambda item: len(item[1]))
-            comparison = f"Keyword: {label}"
+            comparison, peers = cohorts[0]
         else:
-            comparison = "All coffees in size band"
+            comparison = f"{row['Coffee type']} / size band (variety/process uncontrolled)"
+        df.at[index, "Comparison"] = comparison
         if len(peers) < 3 or peers["Roaster"].nunique() < 2:
             continue
         # Equal weight per roaster, rather than letting a large catalog dominate.
@@ -110,12 +150,12 @@ def rank_coffees(raw, preferences, bag_group="Standard offers"):
 
 
 def roaster_summary(feed):
-    return (feed.groupby(["Currency", "Bag group", "Roaster"], as_index=False)
+    return (feed.groupby(["Currency", "Bag group", "Coffee type", "Process group", "Freshness", "Roaster"], as_index=False)
             .agg(**{"Coffees": ("Bean Name", "size"), "Median /250g": ("Price /250g", "median"),
                     "Median vs peers (%)": ("Vs peers (%)", "median"),
                     "Lower priced coffees": ("Value", lambda values: (values == "Lower price").sum()),
                     "Preference matches": ("Preference score", lambda values: (values > 0).sum())})
-            .sort_values(["Currency", "Bag group", "Median vs peers (%)", "Median /250g"]))
+            .sort_values(["Currency", "Bag group", "Coffee type", "Process group", "Median vs peers (%)", "Median /250g"]))
 
 
 def read_snapshot(path):
@@ -180,36 +220,74 @@ def cell(value):
     return str(value).replace("|", "\\|").replace("\n", " ").replace("\r", " ")
 
 
-def report_markdown(feed, summary, statuses, preferences, gone, source):
+def timing_text(row):
+    def value(key):
+        return row.get(key, "") or "Not disclosed"
+    checked = row.get("Fetched At", "") or "Unknown"
+    age = row.get("Catalog age (days)")
+    age_text = f" ({age:.1f}d ago)" if pd.notna(age) else ""
+    parts = [f"Catalog checked: {checked}{age_text} — {row.get('Freshness', '')}",
+             f"Page: {row.get('Page status') or 'Not checked'}; checked: {row.get('Page Checked At') or 'Unknown'}",
+             f"Listing published: {value('Published At')}; updated: {value('Updated At')}",
+             f"Harvest: {value('Harvest')}; roast date (as listed): {value('Roast date')}",
+             f"Rest: {value('Rest guidance')}"]
+    if row.get("Variant"):
+        parts.append(f"Selected offer: {row['Variant']}")
+    if row.get("Rested listing") == "Yes":
+        parts.append("Sold as rested; batch age unverified")
+    if row.get("Roast schedule"):
+        parts.append(f"Schedule (as listed): {row['Roast schedule']}")
+    return " · ".join(parts)
+
+
+def report_markdown(feed, summary, statuses, preferences, gone, source, max_age_days=7):
     lines = ["# Weekly coffee feed", "", f"Generated: {datetime.now(timezone.utc).isoformat()}",
              f"Source: `{source.name}`", "", f"Preferences: {', '.join(preferences) or '(none)'}", "",
              "Available coffees only. Prices exclude shipping, tax, subscriptions and discounts. "
              "250g prices are equivalents; check the actual bag size. USD and CAD are compared separately.", "",
-             "**Value method:** compare against other roasters in the same currency, size band and decaf status. "
-             "Use a shared preference when at least 3 coffees from 2 other roasters match; otherwise use the whole size band. "
+             "**Value method:** compare against other roasters in the same currency, size band, decaf status and declared coffee type. "
+             "Blends, field blends, single-origin lots and unknown types stay separate. Prefer variety + process, then variety, "
+             "then process, then a shared preference, then the same coffee type in the size band. "
+             "Each benchmark needs at least 3 coffees from 2 other roasters; broader fallbacks disclose what is uncontrolled. "
              "The benchmark is the median of each other roaster's median price. Negative percentages are cheaper. "
              "±15% marks lower/higher prices; this measures price, not quality or identical lots.", "",
+             f"**Dates:** catalog checks older than {max_age_days:g} days, unknown checks and future checks receive no price rating "
+             "and cannot influence peers. A recent catalog/page check confirms retrieval, not bean freshness. "
+             "Listing updates may reflect inventory changes. Harvest is the green crop date, never the roast date. "
+             "Roast dates and rest advice are reproduced only when disclosed; omitted years remain omitted. "
+             "Schedules are statements from the page, not a promised batch date. ‘Rested’ does not verify age. "
+             "Not disclosed / Not checked means freshness could not be established. Offline regeneration retains original check dates.", "",
+             "**Metadata coverage:** " + "; ".join(f"{label}: {feed[key].ne('').sum()}/{len(feed)}" for key, label in
+                 [("Variety", "variety"), ("Process", "process"), ("Harvest", "harvest"), ("Roast date", "roast date as listed"), ("Rest guidance", "rest advice")]) + ".", "",
              "## Source coverage", ""]
     for status in statuses:
         detail = f"{status.get('variants', 0)} variants" if status["status"] == "ok" else f"FAILED — {status.get('error', '')}"
         if status["status"] == "ok" and "available" in status:
             detail += f", {status['available']} in stock"
+        if status.get("checked_at"):
+            detail += f"; checked {status['checked_at']}"
+        if "pages_checked" in status:
+            detail += f"; {status['pages_checked']} product pages checked, {status.get('pages_failed', 0)} failed"
         lines.append(f"- {cell(status['roaster'])}: {cell(detail)}")
     lines += ["", "Failed sources are excluded, not treated as sold out. First checks establish a baseline; "
               "subsequent checks report changes since that roaster's last successful fetch.", "", "## Roaster comparison", "",
-              "| Currency | Size | Roaster | Coffees | Median /250g | Median vs peers | Lower priced |", "|---|---|---|---:|---:|---:|---:|"]
+              "Medians are split by coffee type, process and check freshness; varieties and lots can still differ within each row. Stale rows show historical snapshot prices.", "",
+              "| Currency | Size | Type | Process | Freshness | Roaster | Coffees | Median /250g | Median vs peers | Lower priced |", "|---|---|---|---|---|---|---:|---:|---:|---:|"]
     for _, row in summary.iterrows():
         relative = f"{row['Median vs peers (%)']:+.0f}%" if pd.notna(row["Median vs peers (%)"]) else "—"
-        lines.append(f"| {row['Currency']} | {row['Bag group']} | {cell(row['Roaster'])} | {row['Coffees']} | {row['Median /250g']:.2f} | {relative} | {row['Lower priced coffees']} |")
+        lines.append(f"| {row['Currency']} | {row['Bag group']} | {cell(row['Coffee type'])} | {cell(row['Process group'])} | {cell(row['Freshness'])} | {cell(row['Roaster'])} | {row['Coffees']} | {row['Median /250g']:.2f} | {relative} | {row['Lower priced coffees']} |")
     for title, subset in [("Your preference matches", feed[feed["Preference score"] > 0]),
                           ("Other available coffees", feed[feed["Preference score"] == 0])]:
-        lines += ["", f"## {title}", "", "| Roaster / coffee | Match | Change | Bag price | Per 250g | Vs peers | Comparison (coffees / roasters) |", "|---|---|---|---:|---:|---:|---|"]
+        lines += ["", f"## {title}", "", "| Roaster / coffee | Coffee details | Dates / rest | Match | Change | Bag price | Per 250g | Vs peers | Comparison (coffees / roasters) |", "|---|---|---|---|---|---:|---:|---:|---|"]
         if subset.empty:
-            lines.append("| No coffees found | | | | | | |")
+            lines.append("| No coffees found | | | | | | | | |")
         for _, row in subset.iterrows():
-            relative = f"{row['Vs peers (%)']:+.0f}% · {row['Value']}" if pd.notna(row["Vs peers (%)"]) else "Insufficient peers"
+            relative = f"{row['Vs peers (%)']:+.0f}% · {row['Value']}" if pd.notna(row["Vs peers (%)"]) else row["Value"]
             name = cell(f"{row['Roaster']} — {row['Bean Name']}").replace("[", "\\[").replace("]", "\\]")
-            lines.append(f"| [{name}](<{row['URL']}>) | {cell(row['Matched preferences'])} | {row['Change']} | {row['Price ($)']:.2f} {row['Currency']} / {row['Weight (g)']:g}g | {row['Price /250g']:.2f} {row['Currency']} | {relative} | {cell(row['Comparison'])} ({row['Peer coffees']} / {row['Peer roasters']}) |")
+            details = " · ".join([row["Coffee type"]] + [f"{key}: {row[key] or 'Not disclosed'}" for key in
+                                 ["Variety", "Process", "Origin"]] + [f"{key}: {row[key]}" for key in
+                                 ["Region", "Producer", "Farm", "Elevation", "Roast level", "Notes"] if row[key]])
+            lines.append(f"| [{name}](<{row['URL']}>) | {cell(details)} | {cell(timing_text(row))} | {cell(row['Matched preferences'])} | {cell(row['Change'])} | {row['Price ($)']:.2f} {row['Currency']} / {row['Weight (g)']:g}g | {row['Price /250g']:.2f} {row['Currency']} | {relative} | {cell(row['Comparison'])} ({row['Peer coffees']} / {row['Peer roasters']}) |")
     if not gone.empty:
         lines += ["", "## No longer available since last successful check", ""]
         for _, row in gone.iterrows():
@@ -217,15 +295,15 @@ def report_markdown(feed, summary, statuses, preferences, gone, source):
     return "\n".join(lines) + "\n"
 
 
-def write_reports(raw, statuses, preferences, previous, source, output, bag_group):
+def write_reports(raw, statuses, preferences, previous, source, output, bag_group, max_age_days=7):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
-    feed = rank_coffees(raw, preferences, bag_group)
+    feed = rank_coffees(raw, preferences, bag_group, max_age_days=max_age_days)
     feed, gone = add_changes(feed, raw, previous)
     summary = roaster_summary(feed)
     stamp = source.stem.removeprefix("raw_data_")
     # Preserve past reports alongside convenient latest files.
-    markdown = report_markdown(feed, summary, statuses, preferences, gone, source)
+    markdown = report_markdown(feed, summary, statuses, preferences, gone, source, max_age_days=max_age_days)
     inventory = prepare_inventory(raw)
     unweighted = inventory[inventory["Available"] & (~inventory["Weight (g)"].gt(0) | inventory["Weight (g)"].eq(float("inf")))]
     if not unweighted.empty:
@@ -240,6 +318,8 @@ def write_reports(raw, statuses, preferences, previous, source, output, bag_grou
         feed.reindex(columns=FEED_COLUMNS).to_csv(output / name, index=False)
     summary.to_csv(output / "roasters.csv", index=False)
     print(f"{len(feed)} available coffees; {(feed['Preference score'] > 0).sum()} preference matches")
+    print("Metadata: " + "; ".join(f"{label} {feed[key].ne('').sum()}/{len(feed)}" for key, label in
+          [("Variety", "variety"), ("Process", "process"), ("Roast date", "roast date as listed"), ("Rest guidance", "rest advice")]))
     print(f"Feed: {output / 'latest.md'}")
     return feed
 
@@ -253,7 +333,14 @@ def main():
     parser.add_argument("--from-csv", type=Path, help="Regenerate a feed offline from a snapshot")
     parser.add_argument("--previous", type=Path, help="Explicit baseline (otherwise latest successful check per roaster)")
     parser.add_argument("--bag-group", choices=["standard", "retail", "small", "bulk", "all"], default="standard")
+    parser.add_argument("--no-details", action="store_true", help="Skip product-page checks; use catalog metadata only")
+    parser.add_argument("--max-age-days", type=float, default=7, help="Maximum catalog age eligible for price ratings (default: 7)")
+    parser.add_argument("--site-dir", type=Path, default=DEFAULT_SITE, help="Static coffee page directory")
+    parser.add_argument("--no-site", action="store_true", help="Write comparison exports without updating the site")
+    parser.add_argument("--notify", action="store_true", help="Submit a shared change summary to the Google Group using configured SMTP")
     args = parser.parse_args()
+    if not 0 < args.max_age_days < float("inf"):
+        parser.error("--max-age-days must be positive and finite")
     preferences = read_preferences(args.prefs)
     previous = read_snapshot(args.previous) if args.previous else prior_inventory(args.data_dir, args.from_csv)
     if args.from_csv:
@@ -262,14 +349,20 @@ def main():
         statuses = json.loads(status_path.read_text()) if status_path.exists() else [
             {"roaster": name, "status": "ok", "variants": len(group)} for name, group in raw.groupby("Roaster")]
     else:
-        raw, statuses = collect(load_roasters(args.roasters))
+        raw, statuses = collect(load_roasters(args.roasters), details=not args.no_details)
         if raw.empty:
             print(json.dumps(statuses, indent=2))
             print("No catalogs fetched; existing reports were preserved.")
             return 1
         source = save_snapshot(raw, statuses, args.data_dir)
     bag_group = {"standard": "Standard offers", "retail": "Retail (150–500g)", "small": "Small (≤150g)", "bulk": "Bulk (>500g)", "all": "All"}[args.bag_group]
-    write_reports(raw, statuses, preferences, previous, source, args.output_dir, bag_group)
+    write_reports(raw, statuses, preferences, previous, source, args.output_dir, bag_group, max_age_days=args.max_age_days)
+    payload = publish(raw, statuses, previous, load_roasters(args.roasters), source, args.output_dir,
+                      site_dir=None if args.no_site else args.site_dir)
+    if args.notify:
+        from notify import notify
+        config = json.loads((args.site_dir / "config.json").read_text())
+        notify(payload["summary"], args.output_dir, config.get("group_email"))
     return 2 if any(s["status"] == "failed" for s in statuses) else 0
 
 

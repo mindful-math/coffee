@@ -1,0 +1,34 @@
+# User-requested shops. Existing domains refresh their registered configuration.
+https://www.allelocoffee.com/coffee-shop
+https://www.lafincacoffee.shop/
+https://promethiumcoffee.com/
+https://broadsheetcoffee.com/
+https://neighborscoffee.shop/
+https://laluzcoffee.com/
+
+# Additional user-requested shops.
+https://paddleandbrew.us/
+https://xelaroasters.com/
+https://ceto.coffee/collections/frontpage
+https://bigsurcafe.com/
+https://www.swingscoffee.com/collections/all-coffee
+https://shavicoffee.com/
+https://helmcoffeeroasters.com/
+https://www.afterglowcoffee.com/shop
+https://mirracoffee.com/
+https://basecoatcoffee.com/
+https://shoebox.coffee/
+https://midastouchcoffee.com/
+
+# Additional East Coast roasters, verified against their own storefronts.
+https://speedwellcoffee.com/
+https://littleampscoffee.com/collections/coffee
+https://blackinkcoffee.com/
+https://www.lineageroasting.com/
+https://deansbeans.com/
+https://briocoffeeworks.com/
+https://www.devocion.com/
+https://rookcoffee.com/
+
+# West Coast expansion.
+https://blackoakcoffee.com/

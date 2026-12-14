@@ -1,0 +1,13 @@
+# Public catalogs verified for the Reston / Northern Virginia / DC area.
+# ./test --file roaster-seeds-dmv.txt --review
+https://beaneticscoffee.com/
+https://www.cervantescoffee.com/
+https://cafekreyol.com/
+https://compasscoffee.com/
+https://commonwealthjoe.com/
+https://mayorgacoffee.com/
+https://weirdbrothers.com/
+https://www.swingscoffee.com/collections/all-coffee
+https://paddleandbrew.us/
+https://montacoffeeco.com/
+https://neighborscoffee.shop/

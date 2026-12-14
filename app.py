@@ -35,7 +35,8 @@ preferences_text = st.sidebar.text_area("Preferences (one per line)", "\n".join(
                                         help="Saved weekly preferences live in pref.txt. Edits here preview the ranking.")
 preferences = [line.split("#", 1)[0].strip() for line in preferences_text.splitlines() if line.split("#", 1)[0].strip()]
 bag_group = st.sidebar.selectbox("Bag size", ["Standard offers", "Retail (150–500g)", "Small (≤150g)", "Bulk (>500g)", "All"])
-ranked = rank_coffees(raw, preferences, bag_group)
+max_age_days = st.sidebar.number_input("Maximum catalog age (days)", min_value=1, value=7)
+ranked = rank_coffees(raw, preferences, bag_group, max_age_days=max_age_days)
 previous = prior_inventory(ROOT / "data", source) if source else pd.DataFrame()
 ranked, _ = add_changes(ranked, raw, previous)
 
@@ -63,6 +64,12 @@ if st.sidebar.checkbox("Northeast roasters only"):
     roasters = [name for name in roasters if name in northeast_names]
 selected_roasters = st.sidebar.multiselect("Roasters", roasters, default=roasters)
 view = ranked[ranked["Currency"].isin(selected_currencies) & ranked["Roaster"].isin(selected_roasters)]
+for label in ["Coffee type", "Variety", "Process group"]:
+    choices = sorted(view[label].unique())
+    chosen = st.sidebar.multiselect(label, choices, default=choices)
+    view = view[view[label].isin(chosen)]
+if st.sidebar.checkbox("Recent catalog checks only"):
+    view = view[view["Freshness"] == "Recent catalog check"]
 if st.sidebar.checkbox("Preference matches only"):
     view = view[view["Preference score"] > 0]
 if st.sidebar.checkbox("New, restocked or changed only"):
@@ -73,12 +80,19 @@ left.metric("Available coffees", len(view))
 middle.metric("Matching your preferences", int((view["Preference score"] > 0).sum()))
 right.metric("Roasters", view["Roaster"].nunique())
 st.caption("Prices exclude shipping, tax and discounts. Per 250g is an equivalent price; actual bags can differ. "
-           "Currency groups and small / retail / bulk bags are kept separate. Lower price does not measure cup quality.")
+           "Currency groups, bag bands, blends and field blends are kept separate. Lower price does not measure cup quality.")
+st.caption("Catalog and page checks record retrieval time, not bean freshness. Harvest dates and listing updates are not roast dates. "
+           "Blank metadata means not disclosed. Roast dates are shown as listed; omitted years remain unknown. "
+           "Rest advice comes from the source. A ‘rested’ label does not verify batch age.")
+if (view["Freshness"] != "Recent catalog check").any():
+    st.warning("Some catalog checks are stale or have unknown/future dates. These listings have no price rating and cannot influence benchmarks.")
 
 with st.expander("How the value comparison works"):
-    st.write("Each coffee is compared with other roasters in the same currency, bag-size band and decaf status. "
-             "If a preference has at least three matching coffees from two other roasters, use that group. "
-             "Otherwise, use all coffees in the size band. Take each peer roaster’s median price, then the median "
+    st.write("Each coffee is compared with other roasters in the same currency, bag-size band, decaf status and declared coffee type. "
+             "Blends, field blends, single-origin lots and unknown types stay separate. Prefer variety + process, then variety, "
+             "then process, then a shared preference, then the same type in the size band. "
+             "Each comparison needs three coffees from two other roasters. Broader fallbacks disclose what is uncontrolled. "
+             "Only recent catalog checks can receive or influence ratings. Take each peer roaster’s median price, then the median "
              "of those medians. At least 15% cheaper is ‘Lower price’; at least 15% more is ‘Higher price’. "
              "The comparison column shows the baseline, and peer counts show how much evidence supports it. "
              "Standard offers selects one bag per coffee: retail first, otherwise small, otherwise bulk. "
@@ -98,7 +112,7 @@ else:
     st.dataframe(matches.reindex(columns=FEED_COLUMNS), hide_index=True, column_config=columns, width="stretch")
 
 st.subheader("Roasters compared")
-st.caption("Sorted by median relative price within each currency and size band. Catalog mix can affect the result; check individual coffees below.")
+st.caption("Split by currency, size band, coffee type and process. Varieties and lots can still differ within a row; check individual coffees below.")
 st.dataframe(roaster_summary(view), hide_index=True, width="stretch")
 
 st.subheader("All available coffees")

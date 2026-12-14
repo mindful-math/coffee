@@ -1,10 +1,29 @@
-*.swp
+# Local environments, caches and editor files.
 venv/
+.venv/
 __pycache__/
-reports/
-data/raw_data_*.status.json
-data/raw_data_????????_??????_*.csv
+*.py[cod]
 .pytest_cache/
+*.swp
+.DS_Store
 
+# SMTP credentials and other local secrets. Keep examples credential-free.
+.env
+.env.*
+!.env.example
+!.env.sample
+.secrets/
+secrets.*
+credentials*.json
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
 
-weekly.log
+# Generated catalogs, diagnostics, email drafts and delivery state.
+# Older CSVs already tracked by Git remain tracked; these rules cover new files.
+/data/*.csv
+/data/*.status.json
+/reports/
+*.log

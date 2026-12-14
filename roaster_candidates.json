@@ -1,0 +1,292 @@
+[
+  {
+    "name": "Acoustic Java",
+    "url": "https://acousticjava.com/",
+    "discovered_from": "https://www.roastlocal.com/massachusetts/worcester/acoustic-java",
+    "checked_at": "2026-12-13T21:26:46.313768+00:00",
+    "http_status": 200,
+    "adapter_status": "Live coffee catalog verified and imported"
+  },
+  {
+    "name": "Snowy Owl",
+    "url": "https://socoffee.co/",
+    "discovered_from": "https://www.roastlocal.com/massachusetts/brewster/snowy-owl-coffee-roasters",
+    "checked_at": "2026-12-13T21:26:46.516713+00:00",
+    "http_status": 200,
+    "adapter_status": "Live coffee catalog verified and imported"
+  },
+  {
+    "name": "Honeysuckle",
+    "url": "https://www.honeysuckleroasterycafe.com/",
+    "discovered_from": "https://www.roastlocal.com/massachusetts/uxbridge/honeysuckle-roastery-and-cafe",
+    "checked_at": "2026-12-13T21:26:46.679248+00:00",
+    "http_status": 404,
+    "adapter_status": "No supported public Shopify metadata"
+  },
+  {
+    "name": "Afterglow Coffee Cooperative",
+    "url": "https://www.afterglowcoffee.com/shop",
+    "checked_at": "2026-12-13T23:43:48.557137+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/afterglowcoffee.com/review.md"
+  },
+  {
+    "name": "Allelo Coffee",
+    "url": "https://www.allelocoffee.com/coffee-shop",
+    "checked_at": "2026-12-13T23:37:23.987567+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/allelocoffee.com/review.md"
+  },
+  {
+    "name": "Base Coat Coffee",
+    "url": "https://basecoatcoffee.com",
+    "checked_at": "2026-12-13T23:41:59.513383+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/basecoatcoffee.com/review.md"
+  },
+  {
+    "name": "Big Sur Coffee",
+    "url": "https://bigsurcafe.com",
+    "checked_at": "2026-12-13T23:40:47.933987+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/bigsurcafe.com/review.md"
+  },
+  {
+    "name": "Black Ink Coffee Company",
+    "url": "https://blackinkcoffee.com",
+    "checked_at": "2026-12-13T23:38:32.331388+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/blackinkcoffee.com/review.md"
+  },
+  {
+    "name": "Black Oak Coffee Roasters",
+    "url": "https://blackoakcoffee.com",
+    "checked_at": "2026-12-13T23:40:03.337380+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/blackoakcoffee.com/review.md"
+  },
+  {
+    "name": "Brio Coffeeworks",
+    "url": "https://briocoffeeworks.com",
+    "checked_at": "2026-12-13T23:39:25.507934+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/briocoffeeworks.com/review.md"
+  },
+  {
+    "name": "Broadsheet",
+    "url": "https://broadsheetcoffee.com",
+    "checked_at": "2026-12-13T23:37:32.103661+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/broadsheetcoffee.com/review.md"
+  },
+  {
+    "name": "CETO",
+    "url": "https://ceto.coffee/collections/frontpage",
+    "checked_at": "2026-12-13T23:43:56.339010+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/ceto.coffee/review.md"
+  },
+  {
+    "name": "Dean's Beans Organic Coffee Company",
+    "url": "https://deansbeans.com",
+    "checked_at": "2026-12-13T23:38:49.313299+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/deansbeans.com/review.md"
+  },
+  {
+    "name": "Devoción Coffee",
+    "url": "https://www.devocion.com",
+    "checked_at": "2026-12-13T23:39:37.372132+00:00",
+    "adapter_status": "No available coffees with a usable price and bag size; registry and table were preserved",
+    "review_report": "reports/tests/devocion.com/review.md"
+  },
+  {
+    "name": "Helm Coffee",
+    "url": "https://helmcoffeeroasters.com",
+    "checked_at": "2026-12-13T23:41:27.048198+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/helmcoffeeroasters.com/review.md"
+  },
+  {
+    "name": "lafincacoffee.shop",
+    "url": "https://www.lafincacoffee.shop",
+    "checked_at": "2026-12-13T22:16:35.321040+00:00",
+    "adapter_status": "Square Online detected; its catalog needs a separate adapter. No supported priced bean catalog was found; nothing added",
+    "review_report": "reports/tests/lafincacoffee.shop/review.md"
+  },
+  {
+    "name": "La Luz Coffee",
+    "url": "https://laluzcoffee.com",
+    "checked_at": "2026-12-13T23:38:02.350390+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/laluzcoffee.com/review.md"
+  },
+  {
+    "name": "Lineage Coffee Roasting",
+    "url": "https://www.lineageroasting.com",
+    "checked_at": "2026-12-13T23:38:41.181146+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/lineageroasting.com/review.md"
+  },
+  {
+    "name": "Little Amps",
+    "url": "https://littleampscoffee.com/collections/coffee",
+    "checked_at": "2026-12-13T23:38:24.348221+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/littleampscoffee.com/review.md"
+  },
+  {
+    "name": "Midas",
+    "url": "https://midastouchcoffee.com",
+    "checked_at": "2026-12-13T23:43:29.233125+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/midastouchcoffee.com/review.md"
+  },
+  {
+    "name": "Mirra Coffee",
+    "url": "https://mirracoffee.com",
+    "checked_at": "2026-12-13T23:41:45.177148+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/mirracoffee.com/review.md"
+  },
+  {
+    "name": "Neighbors Coffee Roasters",
+    "url": "https://neighborscoffee.shop",
+    "checked_at": "2026-12-13T23:37:51.296398+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/neighborscoffee.shop/review.md"
+  },
+  {
+    "name": "Paddle & Brew",
+    "url": "https://paddleandbrew.us",
+    "checked_at": "2026-12-13T23:40:25.531615+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/paddleandbrew.us/review.md"
+  },
+  {
+    "name": "Promethium Coffee",
+    "url": "https://promethiumcoffee.com",
+    "checked_at": "2026-12-13T23:43:53.722238+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/promethiumcoffee.com/review.md"
+  },
+  {
+    "name": "Rook Coffee",
+    "url": "https://rookcoffee.com",
+    "checked_at": "2026-12-13T23:39:42.728304+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/rookcoffee.com/review.md"
+  },
+  {
+    "name": "Shavi Coffee Roasters",
+    "url": "https://shavicoffee.com",
+    "checked_at": "2026-12-13T23:41:20.892747+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/shavicoffee.com/review.md"
+  },
+  {
+    "name": "Shoebox Coffee",
+    "url": "https://shoebox.coffee",
+    "checked_at": "2026-12-13T23:44:04.436753+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/shoebox.coffee/review.md"
+  },
+  {
+    "name": "Speedwell Coffee",
+    "url": "https://speedwellcoffee.com",
+    "checked_at": "2026-12-13T23:38:07.421118+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/speedwellcoffee.com/review.md"
+  },
+  {
+    "name": "Swing's Coffee Roasters",
+    "url": "https://www.swingscoffee.com/collections/all-coffee",
+    "checked_at": "2026-12-13T23:41:13.122772+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/swingscoffee.com/review.md"
+  },
+  {
+    "name": "Theory Coffee Roasters",
+    "url": "https://theorycoffee.com",
+    "checked_at": "2026-12-13T22:19:34.021990+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/theorycoffee.com/review.md"
+  },
+  {
+    "name": "XELA ROASTERS",
+    "url": "https://xelaroasters.com",
+    "checked_at": "2026-12-13T23:43:43.260964+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/xelaroasters.com/review.md"
+  },
+  {
+    "name": "Beanetics Coffee Roasters",
+    "url": "https://beaneticscoffee.com/",
+    "checked_at": "2026-12-14T00:09:22.452556+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/beaneticscoffee.com/review.md"
+  },
+  {
+    "name": "Cervantes Coffee Roasters",
+    "url": "https://www.cervantescoffee.com/",
+    "checked_at": "2026-12-14T00:09:50.271838+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/cervantescoffee.com/review.md"
+  },
+  {
+    "name": "Cafe Kreyol",
+    "url": "https://cafekreyol.com/",
+    "checked_at": "2026-12-14T00:16:15.544608+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/cafekreyol.com/review.md"
+  },
+  {
+    "name": "Compass Coffee",
+    "url": "https://compasscoffee.com/",
+    "checked_at": "2026-12-14T00:11:57.724697+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/compasscoffee.com/review.md"
+  },
+  {
+    "name": "Commonwealth Joe Coffee Roasters",
+    "url": "https://commonwealthjoe.com/",
+    "checked_at": "2026-12-14T00:12:09.665608+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/commonwealthjoe.com/review.md"
+  },
+  {
+    "name": "Mayorga Coffee",
+    "url": "https://mayorgacoffee.com/",
+    "checked_at": "2026-12-14T00:12:21.572415+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/mayorgacoffee.com/review.md"
+  },
+  {
+    "name": "Weird Brothers Coffee",
+    "url": "https://weirdbrothers.com/",
+    "checked_at": "2026-12-14T00:12:40.434306+00:00",
+    "adapter_status": "Live catalog verified and imported",
+    "review_report": "reports/tests/weirdbrothers.com/review.md"
+  },
+  {
+    "name": "caffeamouri.com",
+    "url": "https://www.caffeamouri.com/",
+    "checked_at": "2026-12-14T00:07:01.431915+00:00",
+    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
+    "review_report": "reports/tests/caffeamouri.com/review.md"
+  },
+  {
+    "name": "rarebirdcoffee.com",
+    "url": "https://www.rarebirdcoffee.com/",
+    "checked_at": "2026-12-14T00:07:01.826000+00:00",
+    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
+    "review_report": "reports/tests/rarebirdcoffee.com/review.md"
+  },
+  {
+    "name": "foundation-coffee.com",
+    "url": "https://www.foundation-coffee.com/",
+    "checked_at": "2026-12-14T00:07:24.687866+00:00",
+    "adapter_status": "Square Online detected; its catalog needs a separate adapter. No supported priced bean catalog was found; nothing added",
+    "review_report": "reports/tests/foundation-coffee.com/review.md"
+  }
+]

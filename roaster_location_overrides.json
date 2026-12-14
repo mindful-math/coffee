@@ -1,0 +1,18 @@
+{
+  "cafekreyol.com": {
+    "city": "Manassas",
+    "state": "Virginia",
+    "country": "US",
+    "postal_code": "20109",
+    "location_source": "https://cafekreyol.com/contact/",
+    "note": "Published office/roastery address: 7008 Wellington Rd, Manassas, VA 20109. Coordinates approximate the city center."
+  },
+  "cervantescoffee.com": {
+    "city": "Springfield",
+    "state": "Virginia",
+    "country": "US",
+    "postal_code": "22153",
+    "location_source": "https://www.cervantescoffee.com/pages/contact-backup",
+    "note": "Published roastery address: 7644 Fullerton Rd, Unit 1, Springfield, VA 22153. ZIP disambiguates similarly named Virginia places."
+  }
+}
