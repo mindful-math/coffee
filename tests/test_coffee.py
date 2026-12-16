@@ -62,6 +62,11 @@ class ScrapeTests(unittest.TestCase):
         self.assertFalse(is_coffee({"title": "Village Blend", "product_type": "Coffee", "tags": ["wholesale-only"]}))
         self.assertFalse(is_coffee({"title": "Drift & Bloom", "product_type": "Ceramics", "body_html": "Espresso cups"}))
 
+    def test_blank_names_and_sweatshirts_are_not_coffee_even_in_trusted_collections(self):
+        for title in ['', '   ', 'Coffee Plant Roaster Zip-Up Sweatshirt', 'Coffee Hoodies']:
+            self.assertFalse(is_coffee({'title':title,'product_type':'Coffee','body_html':'Whole bean coffee'},True))
+        self.assertTrue(is_coffee({'title':'Sweater Weather Blend','product_type':'Coffee'},True))
+
     def test_variants_keep_sizes_availability_and_full_description(self):
         product = {"id": 1, "title": "Test coffee", "handle": "test", "body_html": "<p>" + "a " * 200 + "java</p>",
                    "variants": [{"id": 2, "title": "250g / Whole Bean", "grams": 340, "price": "20", "available": True},

@@ -10,6 +10,7 @@ import unicodedata
 import pandas as pd
 
 from scrape import ROOT, collect, load_roasters, save_snapshot
+from roaster_identity import name_aliases, rename_inventory, rename_statuses
 from coffee_metadata import (DATE_COLUMNS, METADATA_COLUMNS, extract_metadata,
                              process_group, variety_key)
 from publish import DEFAULT_SITE, publish
@@ -158,12 +159,22 @@ def roaster_summary(feed):
             .sort_values(["Currency", "Bag group", "Coffee type", "Process group", "Median vs peers (%)", "Median /250g"]))
 
 
-def read_snapshot(path):
-    return pd.read_csv(path, dtype={"Product ID": str, "Variant ID": str})
+def identity_registry(roasters=None):
+    if roasters is not None:
+        return roasters
+    path = ROOT / 'roasters.json'
+    return json.loads(path.read_text()) if path.exists() else []
 
 
-def prior_inventory(directory, current=None):
+def read_snapshot(path, roasters=None):
+    raw = pd.read_csv(path, dtype={"Product ID": str, "Variant ID": str})
+    return rename_inventory(raw, name_aliases(identity_registry(roasters)))
+
+
+def prior_inventory(directory, current=None, *, roasters=None):
     """Use each roaster's latest successful check, skipping failures in recent runs."""
+    registry = identity_registry(roasters)
+    aliases = name_aliases(registry)
     previous, found = [], set()
     for path in sorted(Path(directory).glob("raw_data_*.csv"), reverse=True):
         if current is not None and path.resolve() == Path(current).resolve():
@@ -174,10 +185,10 @@ def prior_inventory(directory, current=None):
         if not status_path.exists():
             continue  # Old files lack currency, stable variants and coverage evidence.
         statuses = json.loads(status_path.read_text())
-        successful = {s["roaster"] for s in statuses if s["status"] == "ok"} - found
+        successful = {aliases.get(s["roaster"], s["roaster"]) for s in statuses if s["status"] == "ok"} - found
         if not successful:
             continue
-        df = read_snapshot(path)
+        df = read_snapshot(path, registry)
         if not {"Currency", "Variant ID"}.issubset(df.columns):
             continue
         previous.append(df[df["Roaster"].isin(successful)])
@@ -342,22 +353,24 @@ def main():
     if not 0 < args.max_age_days < float("inf"):
         parser.error("--max-age-days must be positive and finite")
     preferences = read_preferences(args.prefs)
-    previous = read_snapshot(args.previous) if args.previous else prior_inventory(args.data_dir, args.from_csv)
+    roasters = load_roasters(args.roasters)
+    previous = read_snapshot(args.previous, roasters) if args.previous else prior_inventory(args.data_dir, args.from_csv, roasters=roasters)
     if args.from_csv:
-        source, raw = args.from_csv, read_snapshot(args.from_csv)
+        source, raw = args.from_csv, read_snapshot(args.from_csv, roasters)
         status_path = source.with_suffix(".status.json")
         statuses = json.loads(status_path.read_text()) if status_path.exists() else [
             {"roaster": name, "status": "ok", "variants": len(group)} for name, group in raw.groupby("Roaster")]
     else:
-        raw, statuses = collect(load_roasters(args.roasters), details=not args.no_details)
+        raw, statuses = collect(roasters, details=not args.no_details)
         if raw.empty:
             print(json.dumps(statuses, indent=2))
             print("No catalogs fetched; existing reports were preserved.")
             return 1
         source = save_snapshot(raw, statuses, args.data_dir)
+    statuses = rename_statuses(statuses, name_aliases(roasters))
     bag_group = {"standard": "Standard offers", "retail": "Retail (150–500g)", "small": "Small (≤150g)", "bulk": "Bulk (>500g)", "all": "All"}[args.bag_group]
     write_reports(raw, statuses, preferences, previous, source, args.output_dir, bag_group, max_age_days=args.max_age_days)
-    payload = publish(raw, statuses, previous, load_roasters(args.roasters), source, args.output_dir,
+    payload = publish(raw, statuses, previous, roasters, source, args.output_dir,
                       site_dir=None if args.no_site else args.site_dir)
     if args.notify:
         from notify import notify

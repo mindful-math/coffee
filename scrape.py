@@ -25,8 +25,8 @@ COLUMNS = ["Roaster", "State", "Country", "Roaster city", "Bean Name", "Product 
            "Description_Snippet", "Description", "Tags", "Listing status", *METADATA_COLUMNS, *DATE_COLUMNS]
 WEIGHT_RE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?|\.\d+)\s*-?\s*(kilograms?|kilos?|kg|grams?|gms?|grs?|g|ounces?|oz|pounds?|lbs?)\b", re.I)
 EXCLUDE = re.compile(
-    r"\b(subscription|instant|tea|matcha|cascara|chocolate|cocoa|soda|milk|"
-    r"merch(?:andise)?|apparel|(?:t[ -]?)?shirts?|long sleeves?|handbooks?|unroasted|containers?|greeting cards?|hoodie|hats?|caps?|mugs?|cups?|"
+    r"\b(subscription|instant|teas?|matcha|cascara|chocolate|cocoa|soda|milk|"
+    r"candles?|merch(?:andise)?|apparel|(?:t[ -]?|sweat)?shirts?|long sleeves?|handbooks?|unroasted|containers?|greeting cards?|hoodies?|hats?|caps?|mugs?|cups?|"
     r"brewers?|grinders?|kettles?|filters?|drippers?|accessor(?:y|ies)|equipment|"
     r"stickers?|posters?|totes?|spoons?|gift(?:\s*(?:cards?|sets?))?|bundles?|samplers?|samples?\s+sets?|"
     r"sets?|packs?|box(?:es|ed)?|trios?|duos?|flights?|kits?|part(?:y|ies)|experiences?|classes?|workshops?|tickets?|green\s+coffee|"
@@ -37,7 +37,7 @@ EXCLUDE = re.compile(
     r"aeropress|moccamaster|technivorm|v60|french\s+press|espresso\s+machines?|coffee\s+makers?|"
     r"jute|steeped|sachets?|single[ -]+serve|concentrate|honor\s+cart|tin\s+sign|can\s+glass|third\s+wave\s+water|"
     r"cold\s+brew\s+(?:cans?|pouches|keg)|coffee\s+blossom\s+honey|minerals?|baristatears|naviduo|roasters?\s+choice)\b", re.I)
-EXCLUDE_TYPE = re.compile(r"\b(gear|brewing|drinkware|ceramics?|supplies|logoware|collateral|vinyl|wearables|education|cleaning|pastry|events?|referral|sundry|rtd|chilled|foods?|groceries|grocery|legumes|art|hardware)\b", re.I)
+EXCLUDE_TYPE = re.compile(r"\b(gear|brewing|drinkware|ceramics?|supplies|logoware|collateral|vinyl|wearables|education|cleaning|pastry|events?|referral|sundry|rtd|chilled|foods?|groceries|grocery|legumes|art|hardware|wines?|spirits?|beers?|teas?|cacao|wares?|parts?|service|nuts?|hoppers?|burrs?|portafilters?|boilers?|solenoids?|valves?|motors?|pumps?|thermostats?|sensors?|green|unroasted)\b", re.I)
 MULTIPACK = re.compile(r"\b(?:case\s*(?:pack|(?:of\s*)?\d)|\d+\s*-?\s*(?:bags?\b|p[ak](?:ck)?\b|[x×]\s*-?\s*\d))", re.I)
 EXCLUDE_VARIANT = re.compile(r'\b(?:single[ -]+serve|capsules?|pods?|k[ -]?cups?)\b', re.I)
 
@@ -115,7 +115,9 @@ def variant_weight(product, variant):
 
 
 def is_coffee(product, trusted_collection=False):
-    title = product.get("title", "")
+    title = str(product.get("title") or "").strip()
+    if not title:
+        return False
     kind = product.get("product_type", "") or ""
     tags = product.get("tags") or []
     if isinstance(tags, str):
@@ -128,7 +130,11 @@ def is_coffee(product, trusted_collection=False):
         return False
     if EXCLUDE.search(title) or EXCLUDE.search(kind) or EXCLUDE_TYPE.search(kind) or MULTIPACK.search(title):
         return False
+    if re.search(r'\bcacao\b',title,re.I) and not re.search(r'\bcoffees?\b',kind,re.I):
+        return False
     text = BeautifulSoup(product.get("body_html") or "", "html.parser").get_text(" ", strip=True)
+    if re.search(r'\b(?:Camellia (?:sinensis|taliensis)|Yunnan large leaf)\b', text, re.I):
+        return False
     if re.search(r'\b(?:local shops? use only|this (?:class|course|workshop)|in this (?:class|course|workshop))\b', title + ' ' + text, re.I):
         return False
     if re.search(r'\(\d+\s+pages\)', text[:120], re.I):

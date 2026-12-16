@@ -18,6 +18,9 @@ from normalization import places, process as normalize_process, varieties, roast
 from coverage_report import coverage_records, merge_coverage
 from roaster_rules import corrected_metadata, variety_conflict, extracted_metadata, active_override
 from roaster_locations import coordinates_valid
+from roaster_identity import name_aliases, rename_inventory, rename_statuses
+from catalogue_scope import scoped_roasters, scoped_discovery
+from audit_catalogue import audit_issues
 
 DEFAULT_SITE = ROOT.parent / "mindful-math" / "coffee"
 FIELDS = ["roaster", "roaster_url", "coffee", "coffee_url", "date_fetched",
@@ -27,13 +30,13 @@ FIELDS = ["roaster", "roaster_url", "coffee", "coffee_url", "date_fetched",
           "page_status", "page_checked_at", "listing_status", "metadata_review", "roast_level", "roast_level_source", "blend",
           "roaster_location", "roaster_city", "roaster_region", "roaster_country", "roaster_latitude", "roaster_longitude", "roaster_location_accuracy",
           "roaster_location_source", "roaster_geocoding_source", "blend_kind", "blend_evidence", "multiple_varieties",
-          "origin_regions", "varietal_source", "varietal_declared"]
+          "origin_regions", "varietal_source", "varietal_declared", "process_source"]
 # Only the requested comparison facts define a duplicate. IDs, grind options,
 # page-check times and packaging evidence must not create extra price offers.
 IDENTITY = [f for f in FIELDS if f not in {"date_fetched", "weight_source", "coffee_type", "process_group", "shipping_weight_g",
                                          "bag_label", "varietals", "origin_countries", "location_source", "page_status", "page_checked_at", "listing_status", "metadata_review",
                                          "roast_level_source", "roaster_latitude", "roaster_longitude", "roaster_location_accuracy", "roaster_location_source", "roaster_geocoding_source",
-                                         "blend_kind", "blend_evidence", "multiple_varieties", "origin_regions", "varietal_source", "varietal_declared"}]
+                                         "blend_kind", "blend_evidence", "multiple_varieties", "origin_regions", "varietal_source", "varietal_declared", "process_source"}]
 
 
 def safe_url(value):
@@ -67,6 +70,7 @@ def deduplicate(records):
 
 def table_records(raw, roasters):
     registry = {r["name"]: r for r in roasters}
+    raw = rename_inventory(raw, name_aliases(roasters))
     records = []
     for row in raw.fillna("").to_dict("records"):
         if str(row.get("Available", "")).lower() not in {"true", "1", "1.0", "yes"}:
@@ -129,7 +133,7 @@ def table_records(raw, roasters):
             str(row.get("Weight source", "")), str(row.get("Coffee type", "")), process_group(process), shipping_weight,
         ]))
         record.update(location, varietals=varietals, bag_label=str(row.get("Variant", "")))
-        record.update(varietal_source=varietal_source, varietal_declared=', '.join(declared_varietals))
+        record.update(varietal_source=varietal_source, varietal_declared=', '.join(declared_varietals), process_source=str(row.get('Process','')))
         record.update(page_status=str(row.get('Page status','Not checked')),
                       page_checked_at=str(row.get('Page Checked At','')), listing_status=str(row.get('Listing status','Catalog only')),
                       metadata_review=metadata_review)
@@ -191,7 +195,8 @@ def newsletter(summary):
     lines = ["# Coffee table update", "", summary["title"], "", f"Latest catalog fetch: {summary['date_fetched'] or 'Unknown'}", ""]
     for row in summary["new_coffees"]:
         details = "; ".join(row[k] for k in ["varietal", "process", "location"] if row[k])
-        lines.append(f"- {row['roaster']} — {row['coffee']}" + (f": {details}" if details else "") + f"\n  {row['coffee_url']}")
+        line = f"- {row['roaster']} — {row['coffee']}" + (f": {details}" if details else "")
+        lines.append(line.rstrip() + f"\n  {row['coffee_url']}")
     if not summary["new_coffees"]:
         lines.append("No newly listed coffees identified in this comparison.")
     lines += ["", "Summaries use disclosed catalog metadata. Shipping and taxes are excluded.",
@@ -221,7 +226,7 @@ def write_feed(updates, directory, site_url):
     (directory / "feed.xml").write_bytes(ET.tostring(feed, encoding="utf-8", xml_declaration=True))
 
 
-def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_SITE):
+def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_SITE, *, discovery=None, metadata_only=False):
     config, site_url = {}, "https://mindful-math.github.io/coffee/"
     if site_dir is not None:
         site_dir = Path(site_dir)
@@ -233,10 +238,27 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
             raise ValueError("config.json site_url must be an HTTPS URL ending in /")
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
+    aliases = name_aliases(roasters)
+    raw, previous = rename_inventory(raw, aliases), rename_inventory(previous, aliases)
+    statuses = rename_statuses(statuses, aliases)
+    countries = set(config.get('roaster_countries', []))
+    all_roasters = roasters
+    if countries:
+        roasters = scoped_roasters(roasters, countries)
+        allowed = {r['name'] for r in roasters}
+        raw = raw[raw['Roaster'].isin(allowed)] if not raw.empty else raw
+        previous = previous[previous['Roaster'].isin(allowed)] if not previous.empty else previous
+        statuses = [s for s in statuses if s['roaster'] in allowed]
     inventory = current_inventory(raw, previous, statuses)
     records = table_records(inventory, roasters)
-    discovery_path = ROOT / 'roaster_candidates.json'
-    discovery = json.loads(discovery_path.read_text()) if discovery_path.exists() else []
+    issues = audit_issues(records, countries)
+    if issues:
+        sample = '; '.join(f"{r['field']}: {r['value']}" for r in issues[:5])
+        raise ValueError(f'Catalogue facet audit failed ({len(issues)} values): {sample}')
+    if discovery is None:
+        discovery_path = ROOT / 'roaster_candidates.json'
+        discovery = json.loads(discovery_path.read_text()) if discovery_path.exists() else []
+    discovery = scoped_discovery(discovery, all_roasters, countries)
     coverage = merge_coverage(coverage_records(inventory,records,roasters), discovery, statuses)
     facet_aliases = {}
     if site_dir is not None and (site_dir / 'data.json').exists():
@@ -257,10 +279,32 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
             old_farm, new_farm = old.get('origin_farm'), current_farms.get(old.get('coffee_url'))
             if old_farm and new_farm and old_farm != new_farm:
                 farm_aliases[old_farm] = [new_farm]
+    if site_dir is not None and (site_dir / 'data.json').exists():
+        current_places = {r['name']:roaster_place(r.get('city',''),r.get('state',''),r.get('country','')) for r in roasters}
+        for old in old_payload.get('offers', []):
+            place = current_places.get(aliases.get(old['roaster'],old['roaster']))
+            if place:
+                for field,new in zip(['roaster_city','roaster_region','roaster_country'],place):
+                    previous_value = old.get(field) or 'Unknown'
+                    if new and previous_value != new:
+                        facet_aliases.setdefault(field, {})[previous_value] = [new]
+            old_process = old.get('process','')
+            new_process = normalize_process(old_process)
+            if old_process and old_process != new_process:
+                facet_aliases.setdefault('process', {})[old_process] = [new_process] if new_process else []
+    if aliases:
+        facet_aliases.setdefault('roaster', {}).update({old:[new] for old,new in aliases.items()})
     pd.DataFrame(coverage).convert_dtypes().to_csv(output / 'coverage.csv',index=False)
     previous_records = table_records(previous, roasters)
     history_path = output / "table_history.csv"
     history = pd.read_csv(history_path, keep_default_na=False).to_dict("records") if history_path.exists() else []
+    registry = {r['name']:r for r in roasters}
+    if countries:
+        history = [row for row in history if aliases.get(row.get('roaster'), row.get('roaster')) in registry]
+    for row in history:
+        if row.get('roaster') in aliases:
+            row['roaster'] = aliases[row['roaster']]
+            row['roaster_url'] = registry[row['roaster']]['url']
     same_fetch = {(r['roaster'], r['coffee_url'], r['date_fetched']):r for r in records}
     for row in history:
         corrected = same_fetch.get((row.get('roaster'), row.get('coffee_url'), row.get('date_fetched')))
@@ -269,7 +313,7 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
             # Prices, quantities and older observations remain their own facts.
             row.update({key:corrected.get(key, '') for key in ['varietal','varietals','varietal_source','varietal_declared','metadata_review',
                        'process','location','origin_country','origin_countries','origin_city','origin_region','origin_regions','origin_farm','location_source',
-                       'blend','blend_kind','blend_evidence','multiple_varieties']})
+                       'blend','blend_kind','blend_evidence','multiple_varieties','process_source']})
     if history and 'bag_label' not in history[0]:
         # Old exports dropped variant labels, so case packs cannot be repaired
         # from that CSV alone. Rebuild from the retained source snapshots.
@@ -284,6 +328,10 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
         if snapshots:
             history = snapshots
     for row in history:
+        city, region, country = roaster_place(row.get('roaster_city',''),row.get('roaster_region',''),row.get('roaster_country',''))
+        if not country and row.get('roaster') in registry:
+            country = roaster_place('', '', registry[row['roaster']].get('country',''))[2]
+        row.update(roaster_city=city,roaster_region=region,roaster_country=country)
         for field in ["bag_price_usd", "bag_quantity_g", "price_per_250g_usd", "bag_price", "price_per_250g", "shipping_weight_g"]:
             row[field] = number(row.get(field))
         row['varietals'] = varieties(row.get('varietal', ''))
@@ -311,6 +359,19 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
     csv(deduplicate(history + records), history_path)
     csv(records, output / 'table.csv')
     summary = change_summary(records, previous_records, source)
+    if metadata_only and site_dir is not None and (site_dir/'data.json').exists():
+        # Metadata repairs update an existing event; they are not a new stock/price observation.
+        summary = dict(old_payload.get('summary', summary))
+        current = {(r['roaster'],r['coffee_url']):r for r in records}
+        retained = []
+        for coffee in summary.get('new_coffees', []):
+            row = current.get((aliases.get(coffee['roaster'],coffee['roaster']),coffee['coffee_url']))
+            if row:
+                retained.append({key:row[key] for key in ['roaster','coffee','coffee_url','location','varietal','process']})
+        summary['new_coffees'] = retained
+        dates = [r['date_fetched'] for r in records if timestamp(r['date_fetched'])>=0]
+        summary['date_fetched'] = max(dates,key=timestamp) if dates else ''
+        summary['title'] = 'Coffee table baseline' if summary.get('baseline') else f"{len(retained)} new coffees; {summary.get('price_changes',0)} bag price changes"
     summary["table_url"] = site_url
     (output / "newsletter.md").write_text(newsletter(summary), encoding="utf-8")
     if config.get("group_email"):
@@ -322,10 +383,19 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
     if site_dir is not None:
         updates_path = site_dir / "updates.json"
         updates = json.loads(updates_path.read_text()) if updates_path.exists() else []
+        for update in updates:
+            if countries:
+                update['new_coffees'] = [r for r in update.get('new_coffees',[]) if aliases.get(r['roaster'],r['roaster']) in registry]
+            for coffee in update.get('new_coffees', []):
+                coffee['roaster'] = aliases.get(coffee['roaster'], coffee['roaster'])
+                coffee['varietal'] = ', '.join(varieties(coffee.get('varietal','')))
+                coffee['process'] = normalize_process(coffee.get('process',''))
+        if metadata_only:
+            updates = [summary if u['id']==summary['id'] else u for u in updates]
         if summary["baseline"] or summary["new_coffees"] or summary["price_changes"]:
             updates = [summary] + [u for u in updates if u["id"] != summary["id"]]
         updates = updates[:30]
-        (site_dir / "data.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (site_dir / "data.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         (site_dir / "table.csv").write_bytes((output / "table.csv").read_bytes())
         (site_dir / 'coverage.csv').write_bytes((output / 'coverage.csv').read_bytes())
         updates_path.write_text(json.dumps(updates, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

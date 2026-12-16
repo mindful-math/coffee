@@ -69,6 +69,10 @@ def discover(url, session, name=None):
                 if len(address) >= 2:
                     result.update(city=address[0].strip(), state=address[1].strip(),
                                   country=location.get('addressCountry', ''))
+                if result.get('country') and not re.fullmatch(r'[A-Za-z]{2}',str(result['country'])):
+                    if re.fullmatch(r'\d{5}(?:-\d{4})?',str(result['country'])):
+                        result['postal_code'] = str(result['country'])
+                    result['country'] = ''
                 return result
         raise ValueError('Squarespace detected, but no public shop collection was found; supply its shop URL')
     if '__bootstrap_state__' in text and ('square' in text or 'weebly' in text):
@@ -179,10 +183,16 @@ def woo_variants(product, soup):
         variants = json.loads(form.get('data-product_variations', 'null')) if form else None
         if not isinstance(variants, list) or not variants:
             raise ValueError(f'No public variant prices for {product["name"]}; refusing a partial catalog')
-        return [{'id': v['variation_id'], 'title': ' / '.join(str(value) for value in v.get('attributes', {}).values()),
-                 'price': v.get('display_price'), 'available': product.get('is_in_stock') is True and
-                 v.get('is_in_stock') is True and v.get('variation_is_active') is True and v.get('is_purchasable') is True}
-                for v in variants]
+        rows = []
+        for variant in variants:
+            # PHP encodes an empty attribute map as [] on some storefronts.
+            attributes = variant.get('attributes') or {}
+            if not isinstance(attributes, dict):
+                raise ValueError(f'Unrecognized variant attributes for {product["name"]}; refusing a partial catalog')
+            rows.append({'id':variant['variation_id'], 'title':' / '.join(str(value) for value in attributes.values()),
+                         'price':variant.get('display_price'), 'available':product.get('is_in_stock') is True and
+                         variant.get('is_in_stock') is True and variant.get('variation_is_active') is True and variant.get('is_purchasable') is True})
+        return rows
     prices = product['prices']
     return [{'id': product['id'], 'title': product.get('variation', ''),
              'price': float(prices['price']) / 10 ** int(prices['currency_minor_unit']),

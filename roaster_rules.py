@@ -3,7 +3,7 @@
 from urllib.parse import urlsplit
 
 from coffee_metadata import known_varieties, declared_catalog_fields, FIELDS as METADATA_FIELDS
-from normalization import varieties
+from normalization import varieties, process
 import re
 
 OVERRIDE_FIELDS = {'Variety', 'Process', 'Origin', 'Region', 'City', 'Farm', 'Producer', 'Elevation', 'Roast level'}
@@ -35,6 +35,13 @@ def extracted_metadata(row):
     for field, value in recovered.items():
         if (field in METADATA_FIELDS and row.get(field) and
                 re.search(rf'(?:^|;\s*){re.escape(field)} from (?:technical label|product summary):', str(row.get('Metadata evidence', '')))):
+            if field != 'Variety' or varieties(row[field]):
+                continue
+        if field == 'Variety' and row.get(field) and varieties(row[field]) and re.search(r'(?:^|;\s*)Variety:', str(row.get('Metadata evidence', ''))):
+            # Flattened retained descriptions lose paragraph boundaries. Do not
+            # replace an explicitly bounded source field with following notes.
+            continue
+        if field == 'Process' and row.get(field) and process(row[field]) and re.search(r'(?:^|;\s*)Process:',str(row.get('Metadata evidence',''))):
             continue
         row[field] = value
     return row

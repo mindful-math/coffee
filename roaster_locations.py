@@ -86,6 +86,9 @@ def refresh(roaster):
                 shop = response.json()
                 result.update(city=shop.get('city', ''), state=shop.get('province', result.get('state', '')),
                               country=shop.get('country', result.get('country', '')), location_source=endpoint)
+            from normalization import roaster_place
+            city, state, country = roaster_place(result.get('city',''),result.get('state',''),result.get('country',''))
+            result.update(city=city,state=state,country=country)
             return locate(result, session)
     except (requests.RequestException, ValueError) as error:
         print(f'{result["name"]}: location not resolved ({error})', flush=True)

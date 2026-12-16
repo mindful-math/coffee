@@ -216,6 +216,18 @@ class StorefrontTests(unittest.TestCase):
         self.assertEqual(extract_metadata('<p>Dark chocolate and honey notes</p>')['Roast level'], '')
         self.assertEqual(extract_metadata('<p>Medium Roast Blend</p>')['Roast level'], 'Medium')
 
+    def test_woocommerce_accepts_empty_attribute_arrays_but_rejects_unknown_structures(self):
+        import json
+        product={'type':'variable','name':'Coffee','is_in_stock':True}
+        soup=BeautifulSoup('<form data-product_variations=""></form>','html.parser')
+        variant={'variation_id':1,'attributes':[],'display_price':20,'is_in_stock':True,'variation_is_active':True,'is_purchasable':True}
+        soup.form['data-product_variations']=json.dumps([variant])
+        self.assertEqual(woo_variants(product,soup)[0]['price'],20)
+        variant['attributes']=['unrecognized']
+        soup.form['data-product_variations']=json.dumps([variant])
+        with self.assertRaisesRegex(ValueError,'Unrecognized variant attributes'):
+            woo_variants(product,soup)
+
     def test_woocommerce_uses_variation_price_not_subscription_or_parent_minimum(self):
         product = {'name': 'Coffee', 'type': 'variable', 'is_in_stock': True,
                    'prices': {'price': '999', 'currency_minor_unit': 2}}

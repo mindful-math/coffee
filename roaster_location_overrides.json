@@ -14,5 +14,20 @@
     "postal_code": "22153",
     "location_source": "https://www.cervantescoffee.com/pages/contact-backup",
     "note": "Published roastery address: 7644 Fullerton Rd, Unit 1, Springfield, VA 22153. ZIP disambiguates similarly named Virginia places."
+  },
+  "allelocoffee.com": {
+    "city": "Washington",
+    "state": "District of Columbia",
+    "country": "US",
+    "location_source": "https://www.allelocoffee.com/"
+  },
+  "midastouchcoffee.com": {
+    "country": "US",
+    "location_source": "https://midastouchcoffee.com/terms-of-service/"
+  },
+  "copperhorsecoffee.com": {
+    "country": "US",
+    "postal_code": "14850",
+    "location_source": "https://coffeebeaned.com/coffee-roaster-list/us-ny/?crd_pp=100&crd_page=1"
   }
 }

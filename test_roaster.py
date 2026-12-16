@@ -15,6 +15,9 @@ from weekly import prior_inventory, read_preferences, write_reports
 from storefronts import discover
 from roaster_rules import review_issues, validate_overrides
 from roaster_locations import refresh as refresh_location
+from roaster_identity import website_domains
+from catalogue_scope import countries_for_site
+from normalization import roaster_place
 
 
 def host(url):
@@ -34,7 +37,7 @@ def probe(url, registry, name=None, details=True):
     if parts.path.startswith('/products/') or '/p/' in parts.path:
         raise ValueError("Use the storefront or shop collection URL, not a single product")
     url = urlunsplit((parts.scheme, parts.netloc, parts.path.rstrip("/"), "", ""))
-    existing = next((r for r in registry if host(r["url"]) == host(url)), None)
+    existing = next((r for r in registry if host(url) in website_domains(r)), None)
     with make_session() as session:
         roaster = dict(existing) if existing else discover(url, session, name)
         if not existing and any(r["name"] == roaster["name"] for r in registry):
@@ -117,6 +120,10 @@ def main():
         print(f'Testing {url}…', flush=True)
         try:
             roaster, raw, is_new = probe(url, updated_registry, args.name, not args.no_details)
+            countries = countries_for_site(args.site_dir) if not args.no_site else set()
+            country = roaster_place('', '', roaster.get('country',''))[2]
+            if countries and country and country not in countries:
+                raise ValueError(f'Outside the catalogue country scope: {country}')
             if roaster.get('city'):
                 roaster = refresh_location(roaster)
         except (requests.RequestException, ValueError, TypeError, KeyError) as error:

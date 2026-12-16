@@ -8,14 +8,14 @@ from bs4 import BeautifulSoup
 
 FIELDS = {
     "Variety": r"variet(?:y|ies|al|als)|cultivars?",
-    "Process": r"process(?:ing)?(?: method)?",
+    "Process": r"process(?:ing)?(?: method| type)?|preparation(?: method)?",
     "Origin": r"origin|country",
     "Region": r"region|area|location",
     "City": r"city|town|municipality",
     "Producer": r"producers?|farmers?",
     "Farm": r"farm|estate",
-    "Elevation": r"elevation|altitude",
-    "Harvest": r"harvest(?: date| season)?|crop(?: year)?",
+    "Elevation": r"(?:growing )?(?:elevations?|altitudes?)(?: \(meters above sea level\))?",
+    "Harvest": r"harvest(?: date| season| period| time)?|crop(?: year)?",
     "Roast level": r"roast (?:level|profile)",
     "Notes": r"tastes like|tasting notes|flavou?r notes|notes",
     "Roast date": r"roast date|roasted on|next roast(?: date)?|upcoming roast",
@@ -25,7 +25,10 @@ METADATA_COLUMNS = [*FIELDS, "Coffee type", "Metadata evidence", "Roast schedule
 DATE_COLUMNS = ["Published At", "Updated At", "Fetched At", "Page Checked At", "Page status"]
 LABELS = ("|".join(FIELDS.values()) + r"|location|farm size|lot(?: size| number)?|decaf method|filter|espresso|"
           r"roasted for|farmer\(s\)|import(?:[ -]export)? partners?|masl|sourced by|we taste|microorganism|"
-          r"harvest time|harvested|traceability|available|milling|cultivation|fermentation|drying|village|body|station|importer")
+          r"harvest time|harvested|traceability|traceable to|availability|available|milling|mill|cultivation|fermentation|drying|village|body|station|importer|"
+          r"certifications?|species|grade|cupping(?: score| notes)?|soil|ingredients?|production method|decaffeination|"
+          r"appearance|drying method|recommended brew method|brew method|tasting profile|sensory|barrel|cask condition|net (?:wt\.?|weight)|"
+          r"growing conditions|strength|diversification|exporter|coop|best for|package size|category|roast(?! date)|size|screen")
 VARIETIES = ["Pink Bourbon", "Red Bourbon", "Yellow Bourbon", "Red Gesha", "Gesha", "Geisha",
              "Bourbon", "Typica Mejorado", "Mejorado", "Typica", "Caturra", "Catuai", "Castillo",
              "Colombia", "Pacamara", "Pacas", "Sidra", "Java", "Ombligon", "Wush Wush",
@@ -43,10 +46,12 @@ def clean_field(field, value):
     if field == 'Process':
         value = re.split(r'\s+(?=(?:Fazenda|Finca|Hacienda|The farm|Our farm|This farm)\b.{0,140}\b(?:is|was|has|won|winner)\b)', value, maxsplit=1, flags=re.I)[0]
     value = re.split(r"[\u2600-\u27BF\U0001F300-\U0001FAFF]", value, maxsplit=1)[0]
-    value = re.split(rf"\s+(?:{LABELS})\s*[:|/]", value, maxsplit=1, flags=re.I)[0]
+    value = re.split(rf"\s+(?:{LABELS})\s*[:|/–—-]", value, maxsplit=1, flags=re.I)[0]
     # Some pages place uppercase labels beside values with no colon or block boundary.
     value = re.split(rf"\s+(?:{LABELS.upper()})\s+(?=\S)", value, maxsplit=1)[0]
     if field == "Variety":
+        value = re.split(r'\s+(?:produced by|harvested|grown (?:at|in)|from (?:finca|the farm))\b', value, maxsplit=1, flags=re.I)[0]
+        value = re.sub(r'\s+(?:origin|altitude|elevations?|cupping|certifications?|growing|grade|species|washing|decaffeination|screen)\s*$', '', value, flags=re.I)
         if re.match(rf"(?:{LABELS})\s*:", value, re.I):
             return ""
         if re.search(r"\b(?:represents|originally|collected|grows|grown|cultivated|is|was|were|this|these|the|our|we|they|breeders|crossed|develop|combines|cup|acidity|florality|tastes?|silky|sorbet|finish|notes|stonefruits|flavor|flavour|chocolate|caramel|jasmine|peach|bergamot|panela|blueberry|raspberry|mulled|stewed)\b", value, re.I):
@@ -141,6 +146,10 @@ def extract_metadata(html="", title="", tags="", description=""):
                     candidates.append(parent_text[:-len(label_text)])
                 if parent_text.startswith(label_text):
                     candidates.append(parent_text[len(label_text):])
+            if parent and parent.name in ['p','li','div','td'] and not parent.find(['select','input']):
+                parent_text = clean(parent.get_text(' ', strip=True))
+                if parent_text.startswith(label_text) and len(parent_text) > len(label_text) and not any(other is not label and other.parent is parent for other,_ in technical_labels) and (field == 'Variety' or not any(re.search(rf'\b(?:{aliases})\b', parent_text[len(label_text):], re.I) for aliases in FIELDS.values())):
+                    candidates.insert(0, parent_text[len(label_text):])
             for candidate in candidates:
                 if not 0 < len(clean(candidate)) <= 220:
                     continue
@@ -156,7 +165,7 @@ def extract_metadata(html="", title="", tags="", description=""):
         if result[field]:
             continue
         for block in blocks:
-            match = re.search(rf"\b(?:{aliases})\s*[:|/]\s*(.+?)(?=\s+(?:{LABELS})\s*[:|/]|$)", block, re.I)
+            match = re.search(rf"\b(?:{aliases})\s*[:|/–—-]\s*(.+?)(?=\s+(?:{LABELS})\s*[:|/–—-]|$)", block, re.I)
             if not match:
                 # Technical detail headings, e.g. SEY's VARIETAL <p>Field Blend</p>.
                 match = re.match(rf"(?:{aliases.upper()})\s+(.+)$", block)
