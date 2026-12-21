@@ -18,6 +18,7 @@ Open `reports/latest.md` for the feed, `reports/latest.csv` for individual coffe
 The dashboard replaces the old graphs with preference matches, a roaster comparison, and a sortable table of available coffees. It includes a Northeast-only filter. Display filters do not change the underlying price benchmarks. No CSV upload is needed, but older scraper CSVs can still be uploaded; currency comparisons are disabled when currency metadata is missing.
 
 The scripts work from any directory and reuse the virtual environment. They do not delete or reinstall it on each run.
+
 ## Schedule weekly
 
 Run `crontab -e` and add a Monday 8am job, using the absolute path to your checkout:

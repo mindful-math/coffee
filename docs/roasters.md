@@ -7,7 +7,7 @@
 ./coffee import-directory --retry-failed  # retry previously failed website checks
 ```
 
-This collects all state links published at [CoffeeBeaned](https://coffeebeaned.com/coffee-roaster-list/), including DC, using 100 listings per page. It validates each page against the site's pagination totals and stops at the declared last page. A repeated, missing or mismatched page fails the state instead of silently treating a truncated list as complete. Ads and the separate closed/down-site list are excluded.
+This collects all state links published at [CoffeeBeaned](https://coffeebeaned.com/coffee-roaster-list/) using 100 listings per page. It validates each page against the site's pagination totals and stops at the declared last page. A repeated, missing or mismatched page fails the state instead of silently treating a truncated list as complete. Ads and the separate closed/down-site list are excluded.
 
 The collector respects the site's robots.txt crawl delay (currently 30 seconds), caches pages and checkpoints every page. A fresh full crawl takes roughly half an hour. Interrupting and rerunning reuses cached pages and completed website checks. To fetch a fresh directory, delete `reports/coffeebeaned/cache/` first. To refresh registered catalogues, use the usual `./coffee weekly`; this directory importer only probes new domains.
 

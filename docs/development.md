@@ -1,11 +1,10 @@
 # Development and path migration
 
-Run `./coffee check`, or `venv/bin/python -m unittest discover -s tests -v` from the repository root. Tests mock network/email calls and use temporary configuration and snapshots; the Streamlit tests use AppTest without starting a server. Run the site's JavaScript checks separately with `node --test ../mindful-math/tests/*.cjs`.
+Run `./coffee check`, or `venv/bin/python -m unittest discover -s tests -v` from the repository root. Tests mock network/email calls and use temporary configuration and snapshots; the Streamlit tests use AppTest without starting a server. Run the site's JavaScript checks separately with `node --test ../mindful-math/tests/*.cjs` (personal site in sibling directory).
 
 ## Python modules
 
-All application code is in the `coffee_economics` package. Use absolute package imports and run command modules with `python -m coffee_economics.MODULE`; Python files are no longer top-level scripts.
-
+All application code is in the `coffee_economics` package. Use absolute package imports and run command modules with `python -m coffee_economics.MODULE`.
 | Modules under `coffee_economics/` | Responsibility |
 | --- | --- |
 | `cli.py`, `__main__.py` | Dispatch the `./coffee` and module commands |
@@ -19,23 +18,7 @@ All application code is in the `coffee_economics` package. Use absolute package 
 | `triage.py`, `ui/triage_app.py`, `ui/triage.css` | Shared review logic and Streamlit review desk |
 | `ui/app.py` | Local preference dashboard |
 
-The browser reader lives in the sibling `mindful-math/coffee/coffee.js`. Public JSON uses schema 4 dictionary columns; `coffee_economics.catalogue_data.unpack_payload` accepts both this format and legacy offer objects. `reports/table.json` keeps ordinary schema 3 rows. Deploy a changed public encoding with its matching browser reader; the CSV remains the complete readable export.
-
-## Moved paths
-
-| Previous path | Current path or command |
-| --- | --- |
-| Top-level `*.py` | `coffee_economics/`, with Streamlit apps under `ui/` |
-| `roasters.json`, `pref.txt` | `config/roasters.json`, `config/pref.txt` |
-| `roaster_candidates.json`, `roaster_location_overrides.json`, `triage_notes.json` | Same filenames under `config/` |
-| `roaster-seeds*.txt` | Same filenames under `seeds/` |
-| `triage`, `triage-ui`, `audit-catalogue`, `locations.sh`, `scrape.sh`, `visualize.sh`, `import-coffeebeaned` | Compatibility launchers under `scripts/`; prefer `./coffee COMMAND` |
-| `triage-ui.command` | `scripts/triage-ui.command` |
-| `weekly.sh`, `test`, `test.sh` | Still available at the root |
-
-Default paths use the checkout containing `coffee_economics/paths.py`, never the process working directory. The sibling export target remains `../mindful-math/coffee/`. Explicit `--site-dir`, `--data-dir`, `--output-dir`, `--roasters` and `--prefs` paths still work. When using an alternate triage root through `COFFEE_TRIAGE_ROOT` or a directory-import `--root`, put its registry/ledger in `ROOT/config/` and its snapshots in `ROOT/data/`.
-
-Update external cron jobs, editor tasks and bookmarks that used moved launchers. Existing jobs calling the root `weekly.sh` continue to work. The guides use `./coffee` as the canonical interface.
+The browser reader lives in the sibling `mindful-math/coffee/coffee.js`. Public JSON uses schema 4 dictionary columns; `coffee_economics.catalogue_data.unpack_payload` accepts both this format and legacy offer objects. `reports/table.json` keeps ordinary schema 3 rows.
 
 ## Local state and secrets
 

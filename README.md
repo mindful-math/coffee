@@ -1,6 +1,7 @@
 # Coffee Economics
 
-Available coffees and bag prices from registered US roasters, compared on a 250g scale. Data comes from public storefronts; extraction and normalization use deterministic Python. Prices measure cost, not cup quality.
+Available coffees and bag prices from registered US roasters. Data comes from public storefronts and ETL is deterministic Python. There is nothing to be said about a roast quality here as this is quite subjective - the repo is exclusively for economic diff'ing and presumes roasters are not lying (bad assumption in this day and age I know).
+
 
 ## Start here
 
@@ -10,7 +11,7 @@ venv/bin/python -m pip install -r requirements.txt
 ./coffee weekly
 ```
 
-Read `reports/latest.md` for the preference feed. The same refresh updates the sibling `mindful-math/coffee/` site directory. Commit and push the site repository to publish those files; these commands do not deploy or send email automatically.
+Read `reports/latest.md` for the preference feed.
 
 ## Commands
 
@@ -47,7 +48,7 @@ reports/               Generated reports, diagnostics and email delivery state
 venv/                  Local dependencies
 ```
 
-Edit `config/pref.txt` for preference keywords and `config/roasters.json` for registered roasters. Source-backed location corrections live in `config/roaster_location_overrides.json`; reviewed triage decisions live in `config/triage_notes.json`. These editable files remain tracked. Generated snapshots/reports, local environments and secrets are ignored.
+Edit `config/pref.txt` for preference keywords and `config/roasters.json` for registered roasters. Source-backed location corrections live in `config/roaster_location_overrides.json`; reviewed triage decisions live in `config/triage_notes.json`. These editable files remain tracked.
 
 ## Guides
 
