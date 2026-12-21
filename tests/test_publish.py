@@ -6,11 +6,11 @@ from unittest.mock import Mock, patch
 
 import pandas as pd
 
-from publish import current_inventory, publish, table_records
-from test_roaster import main as import_roaster, probe
-from coffee_metadata import clean_field, extract_metadata
-from notify import notify
-from catalogue_data import unpack_payload
+from coffee_economics.publish import current_inventory, publish, table_records
+from coffee_economics.test_roaster import main as import_roaster, probe
+from coffee_economics.coffee_metadata import clean_field, extract_metadata
+from coffee_economics.notify import notify
+from coffee_economics.catalogue_data import unpack_payload
 
 
 def offer(name="Coffee", **extra):
@@ -102,6 +102,7 @@ class ExportTests(unittest.TestCase):
     def test_publishing_twice_keeps_history_unique_and_emits_only_disclosed_summary(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
+            (root/'config').mkdir(exist_ok=True)
             site = root / "site"
             site.mkdir()
             (site / "index.html").write_text("Coffee")
@@ -124,8 +125,8 @@ class ExportTests(unittest.TestCase):
 
 
 class ProbeTests(unittest.TestCase):
-    @patch("test_roaster.fetch_roaster")
-    @patch("test_roaster.make_session")
+    @patch("coffee_economics.test_roaster.fetch_roaster")
+    @patch("coffee_economics.test_roaster.make_session")
     def test_discovers_name_and_reuses_existing_domain(self, make_session, fetch):
         session = make_session.return_value.__enter__.return_value
         session.get.return_value = Mock(json=lambda: {"name": "Monta", "country": "US", "province": "Virginia"})
@@ -138,8 +139,8 @@ class ProbeTests(unittest.TestCase):
         self.assertFalse(is_new)
         self.assertEqual(roaster, existing)
 
-    @patch("test_roaster.fetch_roaster", return_value=[])
-    @patch("test_roaster.make_session")
+    @patch("coffee_economics.test_roaster.fetch_roaster", return_value=[])
+    @patch("coffee_economics.test_roaster.make_session")
     def test_no_usable_offers_rejects_import(self, make_session, fetch):
         session = make_session.return_value.__enter__.return_value
         session.get.return_value = Mock(json=lambda: {"name": "Example"})
@@ -154,27 +155,28 @@ class ProbeTests(unittest.TestCase):
     def test_successful_import_registers_only_after_export_and_reenables_stores(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            registry = root / "roasters.json"
+            (root/'config').mkdir(exist_ok=True)
+            registry = root/"config/roasters.json"
             registry.write_text(json.dumps([{"name": "A", "url": "https://a.test", "enabled": False}]))
             args = ["test_roaster.py", "https://a.test", "--roasters", str(registry), "--data-dir", str(root),
                     "--output-dir", str(root / "reports"), "--no-site"]
-            with patch("sys.argv", args), patch("test_roaster.probe", return_value=(
+            with patch("sys.argv", args), patch("coffee_economics.test_roaster.probe", return_value=(
                     {"name": "A", "url": "https://a.test", "enabled": False}, pd.DataFrame([offer()]), False)), \
-                 patch("test_roaster.publish") as export, patch("test_roaster.write_reports"):
+                 patch("coffee_economics.test_roaster.publish") as export, patch("coffee_economics.test_roaster.write_reports"):
                 self.assertEqual(import_roaster(), 0)
                 self.assertNotIn("enabled", json.loads(registry.read_text())[0])
                 self.assertEqual(export.call_count, 1)
             registry.write_text("[]")
-            with patch("sys.argv", args), patch("test_roaster.probe", return_value=(
+            with patch("sys.argv", args), patch("coffee_economics.test_roaster.probe", return_value=(
                     {"name": "A", "url": "https://a.test"}, pd.DataFrame([offer()]), True)), \
-                 patch("test_roaster.publish", side_effect=ValueError("Page missing")):
+                 patch("coffee_economics.test_roaster.publish", side_effect=ValueError("Page missing")):
                 with self.assertRaisesRegex(ValueError, "Page missing"):
                     import_roaster()
                 self.assertEqual(json.loads(registry.read_text()), [])
 
 
 class NotifyTests(unittest.TestCase):
-    @patch("notify.smtplib.SMTP")
+    @patch("coffee_economics.notify.smtplib.SMTP")
     @patch.dict("os.environ", {"COFFEE_SMTP_HOST": "smtp.example.test", "COFFEE_SMTP_USER": "owner",
                               "COFFEE_SMTP_PASSWORD": "test-only", "COFFEE_SMTP_FROM": "owner@example.test"})
     def test_explicit_delivery_goes_only_to_group_and_is_not_repeated(self, smtp):
@@ -188,7 +190,7 @@ class NotifyTests(unittest.TestCase):
         self.assertEqual(message["To"], "coffee-economics@googlegroups.com")
         self.assertEqual(smtp.call_count, 1)
 
-    @patch("notify.smtplib.SMTP")
+    @patch("coffee_economics.notify.smtplib.SMTP")
     def test_no_changes_never_sends(self, smtp):
         self.assertFalse(notify({"baseline": False, "new_coffees": [], "price_changes": 0}, "/unused", "coffee-economics@googlegroups.com"))
         smtp.assert_not_called()

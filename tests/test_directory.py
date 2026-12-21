@@ -6,8 +6,8 @@ from unittest.mock import Mock, patch
 
 import pandas as pd
 
-from coffeebeaned import crawl, deduplicate, parse_page, public_url, state_links
-from directory_import import check_candidate, integrate, merge_candidates
+from coffee_economics.coffeebeaned import crawl, deduplicate, parse_page, public_url, state_links
+from coffee_economics.directory_import import check_candidate, integrate, merge_candidates
 
 
 def page(state='CA', names=('A','B'), total=None, start=1, current=1, ads=True):
@@ -87,18 +87,18 @@ class DirectoryTests(unittest.TestCase):
 
     def test_checked_catalog_uses_existing_weight_rules(self):
         candidate=deduplicate([lead()])[0]
-        with TemporaryDirectory() as directory, patch('directory_import.discover',return_value={'name':'A','url':'https://a.test'}), patch('directory_import.fetch_roaster',return_value=raw_offer().to_dict('records')):
+        with TemporaryDirectory() as directory, patch('coffee_economics.directory_import.discover',return_value={'name':'A','url':'https://a.test'}), patch('coffee_economics.directory_import.fetch_roaster',return_value=raw_offer().to_dict('records')):
             result=check_candidate(candidate,Path(directory))
             self.assertEqual(result['status'],'ok')
             self.assertEqual(result['roaster']['state'],'California')
         bad=raw_offer();bad['Weight source']='Shopify grams';bad['Variant']='Default Title'
-        with TemporaryDirectory() as directory, patch('directory_import.discover',return_value={'name':'A','url':'https://a.test'}), patch('directory_import.fetch_roaster',return_value=bad.to_dict('records')):
+        with TemporaryDirectory() as directory, patch('coffee_economics.directory_import.discover',return_value={'name':'A','url':'https://a.test'}), patch('coffee_economics.directory_import.fetch_roaster',return_value=bad.to_dict('records')):
             result=check_candidate(candidate,Path(directory))
             self.assertEqual(result['status'],'failed')
 
     def test_unexpected_store_schema_failure_is_saved_without_aborting_the_batch(self):
         candidate=deduplicate([lead()])[0]
-        with TemporaryDirectory() as directory, patch('directory_import.discover',side_effect=AttributeError('Unexpected source shape')):
+        with TemporaryDirectory() as directory, patch('coffee_economics.directory_import.discover',side_effect=AttributeError('Unexpected source shape')):
             result=check_candidate(candidate,Path(directory))
             self.assertEqual(result['status'],'failed')
             self.assertEqual(result['error_type'],'AttributeError')
@@ -107,9 +107,10 @@ class DirectoryTests(unittest.TestCase):
     def test_integration_adds_catalog_and_discovery_without_replacing_older_roasters(self):
         with TemporaryDirectory() as directory:
             root=Path(directory);site=root/'site';checks=root/'checks'
+            (root/'config').mkdir(exist_ok=True)
             site.mkdir();checks.mkdir();(root/'data').mkdir()
-            (root/'roasters.json').write_text(json.dumps([{'name':'Existing','url':'https://existing.test','metadata_overrides':{}}]))
-            (root/'roaster_candidates.json').write_text('[]')
+            (root/'config/roasters.json').write_text(json.dumps([{'name':'Existing','url':'https://existing.test','metadata_overrides':{}}]))
+            (root/'config/roaster_candidates.json').write_text('[]')
             (site/'index.html').write_text('Coffee')
             (site/'config.json').write_text(json.dumps({'site_url':'https://example.test/coffee/'}))
             snapshot=checks/'a.test.csv';raw_offer().to_csv(snapshot,index=False)
@@ -120,8 +121,8 @@ class DirectoryTests(unittest.TestCase):
                     'roasters':deduplicate([lead(),lead('B',host='b.test')])}
             summary=integrate(report,checks,root,site)
             self.assertEqual(summary['new_registered_roasters'],1)
-            self.assertEqual([r['name'] for r in json.loads((root/'roasters.json').read_text())],['Existing','A'])
-            from catalogue_data import unpack_payload
+            self.assertEqual([r['name'] for r in json.loads((root/'config/roasters.json').read_text())],['Existing','A'])
+            from coffee_economics.catalogue_data import unpack_payload
             payload=unpack_payload(json.loads((site/'data.json').read_text()))
             self.assertIn('b.test',{row['roaster_url'].split('://')[-1] for row in payload['coverage']})
             self.assertEqual(payload['offers'][0]['date_fetched'],'2026-12-16T12:00:00Z')

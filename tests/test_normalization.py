@@ -2,9 +2,9 @@ import unittest
 
 import pandas as pd
 
-from normalization import places, process, varieties
-from publish import table_records
-from scrape import product_rows
+from coffee_economics.normalization import places, process, varieties
+from coffee_economics.publish import table_records
+from coffee_economics.scrape import product_rows
 
 
 class NormalizationTests(unittest.TestCase):
@@ -32,7 +32,7 @@ class NormalizationTests(unittest.TestCase):
 
     def test_bounded_html_fields_survive_export_and_farm_address_is_split(self):
         html='<p><strong>Variety:</strong> Pink Bourbon</p><p><strong>Process:</strong> aerobic + anaerobic/natural</p><p>Fazenda Guariroba is a past winner of the Cup of Excellence.</p>'
-        metadata=__import__('coffee_metadata').extract_metadata(html)
+        metadata=__import__('coffee_economics.coffee_metadata', fromlist=['*']).extract_metadata(html)
         row={'Roaster':'A','Bean Name':'Pink Bourbon','Available':True,'URL':'https://a.test/coffee',
              'Currency':'USD','Price ($)':18,'Weight (g)':250,'Weight source':'variant label',
              'Description':'Variety: Pink Bourbon Process: aerobic + anaerobic/natural Fazenda Guariroba is a past winner of the Cup of Excellence.',

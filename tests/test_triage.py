@@ -6,10 +6,10 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from publish import table_records
-from roaster_locations import refresh
-from roaster_rules import active_override, extracted_metadata, review_issues
-from triage import apply_fix, annotate, main, scan
+from coffee_economics.publish import table_records
+from coffee_economics.roaster_locations import refresh
+from coffee_economics.roaster_rules import active_override, extracted_metadata, review_issues
+from coffee_economics.triage import apply_fix, annotate, main, scan
 
 
 def fixture(**extra):
@@ -75,7 +75,7 @@ class TriageTests(unittest.TestCase):
         item = next(r for r in scan(fixture(),roasters) if r['kind']=='roaster_location')
         corrected = apply_fix(item,{'city':'Vienna','latitude':'38.90','longitude':'-77.26'},
                               'https://a.test/contact','Published roastery location',roasters)
-        with patch('roaster_locations.make_session') as session:
+        with patch('coffee_economics.roaster_locations.make_session') as session:
             result = refresh(corrected[0])
             session.return_value.__enter__.return_value.get.assert_not_called()
         self.assertEqual(result['city'],'Vienna')
@@ -100,10 +100,11 @@ class TriageTests(unittest.TestCase):
     def test_cli_scan_note_fix_and_later_scan_are_offline_and_persistent(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            roasters = root/'roasters.json'; roasters.write_text(json.dumps(registry()))
+            (root/'config').mkdir(exist_ok=True)
+            roasters = root/'config/roasters.json'; roasters.write_text(json.dumps(registry()))
             notes = root/'notes.json'
             options = ['--roasters',str(roasters),'--notes',str(notes),'--output-dir',str(root/'reports')]
-            with patch('triage.prior_inventory',return_value=fixture()), patch('requests.sessions.Session.request',side_effect=AssertionError('Network not allowed')):
+            with patch('coffee_economics.triage.prior_inventory',return_value=fixture()), patch('requests.sessions.Session.request',side_effect=AssertionError('Network not allowed')):
                 self.assertEqual(main(['scan',*options]),0)
                 item = self.conflict()
                 self.assertEqual(main(['note',item['id'],'--note','Checking source',*options]),0)

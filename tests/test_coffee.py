@@ -8,9 +8,9 @@ from unittest.mock import Mock, patch
 import pandas as pd
 import requests
 
-from scrape import COLUMNS, collect, enrich_pages, fetch_roaster, is_coffee, parse_weight, product_rows, variant_weight
-from coffee_metadata import extract_metadata, process_group, variety_key
-from weekly import (add_changes, matches, prior_inventory, rank_coffees, read_preferences,
+from coffee_economics.scrape import COLUMNS, collect, enrich_pages, fetch_roaster, is_coffee, parse_weight, product_rows, variant_weight
+from coffee_economics.coffee_metadata import extract_metadata, process_group, variety_key
+from coffee_economics.weekly import (add_changes, matches, prior_inventory, rank_coffees, read_preferences,
                     roaster_summary, write_reports)
 
 
@@ -92,7 +92,7 @@ class ScrapeTests(unittest.TestCase):
             if roaster["name"] == "A":
                 raise requests.HTTPError("404")
             return [offer("B")]
-        with patch("scrape.fetch_roaster", side_effect=fetch):
+        with patch("coffee_economics.scrape.fetch_roaster", side_effect=fetch):
             raw, statuses = collect([{"name": "A"}, {"name": "B"}], delay=0)
         self.assertEqual(raw["Roaster"].tolist(), ["B"])
         self.assertEqual([s["status"] for s in statuses], ["failed", "ok"])

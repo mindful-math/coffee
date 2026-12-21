@@ -6,15 +6,15 @@ from unittest.mock import Mock, patch
 
 import pandas as pd
 
-from normalization import places, roast_level, varieties, blend_status, multiple_varieties
-from coffee_metadata import extract_metadata, clean_field
-from publish import table_records
-from roaster_rules import validate_overrides
-from scrape import fetch_roaster, load_roasters, is_coffee, variant_weight, enrich_pages, product_rows
-from storefronts import discover, woo_variants
-from roaster_locations import locate
+from coffee_economics.normalization import places, roast_level, varieties, blend_status, multiple_varieties
+from coffee_economics.coffee_metadata import extract_metadata, clean_field
+from coffee_economics.publish import table_records
+from coffee_economics.roaster_rules import validate_overrides
+from coffee_economics.scrape import fetch_roaster, load_roasters, is_coffee, variant_weight, enrich_pages, product_rows
+from coffee_economics.storefronts import discover, woo_variants
+from coffee_economics.roaster_locations import locate
 from bs4 import BeautifulSoup
-from test_roaster import main
+from coffee_economics.test_roaster import main
 
 
 def squarespace_payload():
@@ -266,9 +266,9 @@ class BatchTests(unittest.TestCase):
             registry.write_text('[]')
             args = ['test', 'https://a.test', '--check-only', '--review', '--roasters', str(registry),
                     '--output-dir', str(root / 'reports'), '--data-dir', str(root / 'data')]
-            with patch('sys.argv', args), patch('test_roaster.probe', return_value=(
+            with patch('sys.argv', args), patch('coffee_economics.test_roaster.probe', return_value=(
                     {'name': 'A', 'url': 'https://a.test'}, raw_offer(), True)), \
-                 patch('test_roaster.publish') as export, patch('test_roaster.save_snapshot') as snapshot:
+                 patch('coffee_economics.test_roaster.publish') as export, patch('coffee_economics.test_roaster.save_snapshot') as snapshot:
                 self.assertEqual(main(), 0)
             self.assertEqual(registry.read_text(), '[]')
             export.assert_not_called()
@@ -282,9 +282,9 @@ class BatchTests(unittest.TestCase):
             registry.write_text('[]')
             args = ['test', 'https://bad.test', 'https://a.test', '--no-site', '--roasters', str(registry),
                     '--output-dir', str(root / 'reports'), '--data-dir', str(root / 'data')]
-            with patch('sys.argv', args), patch('test_roaster.probe', side_effect=[ValueError('Unsupported'),
+            with patch('sys.argv', args), patch('coffee_economics.test_roaster.probe', side_effect=[ValueError('Unsupported'),
                     ({'name': 'A', 'url': 'https://a.test'}, raw_offer(), True)]), \
-                 patch('test_roaster.publish') as export, patch('test_roaster.write_reports'):
+                 patch('coffee_economics.test_roaster.publish') as export, patch('coffee_economics.test_roaster.write_reports'):
                 self.assertEqual(main(), 1)
             self.assertEqual(len(json.loads(registry.read_text())), 1)
             self.assertEqual(export.call_count, 1)

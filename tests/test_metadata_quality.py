@@ -3,10 +3,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 import pandas as pd
-from coffee_metadata import extract_metadata
-from normalization import varieties,process,roaster_place
-from publish import table_records,publish
-from scrape import is_coffee
+from coffee_economics.coffee_metadata import extract_metadata
+from coffee_economics.normalization import varieties,process,roaster_place
+from coffee_economics.publish import table_records,publish
+from coffee_economics.scrape import is_coffee
 from test_publish import offer
 
 
@@ -120,7 +120,7 @@ if __name__=='__main__':unittest.main()
 
 class CatalogueAuditTests(unittest.TestCase):
     def test_audit_reports_each_corrupt_facet_with_a_source_example(self):
-        from audit_catalogue import audit_issues
+        from coffee_economics.audit_catalogue import audit_issues
         rows=[{'roaster':'A','coffee_url':'https://a.test/coffee','varietals':['000 Feet','USDA 762'],
                'process':'0.25/5','roaster_country':'14850','roaster_city':'ithaca','roaster_region':'NY'}]
         issues=audit_issues(rows,{'US'})
@@ -146,7 +146,7 @@ class CatalogueAuditTests(unittest.TestCase):
             (site/'index.html').write_text('Coffee');(site/'config.json').write_text(json.dumps({'site_url':'https://example.test/coffee/'}))
             (site/'data.json').write_text('{"offers":[]}')
             bad={'roaster':'A','coffee':'Coffee','coffee_url':'https://a.test/coffee','varietals':['2026 Crop'],'process':'','roaster_country':'US'}
-            with patch('publish.table_records',return_value=[bad]),self.assertRaisesRegex(ValueError,'facet audit') as error:
+            with patch('coffee_economics.publish.table_records',return_value=[bad]),self.assertRaisesRegex(ValueError,'facet audit') as error:
                 publish(pd.DataFrame([offer()]),[],pd.DataFrame(),[{'name':'A','url':'https://a.test'}],root/'snapshot.csv',root/'reports',site)
             self.assertIn('https://a.test/coffee', str(error.exception))
             self.assertEqual((site/'data.json').read_text(),'{"offers":[]}')

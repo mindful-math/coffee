@@ -5,11 +5,11 @@ from bs4 import BeautifulSoup
 import pandas as pd
 import requests
 
-from coffee_metadata import extract_metadata
-from coffee_metadata import declared_catalog_fields
-from scrape import current_collection_handles, enrich_pages, is_coffee, page_listing_status
-from publish import table_records
-from coverage_report import coverage_records
+from coffee_economics.coffee_metadata import extract_metadata
+from coffee_economics.coffee_metadata import declared_catalog_fields
+from coffee_economics.scrape import current_collection_handles, enrich_pages, is_coffee, page_listing_status
+from coffee_economics.publish import table_records
+from coffee_economics.coverage_report import coverage_records
 
 
 class CurrentOfferTests(unittest.TestCase):

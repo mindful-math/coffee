@@ -1,6 +1,6 @@
 import unittest
 
-from coverage_report import merge_coverage
+from coffee_economics.coverage_report import merge_coverage
 
 
 class CoverageReportTests(unittest.TestCase):

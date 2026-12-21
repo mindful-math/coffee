@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from catalogue_data import pack_payload, unpack_payload
+from coffee_economics.catalogue_data import pack_payload, unpack_payload
 
 
 class CatalogueDataTests(unittest.TestCase):

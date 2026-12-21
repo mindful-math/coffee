@@ -6,9 +6,9 @@ import unittest
 
 import pandas as pd
 
-from publish import publish, table_records
-from roaster_identity import name_aliases, registered_hosts
-from weekly import prior_inventory
+from coffee_economics.publish import publish, table_records
+from coffee_economics.roaster_identity import name_aliases, registered_hosts
+from coffee_economics.weekly import prior_inventory
 from test_publish import offer
 
 
@@ -47,19 +47,19 @@ class RoasterIdentityTests(unittest.TestCase):
             self.assertEqual((root/'raw_data_20260101.csv').read_bytes(),before)
 
     def test_previous_website_uses_existing_configuration_and_does_not_register_twice(self):
-        from test_roaster import probe
+        from coffee_economics.test_roaster import probe
         registry=self.registry()
         registry[0]['previous_urls']=['https://legacy.test']
         self.assertIs(registered_hosts(registry)['legacy.test'],registry[0])
-        with patch('test_roaster.fetch_roaster',return_value=[offer(Roaster='New Name')]), patch('test_roaster.discover') as discover:
+        with patch('coffee_economics.test_roaster.fetch_roaster',return_value=[offer(Roaster='New Name')]), patch('coffee_economics.test_roaster.discover') as discover:
             roaster,raw,is_new=probe('https://legacy.test',registry,details=False)
         self.assertFalse(is_new)
         self.assertEqual(roaster['url'],'https://a.test')
         discover.assert_not_called()
 
     def test_directory_merge_retains_original_source_but_links_canonical_shop(self):
-        from directory_import import merge_candidates,check_directory
-        from coffeebeaned import deduplicate
+        from coffee_economics.directory_import import merge_candidates,check_directory
+        from coffee_economics.coffeebeaned import deduplicate
         from test_directory import lead
         registry=self.registry()
         registry[0]['previous_urls']=['https://legacy.test']
@@ -71,7 +71,7 @@ class RoasterIdentityTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root=Path(directory);report=root/'directory.json'
             report.write_text(json.dumps({'complete':True,'roasters':[source]}))
-            with patch('directory_import.check_candidate') as check:
+            with patch('coffee_economics.directory_import.check_candidate') as check:
                 _,outcomes=check_directory(report,registry,root/'checks')
             check.assert_not_called()
             self.assertEqual(outcomes['legacy.test']['status'],'existing')
