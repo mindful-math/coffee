@@ -85,6 +85,8 @@ The sender must have permission to post to `coffee-economics@googlegroups.com`. 
 
 Site files are local changes. Commit and push the updated `mindful-math` checkout through its normal publishing workflow to update the live GitHub Pages site. A cron run updates the local checkout and reports; deployment must be added separately if desired. `weekly.sh` and `test.sh` do not commit or push either repository.
 
+If a run prints `Feed: .../reports/latest.md` and then fails its catalogue facet audit, the local feed and fetched snapshot were saved, but the site export was blocked. Fix the reported extraction issue, then rerun `./weekly.sh --from-csv data/raw_data_YYYYMMDD_HHMMSS_microseconds.csv` with that run's snapshot to regenerate offline. Original fetch dates remain unchanged, and the audit still checks the repaired values before replacing site data.
+
 ## Import the CoffeeBeaned directory
 
 ```sh
@@ -167,6 +169,8 @@ Product corrections are stored in that roaster's `metadata_overrides`, keyed by 
 Roaster location corrections are stored in a per-roaster `location_override` and in its current registry fields. They take precedence over older external location corrections during `./test` and `./locations.sh`. Changing a city/state/country/ZIP clears stale coordinates; either supply both verified coordinates, or let the next `./test URL` / `./locations.sh` resolve the corrected city. Weekly exports reuse the registry location. A city-only correction can therefore leave a separate coordinates issue until geocoding succeeds.
 
 `./triage fix` changes the registry and review ledger only. Future `./test URL` and `./weekly.sh` exports reuse those corrections. Commit `roasters.json` and `triage_notes.json` to keep/share your reviewed rules; generated reports can be recreated. Source snapshots remain intact, and prices/weights cannot be manually overridden: those issues require a parser fix. Parser fixes should include an offline regression fixture so future refreshes repeat the corrected extraction.
+
+The public `mindful-math/coffee/data.json` uses schema 4 dictionary columns to store repeated values once, reducing downloads and Git file size without losing offer fields or precision. The page expands these columns into the same rows before filtering. Local `reports/table.json` retains ordinary schema 3 offer objects, and the complete public CSV is unchanged. Python tools can read either format with `catalogue_data.unpack_payload`; audits, directory imports and subsequent exports support both formats.
 
 ## Repository layout
 
@@ -259,7 +263,7 @@ The Markdown report and CSV distinguish:
 - **Fetched At / catalog age**: when the public catalog was retrieved. Checks older than seven days (configurable), unknown timestamps and future timestamps cannot receive or influence price ratings. Old listings remain visible with their status. Offline regeneration preserves original timestamps.
 - **Page Checked At / Page status**: whether and when the product page was retrieved. A successful fetch verifies retrieval, not stock accuracy or bean freshness.
 - **Published At / Updated At**: Shopify listing timestamps. Inventory changes can update these; neither is a roast date.
-- **Harvest**: the green coffee crop date or season, kept as published.
+- **Harvest**: the green coffee crop date or season, kept at the published precision (day, month, year or window). The static site exposes this under **Show additional data**, off by default, with an optional filter. Missing dates stay unknown; arrival dates, roast dates and listing timestamps never supply a harvest date. Narrative text and empty placeholders are excluded.
 - **Roast date**: a disclosed product date or the selected variant's roast-date option, kept verbatim. An omitted year stays unknown; schedules and harvest dates never supply one.
 - **Rest guidance / Rested listing / Roast schedule**: the source's advice or claims. A rested label alone does not establish batch age. A published schedule may be stale and does not promise a particular roast date.
 

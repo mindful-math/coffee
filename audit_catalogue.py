@@ -4,6 +4,7 @@ from collections import Counter
 import csv,json,re
 from pathlib import Path
 from normalization import varieties,process,roaster_place
+from catalogue_data import unpack_payload
 
 
 def audit_issues(offers,countries=()):
@@ -42,7 +43,7 @@ def main(argv=None):
     parser.add_argument('--output',type=Path,default=root/'reports/metadata-audit')
     parser.add_argument('--country',action='append',default=None)
     args=parser.parse_args(argv)
-    data=json.loads(args.input.read_text())
+    data=unpack_payload(json.loads(args.input.read_text()))
     config=args.input.parent/'config.json'
     countries=args.country or (json.loads(config.read_text()).get('roaster_countries',[]) if config.exists() else [])
     issues=audit_issues(data['offers'],countries)

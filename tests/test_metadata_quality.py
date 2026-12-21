@@ -11,6 +11,33 @@ from test_publish import offer
 
 
 class MetadataQualityTests(unittest.TestCase):
+    def test_joined_variety_processing_heading_keeps_the_two_fields_separate(self):
+        html = '''<main><details><summary><strong>Variety / Processing</strong></summary>
+          <div><p>Various / Washed</p><button>Read more</button></div></details></main>'''
+        metadata = extract_metadata(html)
+        self.assertEqual(varieties(metadata['Variety']), [])
+        self.assertEqual(process(metadata['Process']), 'Washed')
+        named = extract_metadata(html.replace('Various / Washed', 'F6 / Anaerobic Natural'))
+        self.assertEqual(varieties(named['Variety']), ['F6'])
+        self.assertEqual(process(named['Process']), 'Anaerobic Natural')
+
+    def test_retained_joined_heading_is_repaired_without_refetching_or_dropping_offer(self):
+        source = offer("Owl's Howl", Variety='Processing Various / Washed Read more', Process='',
+                       Description='Our flagship espresso blend.',
+                       **{'Metadata evidence': '; Page: Variety: Processing Various / Washed Read more'})
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            payload = publish(pd.DataFrame([source]), [{'roaster':'A','status':'ok'}], pd.DataFrame(),
+                              [{'name':'A','url':'https://a.test'}], root/'snapshot.csv', root/'reports', None)
+        self.assertEqual(len(payload['offers']), 1)
+        row = payload['offers'][0]
+        self.assertEqual(row['varietals'], [])
+        self.assertEqual(row['process'], 'Washed')
+        self.assertEqual(row['bag_price'], source['Price ($)'])
+        self.assertEqual(row['bag_quantity_g'], source['Weight (g)'])
+        self.assertEqual(row['date_fetched'], source['Fetched At'])
+        self.assertEqual(source['Variety'], 'Processing Various / Washed Read more')
+
     def test_elevation_crop_certification_and_placeholders_are_not_varieties(self):
         for value in ['000 Feet','1','2026 Crop','USDA','USDA Organic','Organic','Varies','Various','1700 - 1800 MASL','12oz','500 Meters','0.25/5']:
             with self.subTest(value=value):self.assertEqual(varieties(value),[])
@@ -119,6 +146,7 @@ class CatalogueAuditTests(unittest.TestCase):
             (site/'index.html').write_text('Coffee');(site/'config.json').write_text(json.dumps({'site_url':'https://example.test/coffee/'}))
             (site/'data.json').write_text('{"offers":[]}')
             bad={'roaster':'A','coffee':'Coffee','coffee_url':'https://a.test/coffee','varietals':['2026 Crop'],'process':'','roaster_country':'US'}
-            with patch('publish.table_records',return_value=[bad]),self.assertRaisesRegex(ValueError,'facet audit'):
+            with patch('publish.table_records',return_value=[bad]),self.assertRaisesRegex(ValueError,'facet audit') as error:
                 publish(pd.DataFrame([offer()]),[],pd.DataFrame(),[{'name':'A','url':'https://a.test'}],root/'snapshot.csv',root/'reports',site)
+            self.assertIn('https://a.test/coffee', str(error.exception))
             self.assertEqual((site/'data.json').read_text(),'{"offers":[]}')

@@ -196,11 +196,12 @@ def integrate(report, outcomes_dir, root, site):
         payload = publish(raw, statuses, previous, [r for r in registry if r.get('enabled',True)], source, root/'reports', site, discovery=merged)
     else:
         # Directory-only changes do not create fresh price/catalog observations.
-        payload = json.loads((site/'data.json').read_text())
+        from catalogue_data import pack_payload, unpack_payload
+        payload = unpack_payload(json.loads((site/'data.json').read_text()))
         base_coverage = coverage_records(previous,payload['offers'],registry)
         payload['coverage'] = merge_coverage(base_coverage,merged,payload['statuses'])
         payload['discovery'] = merged
-        write_json(site/'data.json', payload, compact=True)
+        write_json(site/'data.json', pack_payload(payload), compact=True)
         pd.DataFrame(payload['coverage']).convert_dtypes().to_csv(site/'coverage.csv', index=False)
     write_json(candidates_path, merged)
     write_json(registry_path, registry)

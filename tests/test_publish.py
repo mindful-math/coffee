@@ -10,6 +10,7 @@ from publish import current_inventory, publish, table_records
 from test_roaster import main as import_roaster, probe
 from coffee_metadata import clean_field, extract_metadata
 from notify import notify
+from catalogue_data import unpack_payload
 
 
 def offer(name="Coffee", **extra):
@@ -31,6 +32,28 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(row["date_fetched"], "2026-12-13T12:00:00Z")
         self.assertEqual(row["price_per_250g_usd"], 30)
         self.assertEqual(row["roaster_url"], "https://a.test/collections/coffee")
+
+    def test_harvest_preserves_disclosed_precision_and_does_not_split_grind_duplicates(self):
+        values = ['March 2025', '2025', 'March', '2024/25', 'Spring 2025',
+                  'December 2025–January 2026', 'May - July Export: August - October',
+                  'Processing: Honey', 'Varies', '']
+        records = table_records(pd.DataFrame([
+            offer(f'Coffee {i}', Harvest=value) for i, value in enumerate(values)
+        ]), [])
+        by_name = {row['coffee']:row for row in records}
+        expected = values[:6] + ['May - July', '', '', '']
+        for i, value in enumerate(expected):
+            self.assertEqual(by_name[f'Coffee {i}']['harvest'], value)
+        self.assertEqual(by_name['Coffee 9']['date_fetched'], '2026-12-13T12:00:00Z')
+        duplicates = table_records(pd.DataFrame([
+            offer(Harvest='March 2025'), offer(Harvest='March 2025', **{'Variant ID':'ground'}),
+        ]), [])
+        self.assertEqual(len(duplicates), 1)
+        self.assertEqual(duplicates[0]['harvest'], 'March 2025')
+        recovered = table_records(pd.DataFrame([
+            offer(Description='Harvest: March 2025 Process: Washed')
+        ]), [])[0]
+        self.assertEqual(recovered['harvest'], 'March 2025')
 
     def test_no_currency_conversion_no_invented_origin_and_unknown_weights(self):
         records = table_records(pd.DataFrame([
@@ -84,12 +107,16 @@ class ExportTests(unittest.TestCase):
             (site / "index.html").write_text("Coffee")
             (site / "config.json").write_text(json.dumps({"site_url": "https://example.test/coffee/"}))
             before = pd.DataFrame([offer("Old", **{"Fetched At": "2026-12-01T12:00:00Z"})])
-            raw = pd.DataFrame([offer("Old"), offer("New", URL="https://a.test/products/new")])
+            raw = pd.DataFrame([offer("Old", Harvest="March 2025"), offer("New", URL="https://a.test/products/new")])
             statuses = [{"roaster": "A", "status": "ok"}]
             for _ in range(2):
                 payload = publish(raw, statuses, before, [], Path("raw_data_test.csv"), root / "reports", site)
             history = pd.read_csv(root / "reports/table_history.csv")
             self.assertEqual(len(history), 2)
+            self.assertEqual(history.loc[history.coffee.eq("Old"), "harvest"].iloc[0], "March 2025")
+            exported = unpack_payload(json.loads((site / "data.json").read_text()))["offers"]
+            self.assertEqual(next(row for row in exported if row["coffee"] == "Old")["harvest"], "March 2025")
+            self.assertEqual(next(row for row in exported if row["coffee"] == "New")["harvest"], "")
             self.assertEqual(payload["summary"]["new_coffees"][0]["coffee"], "New")
             self.assertEqual(len(json.loads((site / "updates.json").read_text())), 1)
             self.assertIn("https://a.test/products/new", (site / "feed.xml").read_text())

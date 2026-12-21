@@ -121,7 +121,8 @@ class DirectoryTests(unittest.TestCase):
             summary=integrate(report,checks,root,site)
             self.assertEqual(summary['new_registered_roasters'],1)
             self.assertEqual([r['name'] for r in json.loads((root/'roasters.json').read_text())],['Existing','A'])
-            payload=json.loads((site/'data.json').read_text())
+            from catalogue_data import unpack_payload
+            payload=unpack_payload(json.loads((site/'data.json').read_text()))
             self.assertIn('b.test',{row['roaster_url'].split('://')[-1] for row in payload['coverage']})
             self.assertEqual(payload['offers'][0]['date_fetched'],'2026-12-16T12:00:00Z')
             self.assertEqual(payload['offers'][0]['bag_quantity_g'],250)

@@ -2,7 +2,7 @@
 
 from urllib.parse import urlsplit
 
-from coffee_metadata import known_varieties, declared_catalog_fields, FIELDS as METADATA_FIELDS
+from coffee_metadata import known_varieties, declared_catalog_fields, split_variety_process, FIELDS as METADATA_FIELDS
 from normalization import varieties, process
 import re
 
@@ -31,6 +31,7 @@ def validate_overrides(overrides):
 def extracted_metadata(row):
     """Recover retained catalog fields identically for exports and triage."""
     row = dict(row)
+    combined = split_variety_process(str(row.get('Variety', '')), retained=True)
     recovered = declared_catalog_fields(str(row.get('Description', '')), str(row.get('Bean Name', '')), str(row.get('Tags', '')))
     for field, value in recovered.items():
         if (field in METADATA_FIELDS and row.get(field) and
@@ -44,6 +45,10 @@ def extracted_metadata(row):
         if field == 'Process' and row.get(field) and process(row[field]) and re.search(r'(?:^|;\s*)Process:',str(row.get('Metadata evidence',''))):
             continue
         row[field] = value
+    if combined:
+        row['Variety'] = combined['Variety']
+        if not process(row.get('Process', '')):
+            row['Process'] = combined['Process']
     return row
 
 

@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 
 import pandas as pd
 
-from coffee_metadata import clean_field, extract_metadata, process_group, known_varieties
+from coffee_metadata import clean_field, extract_metadata, process_group, known_varieties, disclosed_harvest
 from scrape import ROOT, MULTIPACK, EXCLUDE_VARIANT, is_coffee, parse_weight
 from normalization import places, process as normalize_process, varieties, roast_level, roaster_place, blend_status, multiple_varieties
 from coverage_report import coverage_records, merge_coverage
@@ -21,6 +21,7 @@ from roaster_locations import coordinates_valid
 from roaster_identity import name_aliases, rename_inventory, rename_statuses
 from catalogue_scope import scoped_roasters, scoped_discovery
 from audit_catalogue import audit_issues
+from catalogue_data import pack_payload, unpack_payload
 
 DEFAULT_SITE = ROOT.parent / "mindful-math" / "coffee"
 FIELDS = ["roaster", "roaster_url", "coffee", "coffee_url", "date_fetched",
@@ -30,13 +31,13 @@ FIELDS = ["roaster", "roaster_url", "coffee", "coffee_url", "date_fetched",
           "page_status", "page_checked_at", "listing_status", "metadata_review", "roast_level", "roast_level_source", "blend",
           "roaster_location", "roaster_city", "roaster_region", "roaster_country", "roaster_latitude", "roaster_longitude", "roaster_location_accuracy",
           "roaster_location_source", "roaster_geocoding_source", "blend_kind", "blend_evidence", "multiple_varieties",
-          "origin_regions", "varietal_source", "varietal_declared", "process_source"]
+          "origin_regions", "varietal_source", "varietal_declared", "process_source", "harvest"]
 # Only the requested comparison facts define a duplicate. IDs, grind options,
 # page-check times and packaging evidence must not create extra price offers.
 IDENTITY = [f for f in FIELDS if f not in {"date_fetched", "weight_source", "coffee_type", "process_group", "shipping_weight_g",
                                          "bag_label", "varietals", "origin_countries", "location_source", "page_status", "page_checked_at", "listing_status", "metadata_review",
                                          "roast_level_source", "roaster_latitude", "roaster_longitude", "roaster_location_accuracy", "roaster_location_source", "roaster_geocoding_source",
-                                         "blend_kind", "blend_evidence", "multiple_varieties", "origin_regions", "varietal_source", "varietal_declared", "process_source"}]
+                                         "blend_kind", "blend_evidence", "multiple_varieties", "origin_regions", "varietal_source", "varietal_declared", "process_source", "harvest"}]
 
 
 def safe_url(value):
@@ -132,7 +133,8 @@ def table_records(raw, roasters):
             ', '.join(varietals), process, currency, price, normalized,
             str(row.get("Weight source", "")), str(row.get("Coffee type", "")), process_group(process), shipping_weight,
         ]))
-        record.update(location, varietals=varietals, bag_label=str(row.get("Variant", "")))
+        record.update(location, varietals=varietals, bag_label=str(row.get("Variant", "")),
+                      harvest=disclosed_harvest(row.get("Harvest", "")))
         record.update(varietal_source=varietal_source, varietal_declared=', '.join(declared_varietals), process_source=str(row.get('Process','')))
         record.update(page_status=str(row.get('Page status','Not checked')),
                       page_checked_at=str(row.get('Page Checked At','')), listing_status=str(row.get('Listing status','Catalog only')),
@@ -253,7 +255,7 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
     records = table_records(inventory, roasters)
     issues = audit_issues(records, countries)
     if issues:
-        sample = '; '.join(f"{r['field']}: {r['value']}" for r in issues[:5])
+        sample = '; '.join(f"{r['field']}: {r['value']} ({r['example_roaster']}: {r['example_coffee_url']})" for r in issues[:5])
         raise ValueError(f'Catalogue facet audit failed ({len(issues)} values): {sample}')
     if discovery is None:
         discovery_path = ROOT / 'roaster_candidates.json'
@@ -262,7 +264,7 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
     coverage = merge_coverage(coverage_records(inventory,records,roasters), discovery, statuses)
     facet_aliases = {}
     if site_dir is not None and (site_dir / 'data.json').exists():
-        old_payload = json.loads((site_dir / 'data.json').read_text())
+        old_payload = unpack_payload(json.loads((site_dir / 'data.json').read_text()))
         facet_aliases = old_payload.get('facet_aliases', {})
         cultivar_aliases = facet_aliases.setdefault('varietal', {})
         for old in list(cultivar_aliases):
@@ -313,7 +315,7 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
             # Prices, quantities and older observations remain their own facts.
             row.update({key:corrected.get(key, '') for key in ['varietal','varietals','varietal_source','varietal_declared','metadata_review',
                        'process','location','origin_country','origin_countries','origin_city','origin_region','origin_regions','origin_farm','location_source',
-                       'blend','blend_kind','blend_evidence','multiple_varieties','process_source']})
+                       'blend','blend_kind','blend_evidence','multiple_varieties','process_source','harvest']})
     if history and 'bag_label' not in history[0]:
         # Old exports dropped variant labels, so case packs cannot be repaired
         # from that CSV alone. Rebuild from the retained source snapshots.
@@ -336,6 +338,7 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
             row[field] = number(row.get(field))
         row['varietals'] = varieties(row.get('varietal', ''))
         row['varietal'] = ', '.join(row['varietals'])
+        row['harvest'] = disclosed_harvest(row.get('harvest', ''))
         row['process'] = normalize_process(row.get('process', ''))
         row['process_group'] = process_group(row['process'])
         row['roast_level'] = roast_level(row.get('roast_level_source') or row.get('roast_level', ''))
@@ -395,10 +398,11 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
         if summary["baseline"] or summary["new_coffees"] or summary["price_changes"]:
             updates = [summary] + [u for u in updates if u["id"] != summary["id"]]
         updates = updates[:30]
-        (site_dir / "data.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        (site_dir / "data.json").write_text(json.dumps(pack_payload(payload), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         (site_dir / "table.csv").write_bytes((output / "table.csv").read_bytes())
         (site_dir / 'coverage.csv').write_bytes((output / 'coverage.csv').read_bytes())
         updates_path.write_text(json.dumps(updates, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         write_feed(updates, site_dir, site_url)
-        print(f"Published {len(records)} distinct available bag offers to {site_dir}")
+        print(f"Updated local coffee site: {len(records)} distinct available bag offers in {site_dir}")
+        print("Commit and deploy the site repository to update the live website.")
     return payload

@@ -249,6 +249,23 @@ class MetadataTests(unittest.TestCase):
         self.assertNotEqual(variety_key("Pink Bourbon, Tabi"), variety_key("Pink Bourbon"))
         self.assertEqual(variety_key("Field Blend"), ())
 
+    def test_harvest_dates_and_windows_keep_published_precision(self):
+        values = ['March 2025', '2025', 'March', '2024/25', 'Spring 2025',
+                  'December 2025–January 2026', 'July-Aug 2026', '2025-03-12',
+                  "December '25-January '26", 'November–January, April–May', 'Year-round']
+        for value in values:
+            with self.subTest(value=value):
+                self.assertEqual(extract_metadata(f'<dt>Harvest</dt><dd>{value}</dd>')['Harvest'], value)
+        for label in ['Harvest year', 'Harvest month', 'Crop year', 'Crop season', 'Harvested']:
+            with self.subTest(label=label):
+                self.assertEqual(extract_metadata(f'<p>{label}: March 2025</p>')['Harvest'], 'March 2025')
+        for value in ['Processing: Honey', 'Rotating Microlots', 'Varies', 'Main',
+                      'a certified day care', 'old crop Milds blended to perfection', 'Selective Mechanical']:
+            with self.subTest(value=value):
+                self.assertEqual(extract_metadata(f'<p>Harvest: {value}</p>')['Harvest'], '')
+        result = extract_metadata('<p>Harvest: May - July Export: August - October</p>')
+        self.assertEqual(result['Harvest'], 'May - July')
+
     def test_inline_and_technical_labels_without_narrative_contamination(self):
         html = ('<li><span>Variety</span>: Pink Bourbon</li><li>Process: Anaerobic Washed</li>'
                 '<div><span>HARVEST</span><p>May 2026</p></div><p>Origin: Huila, Colombia</p>'

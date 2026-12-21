@@ -15,7 +15,7 @@ FIELDS = {
     "Producer": r"producers?|farmers?",
     "Farm": r"farm|estate",
     "Elevation": r"(?:growing )?(?:elevations?|altitudes?)(?: \(meters above sea level\))?",
-    "Harvest": r"harvest(?: date| season| period| time)?|crop(?: year)?",
+    "Harvest": r"harvest(?:ed| (?:date|year|month|season|period|time))?|crop(?: (?:date|year|month|season|period))?",
     "Roast level": r"roast (?:level|profile)",
     "Notes": r"tastes like|tasting notes|flavou?r notes|notes",
     "Roast date": r"roast date|roasted on|next roast(?: date)?|upcoming roast",
@@ -50,6 +50,9 @@ def clean_field(field, value):
     # Some pages place uppercase labels beside values with no colon or block boundary.
     value = re.split(rf"\s+(?:{LABELS.upper()})\s+(?=\S)", value, maxsplit=1)[0]
     if field == "Variety":
+        # A joined "Variety / Processing" heading can leak into retained values.
+        # Processing is a field label, never the start of a cultivar name.
+        value = re.split(rf'\b(?:{FIELDS["Process"]})\b\s*:?\s+', value, maxsplit=1, flags=re.I)[0].strip()
         value = re.split(r'\s+(?:produced by|harvested|grown (?:at|in)|from (?:finca|the farm))\b', value, maxsplit=1, flags=re.I)[0]
         value = re.sub(r'\s+(?:origin|altitude|elevations?|cupping|certifications?|growing|grade|species|washing|decaffeination|screen)\s*$', '', value, flags=re.I)
         if re.match(rf"(?:{LABELS})\s*:", value, re.I):
@@ -61,6 +64,8 @@ def clean_field(field, value):
         return ''
     if field in ['Origin','Region','City','Farm'] and re.search(r'\b(?:is|was|were|has|have|their|our|we|located|situated|nestled|where|which|this|these)\b',value,re.I):
         return ''
+    if field == 'Harvest':
+        return disclosed_harvest(value)
     return clean(value)
 
 
@@ -89,6 +94,24 @@ def variety_key(value):
     return tuple(sorted({" ".join(re.sub(r"[^a-z0-9]+", " ", part).split()) for part in normalized if part.strip()}))
 
 
+def disclosed_harvest(value):
+    """Retain an explicit harvest date/window without supplying missing precision."""
+    value = clean(value).lstrip('/ ').strip()
+    month = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+             r"Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b\.?")
+    year = r"(?:19|20)\d{2}\b"
+    short_year = rf"(?:{year}|['’]\d{{2}}\b)"
+    day = r"(?:0?[1-9]|[12]\d|3[01])(?:st|nd|rd|th)?\b"
+    atom = (rf"(?:{year}/\d{{2}}\b|{year}[-/](?:0?[1-9]|1[0-2])(?:[-/](?:0?[1-9]|[12]\d|3[01]))?\b|"
+            rf"\d{{1,2}}/\d{{1,2}}/{year}|(?:0?[1-9]|1[0-2])/{year}|"
+            rf"{day}\s+{month}(?:\s+{short_year})?|"
+            rf"{month}(?:\s+{day}(?!\d))?(?:,?\s+{short_year})?|"
+            rf"(?:spring|summer|autumn|fall|winter)\b(?:\s+{short_year})?|{year})")
+    atom = rf"(?:(?:early|mid|late)\s*[-–—]?\s*)?{atom}"
+    match = re.match(rf"(?:year[ -]round\b|{atom}(?:\s*(?:[-–—/,;&]|\b(?:to|and|through)\b)\s*{atom})*)", value, re.I)
+    return match[0].strip() if match else ''
+
+
 def disclosed_roast_date(value):
     # Reject empty template labels and "Upcoming Roast" without an actual date.
     has_date = re.search(r"\b\d{1,4}[-/]\d{1,2}(?:[-/]\d{1,4})?\b|"
@@ -108,6 +131,20 @@ def process_group(value):
     return groups[0] if len(groups) == 1 else "Mixed / other" if groups else "Unknown"
 
 
+def split_variety_process(value, *, retained=False):
+    """Recover joined labels/values, including the old retained heading fragment."""
+    value = clean(value)
+    heading = rf'(?:{FIELDS["Variety"]})\s*/\s*(?:{FIELDS["Process"]})'
+    match = re.search(rf'\b{heading}\s*:?\s+(.+)', value, re.I)
+    if not match and retained:
+        match = re.match(rf'^(?:{FIELDS["Process"]})\s*:?\s+(.+)', value, re.I)
+    if not match or '/' not in match[1]:
+        return {}
+    cultivar, method = match[1].split('/', 1)
+    method = re.split(r'\bread more\b', method, maxsplit=1, flags=re.I)[0]
+    return {'Variety': clean_field('Variety', cultivar), 'Process': clean_field('Process', method)}
+
+
 def extract_metadata(html="", title="", tags="", description=""):
     soup = BeautifulSoup(html, "html.parser")
     for element in soup(["script", "style", "nav", "footer", "header"]):
@@ -120,12 +157,20 @@ def extract_metadata(html="", title="", tags="", description=""):
     blocks = [clean(e.get_text(" ", strip=True)) for e in soup.find_all(["p", "li", "tr", "div"])
               if len(e.get_text(" ", strip=True)) < 500]
     blocks.append(text)
+    for block in blocks:
+        combined = split_variety_process(block)
+        if combined:
+            result.update(combined)
+            evidence.extend(f'{field} from technical label: {value}' for field, value in combined.items() if value)
+            break
     technical_labels = []
     for element in soup.find_all(['label','dt','th','strong','b','h2','h3','h4','p','span','div']):
         label_text = clean(element.get_text(' ',strip=True))
         if 0 < len(label_text) <= 45 and any(re.fullmatch(aliases,label_text,re.I) for aliases in FIELDS.values()):
             technical_labels.append((element,label_text))
     for field, aliases in FIELDS.items():
+        if result[field]:
+            continue
         # Technical fields can use definition lists, tables, adjacent spans,
         # or Onyx's value-before-label layout. Match complete labels only.
         for label,label_text in technical_labels:
