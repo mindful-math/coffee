@@ -24,6 +24,7 @@ Read `reports/latest.md` for the preference feed.
 | `./coffee triage` | Report saved-data issues and record review decisions |
 | `./coffee triage-ui` | Open the local review desk on port 8502 |
 | `./coffee locations` | Resolve missing roaster coordinates |
+| `./coffee collect-loffee` / `import-loffee` | Collect Loffee Labs US leads / check missing stores and integrate |
 | `./coffee import-directory` | Collect CoffeeBeaned, check new leads and integrate |
 | `./coffee collect-directory` / `check-directory FILE` | Run directory collection/checking separately |
 | `./coffee scrape` | Save catalog snapshots without reports |
@@ -59,3 +60,5 @@ Edit `config/pref.txt` for preference keywords and `config/roasters.json` for re
 - [Development, module map and path migration](docs/development.md)
 
 `./weekly.sh`, `./test` and `./test.sh` remain compatibility shortcuts. Other old launchers now live under `scripts/`; for example `scripts/triage-ui.command` opens the review desk on macOS. Prefer `./coffee` for new commands and cron jobs. Direct Python execution uses modules, for example `venv/bin/python -m coffee_economics.weekly --help`.
+
+- [Normalization, countries and retail scope](docs/normalization.md)

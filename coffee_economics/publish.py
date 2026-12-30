@@ -366,6 +366,8 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
             scoped_labels.setdefault(row['roaster'], set()).add((row['coffee_url'], row.get('bag_label', '')))
     history = [row for row in history if not registry.get(row.get('roaster'), {}).get('public_variant_selector')
                or (row.get('coffee_url'), row.get('bag_label', '')) in scoped_labels.get(row.get('roaster'), set())]
+    history = [row for row in history if not MULTIPACK.search(str(row.get('bag_label', '')))
+               and not EXCLUDE_VARIANT.search(str(row.get('bag_label', '')))]
     history = repair_history_weights(history, previous_records + records)
     for row in history:
         city, region, country = roaster_place(row.get('roaster_city',''),row.get('roaster_region',''),row.get('roaster_country',''))

@@ -41,7 +41,7 @@ EXCLUDE = re.compile(
     r"jute|steeped|sachets?|single[ -]+serve|concentrate|honor\s+cart|tin\s+sign|can\s+glass|third\s+wave\s+water|"
     r"cold\s+brew\s+(?:cans?|pouches|keg)|coffee\s+blossom\s+honey|minerals?|baristatears|naviduo|roasters?\s+choice)\b", re.I)
 EXCLUDE_TYPE = re.compile(r"\b(gear|brewing|drinkware|ceramics?|supplies|logoware|collateral|vinyl|wearables|education|cleaning|pastry|events?|referral|sundry|rtd|chilled|foods?|groceries|grocery|legumes|art|hardware|wines?|spirits?|beers?|teas?|cacao|wares?|parts?|service|nuts?|hoppers?|burrs?|portafilters?|boilers?|solenoids?|valves?|motors?|pumps?|thermostats?|sensors?|green|unroasted)\b", re.I)
-MULTIPACK = re.compile(r"\b(?:case\s*(?:pack|(?:of\s*)?\d)|\d+\s*-?\s*(?:bags?\b|p[ak](?:ck)?\b|[x×]\s*-?\s*\d))", re.I)
+MULTIPACK = re.compile(r"\b(?:case\b(?:\s*pack)?|\d+\s*-?\s*(?:bags?\b|p[ak](?:ck)?\b|[x×]\s*-?\s*\d))", re.I)
 EXCLUDE_VARIANT = re.compile(r'\b(?:single[ -]+serve|capsules?|pods?|k[ -]?cups?)\b', re.I)
 
 
@@ -67,7 +67,9 @@ def get_base_url(url):
 
 
 def parse_weight(text):
-    match = WEIGHT_RE.search(str(text))
+    # Roast-machine/batch profiles are not the selected retail bag's net size.
+    text = re.sub(WEIGHT_RE.pattern + r'\s+(?:profile|(?:roast(?:ing)?\s+)?batch(?:\s+(?:size|profile))?)\b', ' ', str(text), flags=re.I)
+    match = WEIGHT_RE.search(text)
     if not match:
         return 0.0
     value, unit = match[1].strip(), match[2].lower()
@@ -95,6 +97,13 @@ def variant_weight(product, variant):
     weight, source = description_weight(product.get('body_html') or '', product.get('title', ''))
     if weight:
         return weight, source
+    if source == 'ambiguous package size':
+        return 0.0, 'unknown'
+    tags=product.get('tags') or []
+    if isinstance(tags,str):tags=tags.split(',')
+    declared={round(parse_weight(tag.strip()),3) for tag in tags if WEIGHT_RE.fullmatch(tag.strip())}
+    if len(declared)==1:
+        return declared.pop(), 'net weight tag'
     try:
         weight = float(variant.get("grams") or 0)
         return (weight, "Shopify grams") if weight > 0 else (0.0, "unknown")
@@ -142,7 +151,7 @@ def description_weight(html, title=''):
     if not blocks:
         blocks = [text]
     packages = {round(parse_weight(block), 6) for block in blocks if re.fullmatch(
-        WEIGHT_RE.pattern + r'\s*(?:bags?|tins?|tubes?)\.?', block, re.I)}
+        WEIGHT_RE.pattern + r'\s*(?:bags?|tins?|tubes?|(?:of\s+)?whole[ -]+bean\s+coffee)\.?', block, re.I)}
     sizes = standalone | packages
     if len(sizes) == 1:
         return sizes.pop(), 'description size label' if standalone else 'description package label'
@@ -178,6 +187,7 @@ def resolved_weight(row, variant_labels=()):
     if source in {'', 'unknown', 'Shopify grams'} or 'description' in source:
         product = {'title': str(row.get('Bean Name', '') or ''),
                    'body_html': str(row.get('Description', '') or ''),
+                   'tags':str(row.get('Tags','') or ''),
                    'variants': [{'title': label} for label in variant_labels]}
         weight, evidence = variant_weight(product, {'title': str(row.get('Variant', '') or '')})
         if weight:
@@ -196,12 +206,16 @@ def is_coffee(product, trusted_collection=False):
     tags = product.get("tags") or []
     if isinstance(tags, str):
         tags = tags.split(",")
-    excluded_tags = {"wholesale", "bundles", "bundle", "classes", "events", "ceramics", "merch", "subscriptions", "subscription", 'archive', 'archived', 'coffee-archive'}
+    excluded_tags = {"wholesale", "bundles", "bundle", "classes", "events", "ceramics", "merch", "subscriptions", "subscription", 'archive', 'archived', 'coffee-archive', 'equipment', 'accessory', 'accessories', 'serving'}
     normalized_tags = {str(tag).strip().lower() for tag in tags}
-    if any(re.sub(r'[^a-z0-9]', '', tag) in {'quoteonly', 'offlineonly', 'requestquote'} for tag in normalized_tags):
+    if any(re.sub(r'[^a-z0-9]', '', tag) in {'quoteonly', 'offlineonly', 'requestquote', 'calltoorder'} for tag in normalized_tags):
+        return False
+    if any(re.match(r'^(?:equipment(?: & accessories)?|espresso machines?|coffee brewers?)\s*:',tag,re.I) for tag in normalized_tags):
         return False
     if re.search(r'\b(?:green[ _-]+coffee|unroasted)\b', f'{title} {kind} {" ".join(tags)}', re.I):
         return False
+    if any(re.fullmatch(r'retail (?:whole[ -]?bean )?coffee',tag) for tag in normalized_tags):
+        normalized_tags.discard('wholesale')
     if normalized_tags & excluded_tags or any(tag.startswith(("wholesale-only", "dropship")) for tag in normalized_tags):
         return False
     if re.search(r'archiv',str(product.get('template_suffix','')),re.I):
@@ -244,7 +258,8 @@ def product_rows(product, roaster, currency, fetched_at):
         return []
     description = BeautifulSoup(product.get("body_html") or "", "html.parser").get_text(" ", strip=True)
     metadata = extract_metadata(product.get("body_html") or "", product.get("title", ""), product.get("tags", []))
-    variants = product.get("variants") or []
+    variants = [v for v in product.get("variants", []) if not MULTIPACK.search(v.get("title", ""))
+                and not EXCLUDE_VARIANT.search(v.get("title", ""))]
     # Prefer whole bean over grind choices; retain all bag sizes and sold-out variants.
     whole = re.compile(r"\bwhole(?:[\s-]*beans?)?\b", re.I)
     grind_positions = [option.get('position', index) for index, option in enumerate(product.get('options', []), 1)

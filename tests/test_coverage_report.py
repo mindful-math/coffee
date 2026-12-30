@@ -41,3 +41,22 @@ class CoverageReportTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class CoverageWorkTests(unittest.TestCase):
+    def test_missing_listings_count_only_eligible_seen_coffees(self):
+        import pandas as pd
+        from coffee_economics.coverage_report import coverage_records,with_triage
+        base={'Roaster':'A','Bean Name':'Coffee','Product type':'Coffee','Variant':'250g','Available':True,
+              'Tags':'','Description':'','Page status':'Not checked','Listing status':'Catalog only','Fetched At':'2026-12-30T00:00:00Z'}
+        raw=pd.DataFrame([{**base,'URL':'https://a.test/listed','Page status':'Checked'},
+                          {**base,'URL':'https://a.test/missed'},
+                          {**base,'URL':'https://a.test/gear','Product type':'Equipment','Tags':'Equipment'},
+                          {**base,'URL':'https://a.test/archive','Listing status':'Archived'}])
+        coverage=coverage_records(raw,[{'roaster':'A','coffee_url':'https://a.test/listed','origin_country':'Brazil'}],
+                                  [{'name':'A','url':'https://a.test'}])[0]
+        self.assertEqual(coverage['available_coffees'],1)
+        self.assertEqual(coverage['pages_checked'],1)
+        self.assertEqual(coverage['missing_listings'],1)
+        self.assertEqual(with_triage(coverage)['triage_status'],'Review missing listings')
+        self.assertEqual(with_triage({'catalog_fetched_at':''})['triage_priority'],1)
+        self.assertEqual(with_triage({'coverage_status':'Fetch failed: Timeout'})['triage_priority'],0)

@@ -5,6 +5,7 @@ import unicodedata
 from functools import lru_cache
 
 from coffee_economics.coffee_metadata import clean_field, extract_metadata, named_farm
+from coffee_economics.countries import COUNTRIES, country_names
 
 
 def key(value):
@@ -29,7 +30,7 @@ VARIETY_ALIASES = {
     'cattura':'Caturra', 'catura':'Caturra', 'catimore':'Catimor',
     'batain':'Batian', 'baitan':'Batian', 'tipica':'Typica',
     'typical':'Typica', 'mundonovo':'Mundo Novo', 'mondo novo':'Mundo Novo',
-    'mondo nuovo':'Mundo Novo', 'mundo nuevo':'Mundo Novo', 'undo novo':'Mundo Novo',
+    'mondo nuovo':'Mundo Novo', 'mundo nuovo':'Mundo Novo', 'mundo nomo':'Mundo Novo', 'mundo noma':'Mundo Novo', 'mundo nuova':'Mundo Novo', 'mundo nove':'Mundo Novo', 'brazil mundo novo':'Mundo Novo', 'mundo nuevo':'Mundo Novo', 'undo novo':'Mundo Novo',
     'v.colombia':'Colombia', 'v. colombia':'Colombia', 'variedad colombia':'Colombia',
     'columbia':'Colombia', 'colombia hybrid':'Colombia', 'colombia blend':'Colombia',
     'mejorado':'Typica Mejorado', 'typica mejorado':'Typica Mejorado',
@@ -38,18 +39,28 @@ VARIETY_ALIASES = {
     's-795':'S795', 's.795':'S795', 's795':'S795', 'lini s-795':'S795',
     's.lini':'Lini S', 's lini':'Lini S', 'riuru 11':'Ruiru 11', 'ruiru ii':'Ruiru 11',
     'usda 762':'USDA 762', 'cr95':'Costa Rica 95', 'cr-95':'Costa Rica 95',
-    'paranaima':'Parainema', 'paraneima':'Parainema', 'oro axteca':'Oro Azteca',
+    'paranaima':'Parainema', 'parainma':'Parainema', 'paraneima micro lot':'Parainema', 'paraneima':'Parainema', 'oro axteca':'Oro Azteca',
     'oro aztec':'Oro Azteca', 'catigua':'Catiguá', 'arara':'Arara', 'arará':'Arara',
     'pache':'Pache', 'paches':'Pache', 'paca':'Pacas', 'lempiras':'Lempira',
     'kents':'Kent', 'bor bor':'Borbor', 'andungsari':'Andung Sari',
     'h1 centroamericano f1 hybrid':'Centroamericano', 'f1 centroamerican hybrid':'Centroamericano',
     'acaia':'Acaiá', 'acaua':'Acauã', 'catucai':'Catucaí', 'ombligon':'Ombligón',
-    'obata':'Obatã', 'topazio':'Topazio', 'villa sarchi':'Villa Sarchi',
+    'ombligoon':'Ombligón', 'obata':'Obatã', 'topazio':'Topazio', 'villa sarchi':'Villa Sarchi',
     'herloom':'Heirloom', 'heirloom arabica':'Heirloom', 'ethiopia landacres':'Ethiopian Landrace',
     'castillo':'Castillo', 'caturra':'Caturra', 'typica':'Typica',
     'maragogype':'Maragogipe', 'dos mill':'Dos Mil',
     'heirlooms':'Heirloom', 'landraces':'Landrace', 'hierloom':'Heirloom',
     'h1':'H1', 'h1 centroamericano':'Centroamericano',
+    'catuai':'Catuai', 'catuaia':'Catuai', 'icatu':'Icatu', 'icat':'Icatu',
+    'sudan rume':'Sudan Rume', 'san bernando':'San Bernardo', 'san bernardo':'San Bernardo',
+    'sarchimo':'Sarchimor', 'sarchimor':'Sarchimor', 'sarchiimor':'Sarchimor',
+    'wolicho':'Wolisho', 'welicho':'Wolisho', 'walisho':'Wolisho', 'wolisho':'Wolisho',
+    'ccaturra':'Caturra', 'cauwery':'Cauvery', 'cauvery':'Cauvery',
+    'catimos':'Catimor', 'catomos':'Catimor', 'catimor':'Catimor', 'castilo':'Castillo',
+    'variadad columbia':'Colombia', 'variedad columbia':'Colombia',
+    'variety columbia':'Colombia', 'variety colombia':'Colombia',
+    'anacafe':'Anacafé', 'selection 9':'Selection 9', 'sln 9':'Selection 9', 'sln-9':'Selection 9',
+
 }
 
 NON_VARIETAL = {
@@ -79,6 +90,7 @@ NON_VARIETAL = {
     'camellia taliensis', 'yunnan large leaf', 'puer tea', 'forestero', 'eet-95', 'eet-96',
     'jarc selections', 'jarc varietals', 'jarc varieties', 'jarc yirgacheffe specialty varieties',
     'sl varieties', 'sl base selections', 'sl', 'ecotourism average',
+    'selective local varieties', 'seasonal varieties', 'bold',
 }
 
 
@@ -116,7 +128,14 @@ def varieties(value):
 
 @lru_cache(maxsize=8192)
 def _varieties(value):
+    # Fold both composed and combining accents before aliases and tokenization.
+    # Canonical display accents are restored by the alias map; source declarations
+    # remain available separately for inspection.
+    value = ''.join(c for c in unicodedata.normalize('NFKD', value) if not unicodedata.combining(c))
     value = re.sub(r'[\x00-\x1f\ufeff]', ' ', value)
+    value = re.sub(r'\bcenicafe\s*\(\s*1\s*\)', 'Cenicafe 1', value, flags=re.I)
+    value = re.sub(r'\busda[ -]?762\b', 'USDA 762', value, flags=re.I)
+    value = re.sub(r'\b(?:variedad|variadad|variety)\s+columbi?a\b', 'Colombia', value, flags=re.I)
     value = clean_field('Variety', value)
     if re.search(r'\b(?:hybrid by crossing|cross of)\b',value,re.I):
         return ()
@@ -132,6 +151,7 @@ def _varieties(value):
     value = re.sub(r'\bruiru[ -]?(\d+)\b', r'Ruiru \1', value, flags=re.I)
     value = re.sub(r'\btim[ -]*tim\b', 'Tim Tim', value, flags=re.I)
     value = re.sub(r'\banacaf[eé][ -]?14\b', 'Anacafé 14', value, flags=re.I)
+    value = re.sub(r'\bMundo\s+(?:Novo|Nuovo|Nomo|Noma|Nuova|Nove)\s+(?:Dry|Proc(?:ess)?\s+Method)\b','Mundo Novo',value,flags=re.I)
     value = re.sub(r'\bgeisha\b', 'Gesha', value, flags=re.I)
     value = re.sub(r'\bgesha\s*\(\s*green\s+tip\s*\)?', 'Green Tip Gesha', value, flags=re.I)
     value = re.sub(r'\b(?:mundo|mondo)\s*,\s*novo\b', 'Mundo Novo', value, flags=re.I)
@@ -139,10 +159,11 @@ def _varieties(value):
     value = re.sub(r'\b(?:mostly|primarily|predominantly|with|mix of|blend of)\s+', '', value, flags=re.I)
     value = re.sub(r'\b(?:local|indigenous|heirloom)\s+(?=(?:Typica|Bourbon|Kurume|Korume)\b)', '', value, flags=re.I)
     value = re.sub(r'\bHeirloom\s+(?:Lychee|Native To Ethiopia|Variety)\b', 'Heirloom', value, flags=re.I)
+    value = re.sub(r'\s+(?:(?:wet|natural|washed)\s+)?process\s*$', '', value, flags=re.I)
     value = re.sub(r'\s+(?:natural|washed)(?:\s+process)?\s*$', '', value, flags=re.I)
     value = re.sub(r'\b(?:fully\s+)?washed\b', '', value, flags=re.I)
-    value = re.sub(r'\bHerloom\b','Heirloom',value,flags=re.I)
-    value = re.sub(r'\bg\s+árnica\b','Garnica',value,flags=re.I)
+    value = re.sub(r'\b(?:Herloom|Herlloom|Heriloom)\b','Heirloom',value,flags=re.I)
+    value = re.sub(r'\bg\s+arnica\b','Garnica',value,flags=re.I)
     value = re.sub(r'\b(?:organic|peaberry)\b', '', value, flags=re.I)
     value = re.sub(r'\b(?:natural|arabica)\s*[:–-]?\s*(?=[A-Za-z0-9])', '', value, flags=re.I)
     value = re.sub(r'\b(?:Borb[oó]n|Bourbom|Borbom|Bourbōn|Bour Bon|Burbon)\b', 'Bourbon', value, flags=re.I)
@@ -169,7 +190,10 @@ def _varieties(value):
     value = re.sub(r'\bS\.Lin\b|\bLini[ -]+S\b','Lini S',value,flags=re.I)
     value = re.sub(r'\bJARC selections including [^,;]*?\b(74\d{3})\b',r'\1',value,flags=re.I)
     value = re.sub(r'\bHeirloom Native To Ethiopia\b','Ethiopian Heirloom',value,flags=re.I)
-    value = re.sub(r'(?<=[A-Za-z0-9])\.(?=\s*[A-Z])',', ',value)
+    value = re.sub(r'(?<=[A-Za-z0-9])\.(?=\s*(?:[A-Z]|74\d{3}\b))',', ',value)
+    value = re.sub(r'\b(?:mixed\s*[-–—]?\s+)(?=(?:Bourbon|Typica|Caturra|Catuai|Castillo|Colombia)\b)', '', value, flags=re.I)
+    value = re.sub(r'\b(?:Heirloom|Ethiopian Heirloom)\s*[-–—]\s*E(?:thiopian|ithiopian)\s+Landrace\b', 'Ethiopian Landrace', value, flags=re.I)
+    value = re.sub(r'\bEithiopian\b','Ethiopian',value,flags=re.I)
     value = re.sub(r'\bKenya\s*[-–]?\s*(SL\d+)\b', r'\1', value, flags=re.I)
     value = re.sub(r'\b(SL\d+)\s+Kenia\b', r'\1', value, flags=re.I)
     # Parentheses enclosing actual codes/lists are separators, not part of a name.
@@ -181,7 +205,7 @@ def _varieties(value):
             continue
         part=re.sub(r'^(?:Peru|Guatemala)\s+[^,]*?(?=\b(?:Bourbon|Catimor|Catuai|Caturra|Pache)\b)', '', part, flags=re.I)
         part=re.sub(r'\s+(?:Peru|Guatemala)\b.*$', '', part, flags=re.I)
-        part=re.sub(r'^Cultivars?\s+','',part,flags=re.I)
+        part=re.sub(r'^(?:Cultivars?|alongside|or)\s+','',part,flags=re.I)
         # Split separator-free lists only when every word matches known names.
         roots=['Mundo Novo','Red Catuai','Yellow Catuai','Bourbon','Typica','Caturra','Catuai','Castillo','Colombia','Tabi','Parainema','Obata','Catimor']
         pattern=r'(?:'+ '|'.join(re.escape(x) for x in roots)+r')'
@@ -333,7 +357,7 @@ def roaster_place(city, region, country):
     return city, region, country
 
 
-COUNTRIES = ('Bolivia', 'Brazil', 'Burundi', 'China', 'Colombia', 'Costa Rica', 'Cuba',
+TITLE_COUNTRIES = ('Bolivia', 'Brazil', 'Burundi', 'China', 'Colombia', 'Costa Rica', 'Cuba',
              'Democratic Republic of the Congo', 'Dominican Republic', 'Ecuador', 'El Salvador',
              'Ethiopia', 'Guatemala', 'Haiti', 'Honduras', 'India', 'Indonesia', 'Jamaica', 'Kenya',
              'Laos', 'Madagascar', 'Malawi', 'Malaysia', 'Mexico', 'Myanmar', 'Nepal', 'Nicaragua',
@@ -403,7 +427,7 @@ def place_fields(origin, region, city, farm, title, cleared_city):
     text = key(origin + ' ' + region)
     text = re.sub(r'\bcolumbia\b', 'colombia', text)
     text = re.sub(r'\b(?:drc|dr congo|congo dr)\b', 'democratic republic of the congo', text)
-    countries = [country for country in COUNTRIES if re.search(r'\b' + re.escape(key(country)) + r'\b', text)]
+    countries = country_names(origin) or country_names(region)
     if not countries and ',' in farm:
         # A country explicitly at the end of a farm address is usable geography.
         # A farm merely named "La India" is not evidence of an Indian origin.
@@ -411,7 +435,7 @@ def place_fields(origin, region, city, farm, title, cleared_city):
         countries = [country for country in COUNTRIES if key(country) == tail]
     if not countries:
         title = re.sub(r'\bcolumbia\b', 'colombia', key(title))
-        countries = [country for country in COUNTRIES if re.search(r'\b' + re.escape(key(country)) + r'\b', title)]
+        countries = [country for country in TITLE_COUNTRIES if re.search(r'\b' + re.escape(key(country)) + r'\b', title)]
     address_regions = []
     parts = [p.strip() for p in farm.split(',')]
     if len(parts) >= 3 and re.match(r'^(?:fazenda|finca|hacienda|estate|farm)\b', parts[0], re.I) and any(key(parts[-1]) == key(c) for c in COUNTRIES):

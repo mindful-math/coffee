@@ -132,3 +132,28 @@ class DirectoryTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class DirectoryAliasTests(unittest.TestCase):
+    def test_shared_global_shopify_product_ids_record_alias_without_duplicate_store(self):
+        with TemporaryDirectory() as directory:
+            root=Path(directory);site=root/'site';checks=root/'checks'
+            (root/'config').mkdir();(root/'reports').mkdir();site.mkdir();checks.mkdir()
+            registry=[{'name':'Existing A','url':'https://a.test','country':'US'}]
+            (root/'config/roasters.json').write_text(json.dumps(registry))
+            (root/'config/roaster_candidates.json').write_text('[]')
+            (site/'data.json').write_text(json.dumps({'offers':[],'coverage':[],'statuses':[]}))
+            raw=pd.concat([raw_offer().assign(**{'Product ID':'111111111111','Roaster':'Existing A'}),
+                           raw_offer().assign(**{'Product ID':'222222222222','Roaster':'Existing A'})],ignore_index=True)
+            snapshot=checks/'alias.csv';raw.to_csv(snapshot,index=False)
+            result={'domain':'alias.test','url':'https://alias.test','status':'ok','checked_at':'2026-12-30',
+                    'roaster':{'name':'Alias A','url':'https://alias.test','country':'US'},'snapshot':str(snapshot)}
+            (checks/'alias.test.json').write_text(json.dumps(result))
+            report={'complete':True,'states':[],'listings':[],'roasters':[{
+                'name':'Alias A','url':'https://alias.test','directory_states':[],'directory_names':['Alias A'],
+                'directory_country':'US','directory':'Loffee Labs','discovered_from':'https://directory.test','directory_checked_at':'today'}]}
+            with patch('coffee_economics.directory_import.prior_inventory',return_value=raw):
+                summary=integrate(report,checks,root,site)
+            saved=json.loads((root/'config/roasters.json').read_text())
+            self.assertEqual(len(saved),1)
+            self.assertIn('https://alias.test',saved[0]['previous_urls'])
+            self.assertEqual(summary['new_registered_roasters'],0)

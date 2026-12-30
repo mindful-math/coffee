@@ -17,10 +17,12 @@ COMMANDS = {
     'audit': ('audit_catalogue', 'main', 'Audit the exported site without network requests'),
     'locations': ('roaster_locations', 'main', 'Resolve missing roaster coordinates'),
     'triage': ('triage', 'main', 'Review saved issues and record corrections'),
+    'collect-loffee': ('loffee', 'main', 'Collect public US roaster leads from Loffee Labs'),
     'collect-directory': ('coffeebeaned', 'main', 'Collect the CoffeeBeaned directory'),
     'check-directory': ('directory_import', 'main', 'Check saved directory leads and optionally integrate'),
 }
 EXTRAS = {
+    'import-loffee': 'Collect Loffee Labs US leads, check missing storefronts and integrate',
     'import-directory': 'Collect CoffeeBeaned, check new leads and update the local site',
     'triage-ui': 'Open the local Streamlit review desk',
     'dashboard': 'Open the local Streamlit preference feed',
@@ -58,6 +60,12 @@ def main(argv=None):
     environment['PYTHONPATH'] = str(ROOT) + os.pathsep + environment.get('PYTHONPATH', '')
     if command == 'check':
         return subprocess.call([sys.executable, '-m', 'unittest', 'discover', '-s', str(ROOT/'tests'), '-v', *extra], env=environment)
+    if command == 'import-loffee':
+        if '-h' not in extra and '--help' not in extra:
+            result = invoke('loffee','main',[])
+            if result:return result
+        return invoke('directory_import','main',[str(REPORTS/'loffeelabs/directory.json'),
+            '--output',str(REPORTS/'loffeelabs/checks'),'--integrate',*extra])
     if command == 'import-directory':
         if '-h' not in extra and '--help' not in extra:
             result = invoke('coffeebeaned', 'main', [])

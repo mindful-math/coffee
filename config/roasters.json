@@ -761,7 +761,10 @@
     "longitude": -122.14302,
     "location_accuracy": "city",
     "geocoding_source": "https://geocoding-api.open-meteo.com/v1/search",
-    "location_checked_at": "2026-12-13T23:36:07.811522+00:00"
+    "location_checked_at": "2026-12-13T23:36:07.811522+00:00",
+    "previous_urls": [
+      "https://normlppl.coffee"
+    ]
   },
   {
     "name": "Rogue Wave",
@@ -4754,7 +4757,10 @@
     ],
     "directory_names": [
       "Coffee & Tea Collective"
-    ]
+    ],
+    "enabled": false,
+    "excluded_reason": "Excluded at catalogue owner request: current offerings unavailable for this comparison",
+    "scope_source": "https://www.coffeeandteacollective.com"
   },
   {
     "name": "The Coffee Bean & Tea Leaf",
@@ -9064,6 +9070,9 @@
     ],
     "directory_names": [
       "Irving Farm Coffee Roasters"
+    ],
+    "previous_urls": [
+      "https://irvingfarmcoffee.com"
     ]
   },
   {
@@ -9849,6 +9858,9 @@
     ],
     "directory_names": [
       "Klatch Coffee Roastery & Training Lab"
+    ],
+    "previous_urls": [
+      "https://www.klatchcoffee.com"
     ]
   },
   {
@@ -12618,6 +12630,9 @@
     ],
     "directory_names": [
       "Panther Coffee"
+    ],
+    "previous_urls": [
+      "https://panthercoffee.myshopify.com"
     ]
   },
   {
@@ -17578,7 +17593,10 @@
     "country": "US",
     "location_source": "https://store.driftaway.coffee/meta.json",
     "discovered_from": "https://roastmag.squarespace.com/roasteroftheyear",
-    "award_list_source": "https://roastmag.squarespace.com/roasteroftheyear"
+    "award_list_source": "https://roastmag.squarespace.com/roasteroftheyear",
+    "previous_urls": [
+      "https://driftaway.coffee"
+    ]
   },
   {
     "name": "Kafiex Roasters",
@@ -17703,5 +17721,954 @@
     "retail_store_source": "https://www.crimsoncup.com/coffee",
     "discovered_from": "https://roastmag.squarespace.com/roasteroftheyear",
     "award_list_source": "https://roastmag.squarespace.com/roasteroftheyear"
+  },
+  {
+    "name": "Four Letter Word Coffee",
+    "url": "https://www.4lwcoffee.com/store-1",
+    "type": "squarespace",
+    "city": "Chicago",
+    "state": "Illinois",
+    "country": "US",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "IL"
+    ],
+    "directory_names": [
+      "Four Letter Word Coffee"
+    ]
+  },
+  {
+    "name": "Amaya Coffee",
+    "url": "https://amayacoffee.com",
+    "city": "Houston",
+    "state": "Texas",
+    "country": "US",
+    "location_source": "https://amayacoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "TX"
+    ],
+    "directory_names": [
+      "Amaya Coffee"
+    ]
+  },
+  {
+    "name": "Apiary Coffee Co",
+    "url": "https://apiary.coffee",
+    "city": "Great Falls",
+    "state": "Virginia",
+    "country": "US",
+    "location_source": "https://apiary.coffee/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "VA"
+    ],
+    "directory_names": [
+      "Apiary Coffee Co"
+    ]
+  },
+  {
+    "name": "Bean & Bean Coffee Roasters",
+    "url": "https://beannbeancoffee.com",
+    "city": "New York",
+    "state": "New York",
+    "country": "US",
+    "location_source": "https://beannbeancoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "NY"
+    ],
+    "directory_names": [
+      "Bean & Bean Coffee Roasters"
+    ]
+  },
+  {
+    "name": "Bean's Beans",
+    "url": "https://beansbeans.coffee",
+    "city": "Sanford",
+    "state": "Florida",
+    "country": "US",
+    "location_source": "https://beansbeans.coffee/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "FL"
+    ],
+    "directory_names": [
+      "Bean's Beans"
+    ]
+  },
+  {
+    "name": "Bigface",
+    "url": "https://www.bigfacebrand.com",
+    "city": "Quinton",
+    "state": "Virginia",
+    "country": "US",
+    "location_source": "https://www.bigfacebrand.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "FL"
+    ],
+    "directory_names": [
+      "Bigface"
+    ]
+  },
+  {
+    "name": "Bird & Branch",
+    "url": "https://birdandbranch.com",
+    "city": "NEW YORK",
+    "state": "New York",
+    "country": "US",
+    "location_source": "https://birdandbranch.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [],
+    "directory_names": [
+      "Bird & Branch"
+    ]
+  },
+  {
+    "name": "Black Fox Coffee Co",
+    "url": "https://blackfoxcoffee.com",
+    "city": "New York",
+    "state": "New York",
+    "country": "US",
+    "location_source": "https://blackfoxcoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "NY"
+    ],
+    "directory_names": [
+      "Black Fox Coffee Co"
+    ]
+  },
+  {
+    "name": "Blank Space Coffee",
+    "url": "https://blankspace.coffee",
+    "city": "San Diego",
+    "state": "California",
+    "country": "US",
+    "location_source": "https://blankspace.coffee/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "Blank Space Coffee"
+    ]
+  },
+  {
+    "name": "Blind Tiger Coffee",
+    "url": "https://www.blindtigercoffee.com/coffee",
+    "type": "squarespace",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "FL"
+    ],
+    "directory_names": [
+      "Blind Tiger Coffee"
+    ],
+    "country": "US",
+    "directory_location_source": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "state": "Florida"
+  },
+  {
+    "name": "Brainwave Coffee Roasters",
+    "url": "https://brainwaveroasters.com",
+    "city": "Philadelphia",
+    "state": "Pennsylvania",
+    "country": "US",
+    "location_source": "https://brainwaveroasters.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "PA"
+    ],
+    "directory_names": [
+      "Brainwave Coffee Roasters"
+    ]
+  },
+  {
+    "name": "Cafe Lusso Roastery",
+    "url": "https://caffelusso.com",
+    "city": "Redmond",
+    "state": "Washington",
+    "country": "US",
+    "location_source": "https://caffelusso.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [],
+    "directory_names": [
+      "Cafe Lusso Roastery"
+    ]
+  },
+  {
+    "name": "Camber Coffee",
+    "url": "https://cambercoffee.com",
+    "type": "woocommerce",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "WA"
+    ],
+    "directory_names": [
+      "Camber Coffee"
+    ],
+    "country": "US",
+    "directory_location_source": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "state": "Washington"
+  },
+  {
+    "name": "Coffee with Dongze",
+    "url": "https://coffee-with-dongze.myshopify.com",
+    "city": "Sacramento",
+    "state": "California",
+    "country": "US",
+    "location_source": "https://coffee-with-dongze.myshopify.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "Coffee with Dongze"
+    ]
+  },
+  {
+    "name": "Coffee Bros",
+    "url": "https://coffeebros.com",
+    "city": "Brooklyn",
+    "state": "New York",
+    "country": "US",
+    "location_source": "https://coffeebros.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "NY"
+    ],
+    "directory_names": [
+      "Coffee Bros"
+    ]
+  },
+  {
+    "name": "Cosmic Dust Coffee",
+    "url": "https://www.cosmicdustcoffee.com",
+    "type": "squarespace",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "Cosmic Dust Coffee"
+    ],
+    "country": "US",
+    "directory_location_source": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "state": "California"
+  },
+  {
+    "name": "Cozy Monster Coffee Roasters",
+    "url": "https://cozymonster.coffee",
+    "city": "Redmond",
+    "state": "Washington",
+    "country": "US",
+    "location_source": "https://cozymonster.coffee/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "WA"
+    ],
+    "directory_names": [
+      "Cozy Monster Coffee Roasters"
+    ]
+  },
+  {
+    "name": "Dark Heart Coffee Bar",
+    "url": "https://www.darkheartcoffeebar.com",
+    "city": "Loveland",
+    "state": "Colorado",
+    "country": "US",
+    "location_source": "https://www.darkheartcoffeebar.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CO"
+    ],
+    "directory_names": [
+      "Dark Heart Coffee Bar"
+    ]
+  },
+  {
+    "name": "Delicate Coffee Roasters",
+    "url": "https://www.delicatecoffeeroasters.com",
+    "city": "Chicago",
+    "state": "Illinois",
+    "country": "US",
+    "location_source": "https://www.delicatecoffeeroasters.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [],
+    "directory_names": [
+      "Delicate Coffee Roasters"
+    ]
+  },
+  {
+    "name": "Desnudo Coffee",
+    "url": "https://desnudocoffee.com",
+    "city": "Austin",
+    "state": "Texas",
+    "country": "US",
+    "location_source": "https://desnudocoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "TX"
+    ],
+    "directory_names": [
+      "Desnudo Coffee"
+    ]
+  },
+  {
+    "name": "Devocion Coffee",
+    "url": "https://www.devocion.com",
+    "city": "Brooklyn",
+    "state": "New York",
+    "country": "US",
+    "location_source": "https://www.devocion.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [],
+    "directory_names": [
+      "Devocion Coffee"
+    ]
+  },
+  {
+    "name": "Duck Rabbit Coffee",
+    "url": "https://www.duckrabbitcoffee.com/shop",
+    "type": "squarespace",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "OH"
+    ],
+    "directory_names": [
+      "Duck Rabbit Coffee"
+    ],
+    "country": "US",
+    "directory_location_source": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "state": "Ohio"
+  },
+  {
+    "name": "Elm Coffee Roasters",
+    "url": "https://elmcoffeeroasters.com",
+    "city": "Seattle",
+    "state": "Washington",
+    "country": "US",
+    "location_source": "https://elmcoffeeroasters.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "WA"
+    ],
+    "directory_names": [
+      "Elm Coffee Roasters"
+    ]
+  },
+  {
+    "name": "Enjoy Coffee Roasters",
+    "url": "https://enjoycoffeeroasters.com",
+    "city": "Providence",
+    "state": "Rhode Island",
+    "country": "US",
+    "location_source": "https://enjoycoffeeroasters.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "RI"
+    ],
+    "directory_names": [
+      "Enjoy Coffee Roasters"
+    ]
+  },
+  {
+    "name": "Five Petal Coffee",
+    "url": "https://fivepetalcoffee.com",
+    "city": "Plano",
+    "state": "Texas",
+    "country": "US",
+    "location_source": "https://fivepetalcoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "TX"
+    ],
+    "directory_names": [
+      "Five Petal Coffee"
+    ]
+  },
+  {
+    "name": "Frequent Coffee",
+    "url": "https://frequentcoffee.com",
+    "city": "San Diego",
+    "state": "California",
+    "country": "US",
+    "location_source": "https://frequentcoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "Frequent Coffee"
+    ]
+  },
+  {
+    "name": "Aviary Coffee",
+    "url": "https://getaviary.coffee",
+    "city": "Cleveland",
+    "state": "Ohio",
+    "country": "US",
+    "location_source": "https://getaviary.coffee/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "OH"
+    ],
+    "directory_names": [
+      "Aviary Coffee"
+    ]
+  },
+  {
+    "name": "Goodboybob",
+    "url": "https://goodboybob.com",
+    "city": "SANTA MONICA",
+    "state": "California",
+    "country": "US",
+    "location_source": "https://goodboybob.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "Goodboybob"
+    ]
+  },
+  {
+    "name": "Hawaiian Goat Coffee",
+    "url": "https://hawaiiangoatcoffee.com/collections/all",
+    "city": "Holualoa",
+    "state": "Hawaii",
+    "country": "US",
+    "location_source": "https://hawaiiangoatcoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "HI"
+    ],
+    "directory_names": [
+      "Hawaiian Goat Coffee"
+    ]
+  },
+  {
+    "name": "Idle Hands Roasting Company",
+    "url": "https://idlehandsroasting.com/shop/",
+    "type": "squarespace",
+    "latitude": 40.7267297,
+    "longitude": -111.9788892,
+    "location_accuracy": "storefront map",
+    "location_source": "https://idlehandsroasting.com/shop/?format=json",
+    "city": "Salt Lake City",
+    "state": "Utah",
+    "country": "US",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "UT"
+    ],
+    "directory_names": [
+      "Idle Hands Roasting Company"
+    ]
+  },
+  {
+    "name": "Immigrant Culture",
+    "url": "https://immigrantculture.com",
+    "city": "Lancaster",
+    "state": "South Carolina",
+    "country": "US",
+    "location_source": "https://immigrantculture.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "NC"
+    ],
+    "directory_names": [
+      "Immigrant Culture"
+    ]
+  },
+  {
+    "name": "Lazy Schnauzer Coffee",
+    "url": "https://lazyschnauzer.coffee",
+    "city": "San Jose",
+    "state": "California",
+    "country": "US",
+    "location_source": "https://lazyschnauzer.coffee/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "Lazy Schnauzer Coffee"
+    ]
+  },
+  {
+    "name": "Love Letters Charming Coffees",
+    "url": "https://loveletterscharming.coffee",
+    "city": "Dallas",
+    "state": "Texas",
+    "country": "US",
+    "location_source": "https://loveletterscharming.coffee/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "TX"
+    ],
+    "directory_names": [
+      "Love Letters Charming Coffees"
+    ]
+  },
+  {
+    "name": "Maru Coffee",
+    "url": "https://www.marucoffee.com",
+    "city": "Los Angeles",
+    "state": "California",
+    "country": "US",
+    "location_source": "https://www.marucoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "Maru Coffee"
+    ]
+  },
+  {
+    "name": "Mirror Coffee Roasters",
+    "url": "https://mirrorcoffeeroasters.com",
+    "city": "Bellingham",
+    "state": "Washington",
+    "country": "US",
+    "location_source": "https://mirrorcoffeeroasters.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "WA"
+    ],
+    "directory_names": [
+      "Mirror Coffee Roasters"
+    ]
+  },
+  {
+    "name": "MoonGoat",
+    "url": "https://moongoat.com",
+    "city": "Santa Ana",
+    "state": "California",
+    "country": "US",
+    "location_source": "https://moongoat.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "MoonGoat"
+    ]
+  },
+  {
+    "name": "Mother Tongue Coffee",
+    "url": "https://mothertongue.coffee",
+    "city": "Oakland",
+    "state": "California",
+    "country": "US",
+    "location_source": "https://mothertongue.coffee/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "Mother Tongue Coffee"
+    ]
+  },
+  {
+    "name": "Moxie Coffee Co",
+    "url": "https://moxiecoffeeco.com",
+    "city": "Phoenix",
+    "state": "Arizona",
+    "country": "US",
+    "location_source": "https://moxiecoffeeco.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "AZ"
+    ],
+    "directory_names": [
+      "Moxie Coffee Co"
+    ]
+  },
+  {
+    "name": "My Friend's Coffee",
+    "url": "https://myfriendscoffeela.com",
+    "city": "Sherman Oaks",
+    "state": "California",
+    "country": "US",
+    "location_source": "https://myfriendscoffeela.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "My Friend's Coffee"
+    ]
+  },
+  {
+    "name": "Mythical Coffee Roasters",
+    "url": "https://mythicalcoffee.com",
+    "city": "Chandler",
+    "state": "Arizona",
+    "country": "US",
+    "location_source": "https://mythicalcoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "AZ"
+    ],
+    "directory_names": [
+      "Mythical Coffee Roasters"
+    ]
+  },
+  {
+    "name": "Neem Coffee Project",
+    "url": "https://neemcoffee.com",
+    "city": "Portland",
+    "state": "Oregon",
+    "country": "US",
+    "location_source": "https://neemcoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "OR"
+    ],
+    "directory_names": [
+      "Neem Coffee Project"
+    ]
+  },
+  {
+    "name": "New Math Coffee",
+    "url": "https://newmathcoffee.com/shop",
+    "type": "squarespace",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "IL"
+    ],
+    "directory_names": [
+      "New Math Coffee"
+    ],
+    "country": "US",
+    "directory_location_source": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "state": "Illinois"
+  },
+  {
+    "name": "Noumenon Coffee",
+    "url": "https://noumenon.coffee",
+    "city": "Scarsdale",
+    "state": "New York",
+    "country": "US",
+    "location_source": "https://noumenon.coffee/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [],
+    "directory_names": [
+      "Noumenon Coffee"
+    ]
+  },
+  {
+    "name": "Obscure Coffee",
+    "url": "https://www.obscure.coffee",
+    "type": "square_online",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "NY"
+    ],
+    "directory_names": [
+      "Obscure Coffee"
+    ],
+    "country": "US",
+    "directory_location_source": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "state": "New York"
+  },
+  {
+    "name": "Onda Origins",
+    "url": "https://ondaorigins.com",
+    "city": "Seattle",
+    "state": "Washington",
+    "country": "US",
+    "location_source": "https://ondaorigins.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "WA"
+    ],
+    "directory_names": [
+      "Onda Origins"
+    ]
+  },
+  {
+    "name": "Orbiter Coffee",
+    "url": "https://orbitercoffee.com",
+    "city": "Chicago",
+    "state": "Illinois",
+    "country": "US",
+    "location_source": "https://orbitercoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [],
+    "directory_names": [
+      "Orbiter Coffee"
+    ]
+  },
+  {
+    "name": "Phoenix Coffee Co",
+    "url": "https://phoenixcoffee.com/shop",
+    "type": "squarespace",
+    "city": "Cleveland",
+    "state": "Ohio",
+    "country": "US",
+    "postal_code": "44114",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "OH"
+    ],
+    "directory_names": [
+      "Phoenix Coffee Co"
+    ]
+  },
+  {
+    "name": "Picolot",
+    "url": "https://picolot.shop",
+    "city": "Little Neck",
+    "state": "New York",
+    "country": "US",
+    "location_source": "https://picolot.shop/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "NY"
+    ],
+    "directory_names": [
+      "Picolot"
+    ]
+  },
+  {
+    "name": "Poem Roasting",
+    "url": "https://poemroasting.com",
+    "city": "Philadelphia",
+    "state": "Pennsylvania",
+    "country": "US",
+    "location_source": "https://poemroasting.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "PA"
+    ],
+    "directory_names": [
+      "Poem Roasting"
+    ]
+  },
+  {
+    "name": "PORT2050 Coffee Roasters",
+    "url": "https://port2050coffeeroasters.com",
+    "city": "Saint Paul",
+    "state": "Minnesota",
+    "country": "US",
+    "location_source": "https://port2050coffeeroasters.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "MN"
+    ],
+    "directory_names": [
+      "PORT2050 Coffee Roasters"
+    ]
+  },
+  {
+    "name": "Provecho! Coffee",
+    "url": "https://provechocoffee.com",
+    "city": "San Diego",
+    "state": "California",
+    "country": "US",
+    "location_source": "https://provechocoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "Provecho! Coffee"
+    ]
+  },
+  {
+    "name": "Saint Frank Coffee",
+    "url": "https://www.saintfrankcoffee.com",
+    "city": "San Francisco",
+    "state": "California",
+    "country": "US",
+    "location_source": "https://www.saintfrankcoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "Saint Frank Coffee"
+    ]
+  },
+  {
+    "name": "Stamp Act Coffee",
+    "url": "https://stampactcoffee.com",
+    "city": "Seattle",
+    "state": "Washington",
+    "country": "US",
+    "location_source": "https://stampactcoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "WA"
+    ],
+    "directory_names": [
+      "Stamp Act Coffee"
+    ]
+  },
+  {
+    "name": "Superlost",
+    "url": "https://www.superlost.com",
+    "city": "Brooklyn",
+    "state": "New York",
+    "country": "US",
+    "location_source": "https://www.superlost.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [],
+    "directory_names": [
+      "Superlost"
+    ]
+  },
+  {
+    "name": "Sybil Coffee",
+    "url": "https://www.sybilcoffee.com",
+    "city": "New York",
+    "state": "New York",
+    "country": "US",
+    "location_source": "https://www.sybilcoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "NY"
+    ],
+    "directory_names": [
+      "Sybil Coffee"
+    ]
+  },
+  {
+    "name": "Talking Crow Coffee Roasters",
+    "url": "https://talkingcrowcoffeeroasters.com",
+    "city": "Springdale",
+    "state": "Arkansas",
+    "country": "US",
+    "location_source": "https://talkingcrowcoffeeroasters.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "AR"
+    ],
+    "directory_names": [
+      "Talking Crow Coffee Roasters"
+    ]
+  },
+  {
+    "name": "Thankfully Coffee",
+    "url": "https://www.thankfullycoffee.com",
+    "city": "Waverly",
+    "state": "Alabama",
+    "country": "US",
+    "location_source": "https://www.thankfullycoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "AL"
+    ],
+    "directory_names": [
+      "Thankfully Coffee"
+    ]
+  },
+  {
+    "name": "Thoughtful Coffee",
+    "url": "https://thoughtfulcoffee.co",
+    "city": "Brooklyn",
+    "state": "New York",
+    "country": "US",
+    "location_source": "https://thoughtfulcoffee.co/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "NY"
+    ],
+    "directory_names": [
+      "Thoughtful Coffee"
+    ]
+  },
+  {
+    "name": "Tradition Coffee Roasters",
+    "url": "https://traditioncoffeeroasters.com",
+    "city": "Kailua",
+    "state": "Hawaii",
+    "country": "US",
+    "location_source": "https://traditioncoffeeroasters.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "HI"
+    ],
+    "directory_names": [
+      "Tradition Coffee Roasters"
+    ]
+  },
+  {
+    "name": "La Cabra USA",
+    "url": "https://us.lacabra.com",
+    "city": "Brooklyn",
+    "state": "New York",
+    "country": "US",
+    "location_source": "https://us.lacabra.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "NY"
+    ],
+    "directory_names": [
+      "La Cabra USA"
+    ]
+  },
+  {
+    "name": "Vibrant Coffee Roasters",
+    "url": "https://www.vibrantcoffeeroasters.com/shop/coffee",
+    "type": "squarespace",
+    "city": "Philadelphia",
+    "state": "Pennsylvania",
+    "country": "US",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [],
+    "directory_names": [
+      "Vibrant Coffee Roasters"
+    ]
+  },
+  {
+    "name": "Whiptail Coffee",
+    "url": "https://www.whiptail.coffee/coffee",
+    "type": "squarespace",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "CA"
+    ],
+    "directory_names": [
+      "Whiptail Coffee"
+    ],
+    "country": "US",
+    "directory_location_source": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "state": "California"
+  },
+  {
+    "name": "Wooly Lamb Coffee Roasters",
+    "url": "https://www.woolylambcoffee.com",
+    "city": "Roswell",
+    "state": "Georgia",
+    "country": "US",
+    "location_source": "https://www.woolylambcoffee.com/meta.json",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "GA"
+    ],
+    "directory_names": [
+      "Wooly Lamb Coffee Roasters"
+    ]
+  },
+  {
+    "name": "Yaggy Road Roasting Company",
+    "url": "https://www.yaggyroad.com",
+    "type": "square_online",
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "directory_states": [
+      "IN"
+    ],
+    "directory_names": [
+      "Yaggy Road Roasting Company"
+    ],
+    "country": "US",
+    "directory_location_source": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "state": "Indiana"
   }
 ]

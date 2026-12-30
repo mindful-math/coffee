@@ -2115,7 +2115,7 @@
   },
   {
     "name": "Allelo Coffee",
-    "url": "https://www.allelocoffee.com/coffee-shop",
+    "url": "https://www.allelocoffee.com",
     "checked_at": "2026-12-13T23:37:23.987567+00:00",
     "adapter_status": "Live catalog verified and imported",
     "review_report": "reports/tests/allelocoffee.com/review.md",
@@ -2357,6 +2357,28 @@
     "checked_at": "2026-12-16T18:26:52.312427+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Amaya Coffee",
+    "url": "https://amayacoffee.com",
+    "loffeelabs": {
+      "name": "Amaya Coffee",
+      "url": "https://amayacoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "TX"
+      ],
+      "directory_names": [
+        "Amaya Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:53.565145+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Ambition Coffee & Eatery",
@@ -2659,7 +2681,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:21:32.064112+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Andytown",
+      "url": "https://www.andytownsf.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Andytown"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Angel's Island Coffee",
@@ -2864,6 +2900,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Apiary Coffee Co",
+    "url": "https://apiary.coffee",
+    "loffeelabs": {
+      "name": "Apiary Coffee Co",
+      "url": "https://apiary.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "VA"
+      ],
+      "directory_names": [
+        "Apiary Coffee Co"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:49:39.550138+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Apocalypse Coffee Roasters",
     "url": "https://apocalypsecoffee.com",
     "coffeebeaned": {
@@ -3060,7 +3118,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ne/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:36:27.038149+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Archetype Coffee",
+      "url": "https://drinkarchetype.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NE"
+      ],
+      "directory_names": [
+        "Archetype Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Archive Coffee & Bar",
@@ -3608,7 +3680,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-tx/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:41:59.947153+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Acension Coffee Roasters",
+      "url": "https://ascension.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "TX"
+      ],
+      "directory_names": [
+        "Acension Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "ASHE Supply Co",
@@ -3914,6 +4000,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-nj/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Aviary Coffee",
+    "url": "https://getaviary.coffee",
+    "loffeelabs": {
+      "name": "Aviary Coffee",
+      "url": "https://getaviary.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "OH"
+      ],
+      "directory_names": [
+        "Aviary Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:53.565808+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "AVOCA Coffee Roasters",
     "url": "https://www.avocacoffee.com",
     "coffeebeaned": {
@@ -4114,7 +4222,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-nc/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:32:24.720680+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Black & White Coffee Roasters",
+      "url": "https://www.blackwhiteroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NC"
+      ],
+      "directory_names": [
+        "Black & White Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "B+W Specialty Coffee",
@@ -5298,7 +5420,22 @@
     "checked_at": "2026-12-13T23:41:59.513383+00:00",
     "adapter_status": "Live catalog verified and imported",
     "review_report": "reports/tests/basecoatcoffee.com/review.md",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Base Coat Coffee",
+      "url": "https://basecoatcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "OR"
+      ],
+      "directory_names": [
+        "Base Coat Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
   },
   {
     "name": "Bason Coffee Roasting",
@@ -5570,6 +5707,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-al/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Bean & Bean Coffee Roasters",
+    "url": "https://beannbeancoffee.com",
+    "loffeelabs": {
+      "name": "Bean & Bean Coffee Roasters",
+      "url": "https://beannbeancoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Bean & Bean Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:53.566304+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Bean Box",
     "url": "https://beanbox.com",
     "coffeebeaned": {
@@ -5804,6 +5963,28 @@
     "adapter_status": "Square Online detected; its catalog needs a separate adapter. No supported priced bean catalog was found; nothing added",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-nc/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Bean's Beans",
+    "url": "https://beansbeans.coffee",
+    "loffeelabs": {
+      "name": "Bean's Beans",
+      "url": "https://beansbeans.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "FL"
+      ],
+      "directory_names": [
+        "Bean's Beans"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:53.566765+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Beanalli Coffee",
@@ -6064,7 +6245,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ia/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:28:47.762875+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Iowa Coffee Roasters",
+      "url": "https://beansteas.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "IA"
+      ],
+      "directory_names": [
+        "Iowa Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Beanstock Coffee Roasters",
@@ -7134,7 +7329,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-hi/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:28:37.048083+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Big Island Coffee Roasters",
+      "url": "https://bigislandcoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "HI"
+      ],
+      "directory_names": [
+        "Big Island Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Big Mountain Coffee Co",
@@ -7312,6 +7521,28 @@
     "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-al/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Bigface",
+    "url": "https://www.bigfacebrand.com",
+    "loffeelabs": {
+      "name": "Bigface",
+      "url": "https://www.bigfacebrand.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "FL"
+      ],
+      "directory_names": [
+        "Bigface"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:53.567372+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Bigfoot Coffee Roasters",
@@ -7526,6 +7757,26 @@
     "country": "US"
   },
   {
+    "name": "Bird & Branch",
+    "url": "https://birdandbranch.com",
+    "loffeelabs": {
+      "name": "Bird & Branch",
+      "url": "https://birdandbranch.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Bird & Branch"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:53.567841+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Bird Rock Coffee Roasters",
     "url": "https://birdrockcoffee.com",
     "coffeebeaned": {
@@ -7556,7 +7807,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:21:36.535969+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Bird Rock Coffee Roasters",
+      "url": "https://birdrockcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Bird Rock Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Bisbee Coffee Company",
@@ -7902,6 +8167,28 @@
     "checked_at": "2026-12-16T18:21:37.624262+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Black Fox Coffee Co",
+    "url": "https://blackfoxcoffee.com",
+    "loffeelabs": {
+      "name": "Black Fox Coffee Co",
+      "url": "https://blackfoxcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Black Fox Coffee Co"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:53.568266+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Black Gold Coffee Company LLC",
@@ -8467,7 +8754,43 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-va/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:44:52.294038+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Blanchard's Coffee Roasting Co",
+      "url": "https://blanchardscoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "VA"
+      ],
+      "directory_names": [
+        "Blanchard's Coffee Roasting Co"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
+  },
+  {
+    "name": "Blank Space Coffee",
+    "url": "https://blankspace.coffee",
+    "loffeelabs": {
+      "name": "Blank Space Coffee",
+      "url": "https://blankspace.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Blank Space Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:54.597429+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Blazing Bean Roasters",
@@ -8567,7 +8890,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-tx/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:42:03.242289+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Blendin Coffee Club",
+      "url": "https://blendincoffeeclub.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "TX"
+      ],
+      "directory_names": [
+        "Blendin Coffee Club"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Blends a Coffee Boutique",
@@ -8635,6 +8972,28 @@
     "checked_at": "2026-12-16T18:37:53.009846+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Blind Tiger Coffee",
+    "url": "https://www.blindtigercoffee.com/coffee",
+    "loffeelabs": {
+      "name": "Blind Tiger Coffee",
+      "url": "https://www.blindtigercoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "FL"
+      ],
+      "directory_names": [
+        "Blind Tiger Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:54.600171+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Blip Coffee Roasters",
@@ -8779,10 +9138,24 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:21:39.618015+00:00",
-    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
+    "checked_at": "2026-12-30T22:44:54.736812+00:00",
+    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace, Square Online and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
-    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1"
+    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1",
+    "loffeelabs": {
+      "name": "Blue Bottle",
+      "url": "https://bluebottlecoffee.com/us/eng",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Blue Bottle"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Blue City Coffee Co",
@@ -9518,7 +9891,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-fl/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:26:58.905689+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Bold Bean Coffee Roasters",
+      "url": "https://boldbeancoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "FL"
+      ],
+      "directory_names": [
+        "Bold Bean Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Bolder Coffee",
@@ -10000,6 +10387,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-oh/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Botz",
+    "url": "https://botz-coffee.com",
+    "loffeelabs": {
+      "name": "Botz Coffee",
+      "url": "https://botz-coffee.com/pages/about",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "IN"
+      ],
+      "directory_names": [
+        "Botz Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
+  },
+  {
     "name": "Bourbon Coffee",
     "url": "https://bourboncoffeeusa.com",
     "coffeebeaned": {
@@ -10233,6 +10642,28 @@
     "country": "US"
   },
   {
+    "name": "Brainwave Coffee Roasters",
+    "url": "https://brainwaveroasters.com",
+    "loffeelabs": {
+      "name": "Brainwave Coffee Roasters",
+      "url": "https://brainwaveroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "PA"
+      ],
+      "directory_names": [
+        "Brainwave Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:54.765718+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Branch Street Coffee Roasters",
     "url": "https://www.branchstreetcoffee.com",
     "coffeebeaned": {
@@ -10265,6 +10696,28 @@
     "adapter_status": "Squarespace detected, but no public shop collection was found; supply its shop URL",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-oh/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Brandywine",
+    "url": "https://www.brandywinecoffeeroasters.com/collections/all-coffee-1",
+    "loffeelabs": {
+      "name": "Brandywine Coffee Roasters",
+      "url": "https://www.brandywinecoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "DE"
+      ],
+      "directory_names": [
+        "Brandywine Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
   },
   {
     "name": "Brash Coffee",
@@ -10911,7 +11364,21 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ma/?crd_pp=100&crd_page=1",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Broadsheet Coffee Roasters",
+      "url": "https://www.broadsheetcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "MA"
+      ],
+      "directory_names": [
+        "Broadsheet Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Broadway Roasting Company",
@@ -11965,6 +12432,26 @@
     "checked_at": "2026-12-16T18:38:13.218444+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Cafe Lusso Roastery",
+    "url": "https://caffelusso.com",
+    "loffeelabs": {
+      "name": "Cafe Lusso Roastery",
+      "url": "https://caffelusso.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Cafe Lusso Roastery"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:54.829407+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Cafe Monte Alto",
@@ -13064,6 +13551,28 @@
     "checked_at": "2026-12-16T18:44:55.420476+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Camber Coffee",
+    "url": "https://cambercoffee.com",
+    "loffeelabs": {
+      "name": "Camber Coffee",
+      "url": "https://cambercoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "WA"
+      ],
+      "directory_names": [
+        "Camber Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:55.008592+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Cambria Coffee Roasting Company",
@@ -14492,7 +15001,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-vt/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:44:56.355817+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Carrier Roasting Co",
+      "url": "https://carrierroasting.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "VT"
+      ],
+      "directory_names": [
+        "Carrier Roasting Co"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Cartel Roasting Co.",
@@ -14759,7 +15282,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:22:15.933806+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Cat and Cloud Coffee",
+      "url": "https://catandcloud.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Cat and Cloud Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Catalina Coffee",
@@ -15061,7 +15598,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-md/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:31:37.676188+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Ceremony Coffee Roasters",
+      "url": "https://ceremonycoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "MD"
+      ],
+      "directory_names": [
+        "Ceremony Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Cerini Coffee & Gifts",
@@ -15136,7 +15687,20 @@
     "checked_at": "2026-12-13T23:43:56.339010+00:00",
     "adapter_status": "Live catalog verified and imported",
     "review_report": "reports/tests/ceto.coffee/review.md",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "CETO Coffee Roasters",
+      "url": "https://ceto.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "CETO Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
   },
   {
     "name": "ChadLou's Coffee  Cafe & Roastery",
@@ -15908,7 +16472,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:22:20.173376+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Chromatic Coffee",
+      "url": "https://www.chromaticcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Chromatic Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Chrome Yellow Trading Co.",
@@ -16287,7 +16865,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:22:24.551477+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Civil Coffee",
+      "url": "https://civilcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Civil Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Civil Goat Coffee Co.",
@@ -16888,10 +17480,24 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:22:26.882740+00:00",
-    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
+    "checked_at": "2026-12-30T22:44:55.012754+00:00",
+    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace, Square Online and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
-    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1"
+    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1",
+    "loffeelabs": {
+      "name": "Coava Coffee Roasters",
+      "url": "https://coavacoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "OR"
+      ],
+      "directory_names": [
+        "Coava Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Coda Coffee",
@@ -17059,7 +17665,9 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:22:27.540155+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "excluded_from_catalogue": true,
+    "excluded_reason": "Excluded at catalogue owner request: current offerings unavailable for this comparison"
   },
   {
     "name": "Coffee & Water Lab",
@@ -17572,6 +18180,28 @@
     "adapter_status": "HTTPSConnectionPool(host='www.coffeebreakroasting.com', port=443): Max retries exceeded with url: /meta.json (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.coffeebreakroasting.com'. (_ssl.c:1000)\")))",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-oh/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Coffee Bros",
+    "url": "https://coffeebros.com",
+    "loffeelabs": {
+      "name": "Coffee Bros",
+      "url": "https://coffeebros.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Coffee Bros"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:55.312073+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Coffee Brothers Inc.",
@@ -18516,6 +19146,28 @@
     "country": "US"
   },
   {
+    "name": "Coffee Project New York",
+    "url": "https://coffeeprojectnyshop.square.site",
+    "loffeelabs": {
+      "name": "Coffee Project New York",
+      "url": "https://coffeeprojectnyshop.square.site",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Coffee Project New York"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:55.313661+00:00",
+    "adapter_status": "'NoneType' object has no attribute 'get'"
+  },
+  {
     "name": "Coffee Roasters Inc",
     "url": "https://coffeeroastersinc.com",
     "coffeebeaned": {
@@ -18822,6 +19474,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ar/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Coffee with Dongze",
+    "url": "https://coffee-with-dongze.myshopify.com",
+    "loffeelabs": {
+      "name": "Coffee with Dongze",
+      "url": "https://coffee-with-dongze.myshopify.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Coffee with Dongze"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:55.386988+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Coffee-n-Caffeine",
     "url": "https://www.coffeecaffeine.com",
     "coffeebeaned": {
@@ -18929,10 +19603,24 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-nv/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:37:54.482871+00:00",
-    "adapter_status": "403 Client Error: Forbidden for url: https://www.coffeebar.com/",
+    "checked_at": "2026-12-30T22:44:55.469139+00:00",
+    "adapter_status": "403 Client Error: Forbidden for url: https://coffeebar.com/product-category/coffee",
     "country": "US",
-    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-nv/?crd_pp=100&crd_page=1"
+    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-nv/?crd_pp=100&crd_page=1",
+    "loffeelabs": {
+      "name": "Coffeebar",
+      "url": "https://coffeebar.com/product-category/coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Coffeebar"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Coffeeberries",
@@ -19365,7 +20053,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-co/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:22:31.434991+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Color Coffee",
+      "url": "https://colorroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CO"
+      ],
+      "directory_names": [
+        "Color Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Colorado Coffee Company",
@@ -21020,7 +21722,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-co/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:22:36.767715+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Corvus Coffee Roasters",
+      "url": "https://www.corvuscoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CO"
+      ],
+      "directory_names": [
+        "Corvus Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Cosmic Coffee Company",
@@ -21088,6 +21804,28 @@
     "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-pa/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Cosmic Dust Coffee",
+    "url": "https://www.cosmicdustcoffee.com",
+    "loffeelabs": {
+      "name": "Cosmic Dust Coffee",
+      "url": "https://www.cosmicdustcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Cosmic Dust Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:55.617267+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Cottage Small Coffee Roasters",
@@ -21200,7 +21938,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-dc/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:21:54.640207+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Counter Culture Coffee",
+      "url": "https://counterculturecoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NC"
+      ],
+      "directory_names": [
+        "Counter Culture Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Covenant Coffee House And Roasting",
@@ -21403,6 +22155,28 @@
     "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-sc/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Cozy Monster Coffee Roasters",
+    "url": "https://cozymonster.coffee",
+    "loffeelabs": {
+      "name": "Cozy Monster Coffee Roasters",
+      "url": "https://cozymonster.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "WA"
+      ],
+      "directory_names": [
+        "Cozy Monster Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:55.736679+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Craftsman Cliff Roasters",
@@ -22334,6 +23108,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ms/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Curious Coffee",
+    "url": "https://www.curious-coffee.com",
+    "loffeelabs": {
+      "name": "Curious Coffee",
+      "url": "https://www.curious-coffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "MI"
+      ],
+      "directory_names": [
+        "Curious Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:55.930330+00:00",
+    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace, Square Online and WooCommerce Store API); a platform adapter is needed"
+  },
+  {
     "name": "Curley Coffee Roasters",
     "url": "https://curleycoffee.com",
     "coffeebeaned": {
@@ -23163,6 +23959,28 @@
     "country": "US"
   },
   {
+    "name": "Dark Heart Coffee Bar",
+    "url": "https://www.darkheartcoffeebar.com",
+    "loffeelabs": {
+      "name": "Dark Heart Coffee Bar",
+      "url": "https://www.darkheartcoffeebar.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CO"
+      ],
+      "directory_names": [
+        "Dark Heart Coffee Bar"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:56.005392+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Dark Horse Coffee Roasters",
     "url": "https://www.darkhorsecoffeeroasters.com",
     "coffeebeaned": {
@@ -23227,7 +24045,19 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-il/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:29:35.749224+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Dark Matter Coffee",
+      "url": "https://www.darkmattercoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Dark Matter Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Dark Water Coffee Roasters",
@@ -23463,6 +24293,28 @@
     "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ct/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Dayglow Coffee",
+    "url": "https://dayglow.coffee",
+    "loffeelabs": {
+      "name": "Dayglow Coffee",
+      "url": "https://dayglow.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Dayglow Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:56.226154+00:00",
+    "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead"
   },
   {
     "name": "Daymar Artisan Coffee Roasters",
@@ -23925,6 +24777,26 @@
     "country": "US"
   },
   {
+    "name": "Delicate Coffee Roasters",
+    "url": "https://www.delicatecoffeeroasters.com",
+    "loffeelabs": {
+      "name": "Delicate Coffee Roasters",
+      "url": "https://www.delicatecoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Delicate Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:56.280281+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Demitasse",
     "url": "https://cafedemitasse.com",
     "coffeebeaned": {
@@ -24160,6 +25032,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-nv/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Desnudo Coffee",
+    "url": "https://desnudocoffee.com",
+    "loffeelabs": {
+      "name": "Desnudo Coffee",
+      "url": "https://desnudocoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "TX"
+      ],
+      "directory_names": [
+        "Desnudo Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:56.511873+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Dessert Oasis Coffee Roasters",
     "url": "https://docr.coffee",
     "coffeebeaned": {
@@ -24193,10 +25087,10 @@
     "country": "US"
   },
   {
-    "name": "Devoción Coffee",
+    "name": "Devocion Coffee",
     "url": "https://www.devocion.com",
-    "checked_at": "2026-12-16T18:38:21.063282+00:00",
-    "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead",
+    "checked_at": "2026-12-30T22:49:39.550375+00:00",
+    "adapter_status": "Live catalog verified and imported",
     "review_report": "reports/tests/devocion.com/review.md",
     "coffeebeaned": {
       "name": "Devocion",
@@ -24225,7 +25119,19 @@
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ny/?crd_pp=100&crd_page=1",
     "country": "US",
-    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ny/?crd_pp=100&crd_page=1"
+    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ny/?crd_pp=100&crd_page=1",
+    "loffeelabs": {
+      "name": "Devocion Coffee",
+      "url": "https://www.devocion.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Devocion Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Devout Coffee",
@@ -24842,9 +25748,21 @@
     "name": "Driftaway Coffee",
     "url": "https://store.driftaway.coffee",
     "discovered_from": "https://roastmag.squarespace.com/roasteroftheyear",
-    "checked_at": "2026-12-16T19:01:24.042533+00:00",
+    "checked_at": "2026-12-30T22:44:57.107344+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Driftaway",
+      "url": "https://driftaway.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Driftaway"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Driftwood Coffee Co.",
@@ -25095,6 +26013,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-md/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Duck Rabbit Coffee",
+    "url": "https://www.duckrabbitcoffee.com/shop",
+    "loffeelabs": {
+      "name": "Duck Rabbit Coffee",
+      "url": "https://www.duckrabbitcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "OH"
+      ],
+      "directory_names": [
+        "Duck Rabbit Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:57.262663+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Due North Coffee Co.",
     "url": "https://duenorthcoffeeco.com",
     "coffeebeaned": {
@@ -25258,7 +26198,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:19:54.785700+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Dune Coffee Roasters",
+      "url": "https://www.dunecoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Dune Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Dunkin' Donuts",
@@ -26364,7 +27318,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-al/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:23:00.693694+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "East Pole Coffee Co",
+      "url": "https://eastpole.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "GA"
+      ],
+      "directory_names": [
+        "East Pole Coffee Co"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Easy Coffee Roasters",
@@ -26630,10 +27598,24 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-tx/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:42:11.400606+00:00",
+    "checked_at": "2026-12-30T22:44:57.437995+00:00",
     "adapter_status": "Squarespace detected, but no public shop collection was found; supply its shop URL",
     "country": "US",
-    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-tx/?crd_pp=100&crd_page=1"
+    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-tx/?crd_pp=100&crd_page=1",
+    "loffeelabs": {
+      "name": "Eiland Coffee Roasters",
+      "url": "https://www.eilandcoffee.com/shop",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "TX"
+      ],
+      "directory_names": [
+        "Eiland Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Eldorado Coffee Roasters",
@@ -26901,7 +27883,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-pa/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:38:24.762361+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Elixr Coffee",
+      "url": "https://elixrcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "PA"
+      ],
+      "directory_names": [
+        "Elixr Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Ellianos Coffee Moultrie",
@@ -26966,10 +27962,24 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-wa/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:44:59.206400+00:00",
-    "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead",
+    "checked_at": "2026-12-30T22:49:39.550552+00:00",
+    "adapter_status": "Live catalog verified and imported",
     "country": "US",
-    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-wa/?crd_pp=100&crd_page=1"
+    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-wa/?crd_pp=100&crd_page=1",
+    "loffeelabs": {
+      "name": "Elm Coffee Roasters",
+      "url": "https://elmcoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "WA"
+      ],
+      "directory_names": [
+        "Elm Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Ember Coffee Company",
@@ -27273,6 +28283,28 @@
     "country": "US"
   },
   {
+    "name": "Enjoy Coffee Roasters",
+    "url": "https://enjoycoffeeroasters.com",
+    "loffeelabs": {
+      "name": "Enjoy Coffee Roasters",
+      "url": "https://enjoycoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "RI"
+      ],
+      "directory_names": [
+        "Enjoy Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:57.665386+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Eote Coffee",
     "url": "https://eotecoffee.com",
     "coffeebeaned": {
@@ -27370,7 +28402,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:23:03.785200+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Equators Coffee",
+      "url": "https://www.equatorcoffees.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Equators Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Equiano Tasting Room",
@@ -27842,7 +28888,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-id/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:29:18.763386+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Evans Brothers Coffee Roasters",
+      "url": "https://evansbrotherscoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "ID"
+      ],
+      "directory_names": [
+        "Evans Brothers Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Evermore Coffee Roasters",
@@ -28792,6 +29852,28 @@
     "country": "US"
   },
   {
+    "name": "Filigree",
+    "url": "https://filigreecoffee.com/shop/categories/coffee",
+    "loffeelabs": {
+      "name": "Filigree",
+      "url": "https://filigreecoffee.com/shop/categories/coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "FL"
+      ],
+      "directory_names": [
+        "Filigree"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:57.751182+00:00",
+    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace, Square Online and WooCommerce Store API); a platform adapter is needed"
+  },
+  {
     "name": "Filter Coffeehouse and Espresso Bar",
     "url": "https://www.filtercoffeehouse.com",
     "coffeebeaned": {
@@ -29260,6 +30342,28 @@
     "country": "US"
   },
   {
+    "name": "Five Petal Coffee",
+    "url": "https://fivepetalcoffee.com",
+    "loffeelabs": {
+      "name": "Five Petal Coffee",
+      "url": "https://fivepetalcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "TX"
+      ],
+      "directory_names": [
+        "Five Petal Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:57.954230+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Five Rivers Coffee Roasters",
     "url": "https://www.fiveriverscoffeeroasters.com",
     "coffeebeaned": {
@@ -29492,6 +30596,28 @@
     "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-fl/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Flower Child",
+    "url": "https://flowerchildcoffee.com/",
+    "loffeelabs": {
+      "name": "Flower Child Coffee",
+      "url": "https://flowerchildcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Flower Child Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
   },
   {
     "name": "Flux Coffee",
@@ -30136,7 +31262,43 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=2",
     "checked_at": "2026-12-16T18:23:13.462959+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Four Barrel Coffee",
+      "url": "https://www.fourbarrelcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Four Barrel Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
+  },
+  {
+    "name": "Four Letter Word Coffee",
+    "url": "https://www.4lwcoffee.com/store-1",
+    "loffeelabs": {
+      "name": "Four Letter Word Coffee",
+      "url": "https://www.4lwcoffee.com/store-1",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "IL"
+      ],
+      "directory_names": [
+        "Four Letter Word Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:58.037133+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Four Monkeys Coffee",
@@ -30417,6 +31579,28 @@
     "checked_at": "2026-12-16T18:33:26.884215+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Frequent Coffee",
+    "url": "https://frequentcoffee.com",
+    "loffeelabs": {
+      "name": "Frequent Coffee",
+      "url": "https://frequentcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Frequent Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:58.048817+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Fresh Ground Roasting",
@@ -31403,7 +32587,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ma/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:28:24.683278+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "George Howell",
+      "url": "https://georgehowellcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "MA"
+      ],
+      "directory_names": [
+        "George Howell"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "George J. Howe Company",
@@ -32160,7 +33358,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=2",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:15:44.273050+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Go Get Em Tiger",
+      "url": "https://gget.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Go Get Em Tiger"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Goat Kick Coffee Co",
@@ -32660,7 +33872,19 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-mi/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:33:27.644458+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Good Brothers Coffee",
+      "url": "https://goodbrotherscoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Good Brothers Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Good Coffee",
@@ -32862,6 +34086,28 @@
     "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-or/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Goodboybob",
+    "url": "https://goodboybob.com",
+    "loffeelabs": {
+      "name": "Goodboybob",
+      "url": "https://goodboybob.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Goodboybob"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:58.636870+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Goodman Coffee",
@@ -33161,7 +34407,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ma/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:28:24.683278+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Gracenote Coffee",
+      "url": "https://www.gracenotecoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "MA"
+      ],
+      "directory_names": [
+        "Gracenote Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Graffeo Coffee",
@@ -33632,7 +34892,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-tx/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:42:14.553590+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Greater Goods Roasting",
+      "url": "https://greatergoodsroasting.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "TX"
+      ],
+      "directory_names": [
+        "Greater Goods Roasting"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Green Beans Coffee",
@@ -34161,7 +35435,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-tx/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:42:14.946140+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Greenway Coffee",
+      "url": "https://greenwaycoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "TX"
+      ],
+      "directory_names": [
+        "Greenway Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Greenwell Farms Inc",
@@ -34898,7 +36186,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-wy/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:45:34.484723+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "H&S Coffee Roasters",
+      "url": "https://hscoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "WY"
+      ],
+      "directory_names": [
+        "H&S Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Hailey Coffee Co",
@@ -35776,6 +37078,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-hi/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Hawaiian Goat Coffee",
+    "url": "https://hawaiiangoatcoffee.com/collections/all",
+    "loffeelabs": {
+      "name": "Hawaiian Goat Coffee",
+      "url": "https://hawaiiangoatcoffee.com/collections/all",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "HI"
+      ],
+      "directory_names": [
+        "Hawaiian Goat Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:58.712108+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Hawthorne Coffee Roasters",
     "url": "https://www.hawthornecoffeeroasters.com/shop",
     "coffeebeaned": {
@@ -36009,7 +37333,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-or/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:37:54.795739+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Heart Coffee Roasters",
+      "url": "https://www.heartroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "OR"
+      ],
+      "directory_names": [
+        "Heart Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Heartwood Coffee Roasters",
@@ -36211,7 +37549,21 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-in/?crd_pp=100&crd_page=1",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Helm Coffee Roasters",
+      "url": "https://helmcoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "IN"
+      ],
+      "directory_names": [
+        "Helm Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Hemisphere Coffee Roasters",
@@ -36625,7 +37977,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-nc/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:35:55.847970+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Hex Coffee Roasters",
+      "url": "https://hex.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NC"
+      ],
+      "directory_names": [
+        "Hex Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "HEY! Café & Coffee Roastery",
@@ -37969,6 +39335,26 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-tx/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "House of Funk Brewing Co",
+    "url": "https://www.houseoffunkbrewing.com",
+    "loffeelabs": {
+      "name": "House of Funk Brewing Co",
+      "url": "https://www.houseoffunkbrewing.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "House of Funk Brewing Co"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "CA",
+    "checked_at": "2026-12-30T22:44:58.896953+00:00",
+    "adapter_status": "US directory listing points to a storefront reporting CA; identity/location review required"
+  },
+  {
     "name": "How You Brewin Coffee Company",
     "url": "https://howyoubrewin.com",
     "coffeebeaned": {
@@ -38100,7 +39486,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-co/?crd_pp=100&crd_page=1",
     "adapter_status": "Live catalog verified and imported",
     "checked_at": "2026-12-16T19:01:26.459711+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Huckleberry Roasters",
+      "url": "https://huckleberryroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CO"
+      ],
+      "directory_names": [
+        "Huckleberry Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Hugo Coffee",
@@ -38248,6 +39648,28 @@
     "country": "US"
   },
   {
+    "name": "Hydrangea",
+    "url": "https://hydrangea.coffee/",
+    "loffeelabs": {
+      "name": "Hydrangea Coffee Roasters",
+      "url": "https://hydrangea.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Hydrangea Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
+  },
+  {
     "name": "Hyperion Coffee Co",
     "url": "https://www.hyperioncoffee.com/shop",
     "coffeebeaned": {
@@ -38380,6 +39802,28 @@
     "country": "US"
   },
   {
+    "name": "Idle Hands Roasting Company",
+    "url": "https://idlehandsroasting.com/shop/",
+    "loffeelabs": {
+      "name": "Idle Hands Roasting Company",
+      "url": "https://idlehandsroasting.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "UT"
+      ],
+      "directory_names": [
+        "Idle Hands Roasting Company"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:59.117781+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Ikon Coffee Roasters",
     "url": "https://www.ikoncoffee.com",
     "coffeebeaned": {
@@ -38443,7 +39887,43 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ct/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:21:24.662265+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Ilse Coffee",
+      "url": "https://ilsecoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CT"
+      ],
+      "directory_names": [
+        "Ilse Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
+  },
+  {
+    "name": "Immigrant Culture",
+    "url": "https://immigrantculture.com",
+    "loffeelabs": {
+      "name": "Immigrant Culture",
+      "url": "https://immigrantculture.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NC"
+      ],
+      "directory_names": [
+        "Immigrant Culture"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:59.281733+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Indaba Coffee",
@@ -38903,7 +40383,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=2",
     "checked_at": "2026-12-16T18:23:32.447571+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Intelligentsia",
+      "url": "https://www.intelligentsia.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "IL"
+      ],
+      "directory_names": [
+        "Intelligentsia"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Intent Coffee Roasting",
@@ -39233,9 +40727,23 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ny/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:38:32.084000+00:00",
+    "checked_at": "2026-12-30T22:44:59.296964+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Irving Farm",
+      "url": "https://irvingfarmcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Irving Farm"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Island Roasters Coffee Company",
@@ -40855,10 +42363,24 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-wi/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:45:05.979708+00:00",
-    "adapter_status": "WooCommerce product changed host",
+    "checked_at": "2026-12-30T22:47:00.364332+00:00",
+    "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead",
     "country": "US",
-    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-wi/?crd_pp=100&crd_page=1"
+    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-wi/?crd_pp=100&crd_page=1",
+    "loffeelabs": {
+      "name": "JBC Coffee Roasters",
+      "url": "https://jbccoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "WI"
+      ],
+      "directory_names": [
+        "JBC Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Jejes Coffee Roasters",
@@ -43200,9 +44722,23 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=2",
-    "checked_at": "2026-12-16T18:23:40.635588+00:00",
+    "checked_at": "2026-12-30T22:44:59.822404+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Klatch Coffee",
+      "url": "https://www.klatchcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Klatch Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Klekolo World Coffee",
@@ -43849,7 +45385,19 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-wa/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:43:24.812819+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Kuma Coffee",
+      "url": "https://www.kumacoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Kuma Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Kunjani Craft Coffee & Gallery",
@@ -43983,6 +45531,28 @@
     "checked_at": "2026-12-16T18:45:07.952373+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "La Cabra USA",
+    "url": "https://us.lacabra.com",
+    "loffeelabs": {
+      "name": "La Cabra USA",
+      "url": "https://us.lacabra.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "La Cabra USA"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:59.925668+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "La Colombe Coffee Roasters",
@@ -45137,6 +46707,28 @@
     "country": "US"
   },
   {
+    "name": "Lazy Schnauzer Coffee",
+    "url": "https://lazyschnauzer.coffee",
+    "loffeelabs": {
+      "name": "Lazy Schnauzer Coffee",
+      "url": "https://lazyschnauzer.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Lazy Schnauzer Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:44:59.975208+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Leap Coffee Roasters",
     "url": "https://leapcoffeeroasters.com",
     "coffeebeaned": {
@@ -46107,10 +47699,24 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-vt/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:45:10.955686+00:00",
-    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
+    "checked_at": "2026-12-30T22:45:00.395626+00:00",
+    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace, Square Online and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
-    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-vt/?crd_pp=100&crd_page=1"
+    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-vt/?crd_pp=100&crd_page=1",
+    "loffeelabs": {
+      "name": "Little Seed Coffee Roasters",
+      "url": "https://www.littleseed.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "VT"
+      ],
+      "directory_names": [
+        "Little Seed Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Little Waves",
@@ -46143,7 +47749,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-nc/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:32:24.720680+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Little Waves Coffee Roasters",
+      "url": "https://littlewaves.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NC"
+      ],
+      "directory_names": [
+        "Little Waves Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Little Wolf",
@@ -46176,7 +47796,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ma/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:28:24.683278+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Little Wolf Coffee Roasters",
+      "url": "https://littlewolf.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "MA"
+      ],
+      "directory_names": [
+        "Little Wolf Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Live Oak Coffeehouse",
@@ -46626,6 +48260,28 @@
     "country": "US"
   },
   {
+    "name": "Loquat Coffee",
+    "url": "https://www.loquatcoffee.com/shop",
+    "loffeelabs": {
+      "name": "Loquat Coffee",
+      "url": "https://www.loquatcoffee.com/shop",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Loquat Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:00.397893+00:00",
+    "adapter_status": "404 Client Error: Not Found for url: https://www.loquatcoffee.com/shop"
+  },
+  {
     "name": "Lord Windsor Coffee",
     "url": "https://www.lordwindsor.coffee",
     "coffeebeaned": {
@@ -46862,6 +48518,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-la/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Love Letters Charming Coffees",
+    "url": "https://loveletterscharming.coffee",
+    "loffeelabs": {
+      "name": "Love Letters Charming Coffees",
+      "url": "https://loveletterscharming.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "TX"
+      ],
+      "directory_names": [
+        "Love Letters Charming Coffees"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:00.718482+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Loveland Coffee Roasters",
     "url": "https://www.lovelandcoffee.com",
     "coffeebeaned": {
@@ -46894,6 +48572,28 @@
     "adapter_status": "404 Client Error: Not Found for url: https://www.lovelandcoffee.com/wp-json/wc/store/v1/products?per_page=1",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-sc/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Loveless Coffees",
+    "url": "https://lovelesscoffees.coffee",
+    "loffeelabs": {
+      "name": "Loveless Coffees",
+      "url": "https://lovelesscoffees.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Loveless Coffees"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:47:00.364951+00:00",
+    "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead"
   },
   {
     "name": "Lowcountry Coffee Roasters",
@@ -47218,6 +48918,28 @@
     "adapter_status": "404 Client Error: Not Found for url: https://www.caz-gear.com/partner-lumber-capital",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-pa/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Luminous",
+    "url": "https://www.loveluminous.coffee",
+    "loffeelabs": {
+      "name": "Luminous Coffee",
+      "url": "https://www.loveluminous.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NV"
+      ],
+      "directory_names": [
+        "Luminous Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
   },
   {
     "name": "Luna Caffe",
@@ -47632,7 +49354,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-dc/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:21:54.640207+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Madcap Coffee",
+      "url": "https://www.madcapcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "MI"
+      ],
+      "directory_names": [
+        "Madcap Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Maddie&Bella Coffee Roasters",
@@ -47701,6 +49437,28 @@
     "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-wa/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Mae Coffee Roasters",
+    "url": "https://maecoffeeroasters.com",
+    "loffeelabs": {
+      "name": "Mae Coffee Roasters",
+      "url": "https://maecoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "OR"
+      ],
+      "directory_names": [
+        "Mae Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:01.203859+00:00",
+    "adapter_status": "Squarespace detected, but no public shop collection was found; supply its shop URL"
   },
   {
     "name": "Magic Beans Coffee Roasters",
@@ -48486,6 +50244,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-wa/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Maru Coffee",
+    "url": "https://www.marucoffee.com",
+    "loffeelabs": {
+      "name": "Maru Coffee",
+      "url": "https://www.marucoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Maru Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:01.239877+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Marylou's Coffee",
     "url": "https://marylous.com",
     "coffeebeaned": {
@@ -49159,6 +50939,16 @@
     "excluded_reason": "US directory link resolves to a different storefront abroad; US identity requires correction"
   },
   {
+    "name": "Mecca Coffee Company (Tulsa)",
+    "url": "https://meccacoffeeco.com",
+    "country": "US",
+    "city": "Tulsa",
+    "state": "Oklahoma",
+    "discovered_from": "https://meccacoffeeco.com/contact/",
+    "checked_at": "2026-12-16T19:45:21.390743+00:00",
+    "adapter_status": "Correct US business verified from published Tulsa addresses; priced catalogue not imported"
+  },
+  {
     "name": "Meishell Cafe",
     "url": "https://meishell.com",
     "coffeebeaned": {
@@ -49227,6 +51017,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-or/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Memli Coffee Lab",
+    "url": "https://www.memlicoffee.com/shop",
+    "loffeelabs": {
+      "name": "Memli Coffee Lab",
+      "url": "https://www.memlicoffee.com/shop",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Memli Coffee Lab"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:01.244720+00:00",
+    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace, Square Online and WooCommerce Store API); a platform adapter is needed"
+  },
+  {
     "name": "Meraki Roasting Co.",
     "url": "https://merakiroasting.com",
     "coffeebeaned": {
@@ -49258,6 +51070,28 @@
     "checked_at": "2026-12-16T18:35:21.763935+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Mercado Sin Nombre",
+    "url": "https://www.mercadosinnombre.com",
+    "loffeelabs": {
+      "name": "Mercado Sin Nombre",
+      "url": "https://www.mercadosinnombre.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "TX"
+      ],
+      "directory_names": [
+        "Mercado Sin Nombre"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:01.662827+00:00",
+    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace, Square Online and WooCommerce Store API); a platform adapter is needed"
   },
   {
     "name": "Mercurys Coffee Co",
@@ -49390,7 +51224,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-sc/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:39:24.780150+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Methodical Coffee",
+      "url": "https://methodicalcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "SC"
+      ],
+      "directory_names": [
+        "Methodical Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Metric",
@@ -49423,7 +51271,19 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-il/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:25:54.782144+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Metric Coffee",
+      "url": "https://metriccoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Metric Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Metro Coffee Company",
@@ -50114,6 +51974,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=2"
   },
   {
+    "name": "Minmax",
+    "url": "https://minmaxcoffee.com",
+    "loffeelabs": {
+      "name": "norml coffee ppl",
+      "url": "https://normlppl.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "norml coffee ppl"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:03.944275+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Minnesota Coffee Roasting Company",
     "url": "https://mnjava.com",
     "coffeebeaned": {
@@ -50187,7 +52069,44 @@
     "checked_at": "2026-12-13T23:41:45.177148+00:00",
     "adapter_status": "Live catalog verified and imported",
     "review_report": "reports/tests/mirracoffee.com/review.md",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Mirra Coffee",
+      "url": "https://www.mirracoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Mirra Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+  },
+  {
+    "name": "Mirror Coffee Roasters",
+    "url": "https://mirrorcoffeeroasters.com",
+    "loffeelabs": {
+      "name": "Mirror Coffee Roasters",
+      "url": "https://mirrorcoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "WA"
+      ],
+      "directory_names": [
+        "Mirror Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:01.692835+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Misfit Coffee",
@@ -50589,7 +52508,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-nj/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:34:24.831149+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Modcup Coffee",
+      "url": "https://www.modcup.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NJ"
+      ],
+      "directory_names": [
+        "Modcup Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Modero Coffee Roasters",
@@ -50624,6 +52557,28 @@
     "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-tn/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Moim Coffee",
+    "url": "https://moimcoffee.com",
+    "loffeelabs": {
+      "name": "Moim Coffee",
+      "url": "https://moimcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Moim Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:47:00.365184+00:00",
+    "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead"
   },
   {
     "name": "Mojo Coffee House",
@@ -50894,6 +52849,28 @@
     "country": "US"
   },
   {
+    "name": "Monta",
+    "url": "https://montacoffeeco.com",
+    "loffeelabs": {
+      "name": "Monta Coffee",
+      "url": "https://montacoffeeco.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "VA"
+      ],
+      "directory_names": [
+        "Monta Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
+  },
+  {
     "name": "Montana Coffee Traders Inc",
     "url": "https://coffeetraders.com",
     "coffeebeaned": {
@@ -51028,6 +53005,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-nj/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "MoonGoat",
+    "url": "https://moongoat.com",
+    "loffeelabs": {
+      "name": "MoonGoat",
+      "url": "https://moongoat.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "MoonGoat"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:01.896565+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Moons Coffee & Tea",
     "url": "https://www.moonscoffeeandtea.com",
     "coffeebeaned": {
@@ -51060,6 +53059,28 @@
     "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-nm/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Moonwake",
+    "url": "https://www.moonwakecoffeeroasters.com",
+    "loffeelabs": {
+      "name": "Moonwake Coffee Roasters",
+      "url": "https://www.moonwakecoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Moonwake Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
   },
   {
     "name": "Moore Coffee Tea Spices",
@@ -51374,7 +53395,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=2",
     "checked_at": "2026-12-16T18:24:13.598322+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Mostra Coffee",
+      "url": "https://mostracoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Mostra Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Mother Lode Coffee Roasting Co",
@@ -51408,6 +53443,28 @@
     "checked_at": "2026-12-16T18:24:14.689529+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Mother Tongue Coffee",
+    "url": "https://mothertongue.coffee",
+    "loffeelabs": {
+      "name": "Mother Tongue Coffee",
+      "url": "https://mothertongue.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Mother Tongue Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:02.068354+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Mothership Coffee",
@@ -51652,6 +53709,28 @@
     "checked_at": "2026-12-16T18:24:19.649266+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Moxie Coffee Co",
+    "url": "https://moxiecoffeeco.com",
+    "loffeelabs": {
+      "name": "Moxie Coffee Co",
+      "url": "https://moxiecoffeeco.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "AZ"
+      ],
+      "directory_names": [
+        "Moxie Coffee Co"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:02.514221+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Moxie Java",
@@ -52428,6 +54507,28 @@
     "country": "US"
   },
   {
+    "name": "My Friend's Coffee",
+    "url": "https://myfriendscoffeela.com",
+    "loffeelabs": {
+      "name": "My Friend's Coffee",
+      "url": "https://myfriendscoffeela.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "My Friend's Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:02.617860+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Mylke Coffee Company",
     "url": "https://mylke.com",
     "coffeebeaned": {
@@ -52561,6 +54662,28 @@
     "checked_at": "2026-12-16T18:45:36.173922+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Mythical Coffee Roasters",
+    "url": "https://mythicalcoffee.com",
+    "loffeelabs": {
+      "name": "Mythical Coffee Roasters",
+      "url": "https://mythicalcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "AZ"
+      ],
+      "directory_names": [
+        "Mythical Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:02.795891+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Nagadi Coffee LLC",
@@ -52935,6 +55058,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-or/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Neem Coffee Project",
+    "url": "https://neemcoffee.com",
+    "loffeelabs": {
+      "name": "Neem Coffee Project",
+      "url": "https://neemcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "OR"
+      ],
+      "directory_names": [
+        "Neem Coffee Project"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:03.089083+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Neighbors Coffee",
     "url": "https://www.neighborscoffeeroasters.com",
     "coffeebeaned": {
@@ -53144,6 +55289,28 @@
     "country": "US"
   },
   {
+    "name": "New Math Coffee",
+    "url": "https://newmathcoffee.com/shop",
+    "loffeelabs": {
+      "name": "New Math Coffee",
+      "url": "https://newmathcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "IL"
+      ],
+      "directory_names": [
+        "New Math Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:03.116606+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "New Mexico Pinon Coffee",
     "url": "https://nmpinoncoffee.com",
     "coffeebeaned": {
@@ -53276,6 +55443,28 @@
     "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=2"
+  },
+  {
+    "name": "Newbery Street Coffee Roasters",
+    "url": "https://newberyst.com",
+    "loffeelabs": {
+      "name": "Newbery Street Coffee Roasters",
+      "url": "https://newberyst.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "MA"
+      ],
+      "directory_names": [
+        "Newbery Street Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:47:01.306679+00:00",
+    "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead"
   },
   {
     "name": "Nicholas Coffee Co",
@@ -53475,7 +55664,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-tx/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:42:21.245815+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Noble Coyote Coffee Roasters",
+      "url": "https://www.noblecoyotecoffee.com/shop",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "TX"
+      ],
+      "directory_names": [
+        "Noble Coyote Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Nomadic Bean Coffee Company",
@@ -54014,6 +56217,26 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-de/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Noumenon Coffee",
+    "url": "https://noumenon.coffee",
+    "loffeelabs": {
+      "name": "Noumenon Coffee",
+      "url": "https://noumenon.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Noumenon Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:03.977329+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Nova Rosti Coffee Co",
     "url": "https://www.novarosti.com/index.php",
     "coffeebeaned": {
@@ -54449,6 +56672,28 @@
     "checked_at": "2026-12-16T18:40:31.936419+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Obscure Coffee",
+    "url": "https://www.obscure.coffee",
+    "loffeelabs": {
+      "name": "Obscure Coffee",
+      "url": "https://www.obscure.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Obscure Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:03.979088+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Ocean City Coffee Company",
@@ -55181,7 +57426,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-wa/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:45:14.505040+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Olympia Coffee Roasting",
+      "url": "https://www.olympiacoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "WA"
+      ],
+      "directory_names": [
+        "Olympia Coffee Roasting"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Olympic Crest Coffee Roasters",
@@ -55283,6 +57542,28 @@
     "checked_at": "2026-12-16T18:24:45.808268+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Onda Origins",
+    "url": "https://ondaorigins.com",
+    "loffeelabs": {
+      "name": "Onda Origins",
+      "url": "https://ondaorigins.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "WA"
+      ],
+      "directory_names": [
+        "Onda Origins"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:04.248966+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "One Line Coffee",
@@ -55415,7 +57696,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ar/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:18:54.692343+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Onyx Coffee Labs",
+      "url": "https://onyxcoffeelab.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "AZ"
+      ],
+      "directory_names": [
+        "Onyx Coffee Labs"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Ootopia Coffee Roasting Company",
@@ -55585,6 +57880,26 @@
     "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-va/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Orbiter Coffee",
+    "url": "https://orbitercoffee.com",
+    "loffeelabs": {
+      "name": "Orbiter Coffee",
+      "url": "https://orbitercoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Orbiter Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:04.752316+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Oregon Coffee & Tea",
@@ -56394,6 +58709,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=3"
   },
   {
+    "name": "Pacific Coffee Research",
+    "url": "https://pacificcoffeeresearch.com/shop",
+    "loffeelabs": {
+      "name": "Pacific Coffee Research",
+      "url": "https://pacificcoffeeresearch.com/shop",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "HI"
+      ],
+      "directory_names": [
+        "Pacific Coffee Research"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:04.996062+00:00",
+    "adapter_status": "404 Client Error: Not Found for url: https://pacificcoffeeresearch.com/product/pau-hana-community-gathering-a-hui-hou-eric-pau-hana-tasting/"
+  },
+  {
     "name": "Pacific Rim Coffee Roasters",
     "url": "https://www.pacificrimcoffeeroasters.com",
     "coffeebeaned": {
@@ -56567,7 +58904,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-az/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:24:48.638026+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Pair Cupworks",
+      "url": "https://paircupworks.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "AZ"
+      ],
+      "directory_names": [
+        "Pair Cupworks"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Palace Coffee Company",
@@ -56830,9 +59181,23 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-fl/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:27:57.899877+00:00",
+    "checked_at": "2026-12-30T22:45:04.998490+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Panther Coffee",
+      "url": "https://panthercoffee.myshopify.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "FL"
+      ],
+      "directory_names": [
+        "Panther Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Papa Nicholas Coffee",
@@ -56965,7 +59330,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-mn/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:34:20.976087+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Paradise Coffee Roasters",
+      "url": "https://paradiseroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "HI"
+      ],
+      "directory_names": [
+        "Paradise Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Paragon Coffee Trading Co",
@@ -57201,6 +59580,28 @@
     "country": "US"
   },
   {
+    "name": "Parlor",
+    "url": "https://parlorcoffee.com",
+    "loffeelabs": {
+      "name": "Parlor Coffee",
+      "url": "https://parlorcoffee.com/pages/shop",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Parlor Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
+  },
+  {
     "name": "Partners",
     "url": "https://www.partnerscoffee.com",
     "coffeebeaned": {
@@ -57264,7 +59665,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-pa/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:38:24.762361+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Passenger Coffee",
+      "url": "https://www.passengercoffee.com/collections/coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "PA"
+      ],
+      "directory_names": [
+        "Passenger Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Passero's Coffee Roasters",
@@ -57929,7 +60344,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-az/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:24:52.842231+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Peixoto",
+      "url": "https://peixotocoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "AZ"
+      ],
+      "directory_names": [
+        "Peixoto"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "PennyCup Coffee Co",
@@ -58064,7 +60493,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ga/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:23:54.662511+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Perc Coffee",
+      "url": "https://perccoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "GA"
+      ],
+      "directory_names": [
+        "Perc Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Perfect Blend",
@@ -58382,7 +60825,7 @@
   },
   {
     "name": "Phoenix Coffee Co",
-    "url": "https://phoenixcoffee.com",
+    "url": "https://phoenixcoffee.com/shop",
     "coffeebeaned": {
       "name": "Phoenix Coffee Co",
       "url": "https://phoenixcoffee.com",
@@ -58409,10 +60852,24 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-oh/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:39:54.158640+00:00",
-    "adapter_status": "Squarespace detected, but no public shop collection was found; supply its shop URL",
+    "checked_at": "2026-12-30T22:45:05.434992+00:00",
+    "adapter_status": "Live catalog verified and imported",
     "country": "US",
-    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-oh/?crd_pp=100&crd_page=1"
+    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-oh/?crd_pp=100&crd_page=1",
+    "loffeelabs": {
+      "name": "Phoenix Coffee Co",
+      "url": "https://phoenixcoffee.com/shop",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "OH"
+      ],
+      "directory_names": [
+        "Phoenix Coffee Co"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Phoenix Roasters Coffee",
@@ -58514,6 +60971,28 @@
     "adapter_status": "HTTPSConnectionPool(host='picachocoffee.com', port=443): Max retries exceeded with url: /meta.json (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1000)')))",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-nm/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Picolot",
+    "url": "https://picolot.shop",
+    "loffeelabs": {
+      "name": "Picolot",
+      "url": "https://picolot.shop",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Picolot"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:05.784653+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Pike Creek Coffee Roasterie",
@@ -58885,6 +61364,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-mi/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Poem Roasting",
+    "url": "https://poemroasting.com",
+    "loffeelabs": {
+      "name": "Poem Roasting",
+      "url": "https://poemroasting.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "PA"
+      ],
+      "directory_names": [
+        "Poem Roasting"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:05.784805+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Polcari's Coffee",
     "url": "https://polcariscoffee.com",
     "coffeebeaned": {
@@ -59130,6 +61631,28 @@
     "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-nc/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "PORT2050 Coffee Roasters",
+    "url": "https://port2050coffeeroasters.com",
+    "loffeelabs": {
+      "name": "PORT2050 Coffee Roasters",
+      "url": "https://port2050coffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "MN"
+      ],
+      "directory_names": [
+        "PORT2050 Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:06.072792+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Portland Roasting",
@@ -59424,6 +61947,28 @@
     "country": "US"
   },
   {
+    "name": "Preface Coffee",
+    "url": "https://prefacecoffee.myshopify.com",
+    "loffeelabs": {
+      "name": "Preface Coffee",
+      "url": "https://prefacecoffee.myshopify.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Preface Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:06.816668+00:00",
+    "adapter_status": "401 Client Error: Unauthorized for url: https://prefacecoffee.myshopify.com/products.json?limit=250&page=1"
+  },
+  {
     "name": "Prelude Coffee Roasters",
     "url": "https://preludecoffeeroasters.com",
     "coffeebeaned": {
@@ -59689,7 +62234,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-az/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:25:04.222688+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Presta Coffee Roasters",
+      "url": "https://prestacoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "AZ"
+      ],
+      "directory_names": [
+        "Presta Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Prestogeorge Coffee & Tea",
@@ -59893,6 +62452,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-nm/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Prodigal",
+    "url": "https://getprodigal.com/collections/roasted-coffee",
+    "loffeelabs": {
+      "name": "Prodigal Coffee",
+      "url": "https://getprodigal.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CO"
+      ],
+      "directory_names": [
+        "Prodigal Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
+  },
+  {
     "name": "Professor Java's Coffee Sanctuary",
     "url": "https://professorjavas.com",
     "coffeebeaned": {
@@ -59932,7 +62513,22 @@
     "checked_at": "2026-12-13T23:43:53.722238+00:00",
     "adapter_status": "Live catalog verified and imported",
     "review_report": "reports/tests/promethiumcoffee.com/review.md",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Promethium Coffee",
+      "url": "https://promethiumcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NC"
+      ],
+      "directory_names": [
+        "Promethium Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
   },
   {
     "name": "PROOF Coffee Roasters",
@@ -60044,6 +62640,50 @@
     "adapter_status": "404 Client Error: Not Found for url: https://prosumroasters.com/wp-json/wc/store/v1/products?per_page=1",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-nm/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Proud Mary",
+    "url": "https://proudmarycoffee.com",
+    "loffeelabs": {
+      "name": "Proud Mary Coffee USA",
+      "url": "https://proudmarycoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "OR"
+      ],
+      "directory_names": [
+        "Proud Mary Coffee USA"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
+  },
+  {
+    "name": "Provecho! Coffee",
+    "url": "https://provechocoffee.com",
+    "loffeelabs": {
+      "name": "Provecho! Coffee",
+      "url": "https://provechocoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Provecho! Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:07.023937+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "PT's Coffee Roasting Co.",
@@ -60555,10 +63195,24 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-or/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:40:33.202486+00:00",
+    "checked_at": "2026-12-30T22:47:01.320597+00:00",
     "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead",
     "country": "US",
-    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-or/?crd_pp=100&crd_page=1"
+    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-or/?crd_pp=100&crd_page=1",
+    "loffeelabs": {
+      "name": "Push x Pull",
+      "url": "https://pushxpullcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "OR"
+      ],
+      "directory_names": [
+        "Push x Pull"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "QED Coffee",
@@ -60790,7 +63444,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ky/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:30:10.873199+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Quills Coffee",
+      "url": "https://quillscoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "KY"
+      ],
+      "directory_names": [
+        "Quills Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Quixotic Coffee",
@@ -62180,10 +64848,24 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-va/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:45:17.442953+00:00",
-    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
+    "checked_at": "2026-12-30T22:45:07.383980+00:00",
+    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace, Square Online and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
-    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-va/?crd_pp=100&crd_page=1"
+    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-va/?crd_pp=100&crd_page=1",
+    "loffeelabs": {
+      "name": "Red Rooster Coffee",
+      "url": "https://www.redroostercoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "VA"
+      ],
+      "directory_names": [
+        "Red Rooster Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Redband Coffee Co.",
@@ -62352,6 +65034,28 @@
     "checked_at": "2026-12-16T18:25:09.825162+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Regalia",
+    "url": "https://regaliacoffee.com/",
+    "loffeelabs": {
+      "name": "Regalia Coffee",
+      "url": "https://regaliacoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Regalia Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
   },
   {
     "name": "Regent Coffee Roasters and Brew Bar",
@@ -62651,7 +65355,19 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-fl/?crd_pp=100&crd_page=2",
     "checked_at": "2026-12-16T18:28:02.880845+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Resident Coffee Roasters",
+      "url": "https://resident.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Resident Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Resilient Coffee Roasters",
@@ -63433,6 +66149,28 @@
     "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-oh/?crd_pp=100&crd_page=1"
+  },
+  {
+    "name": "Ritual Coffee Roasters",
+    "url": "https://ritualcoffee.com/collection/coffee",
+    "loffeelabs": {
+      "name": "Ritual Coffee Roasters",
+      "url": "https://ritualcoffee.com/collection/coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Ritual Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:07.679443+00:00",
+    "adapter_status": "HTTPSConnectionPool(host='ritualcoffee.com', port=443): Read timed out. (read timeout=0.6645155829610303)"
   },
   {
     "name": "Ritual Coffee Roasters",
@@ -65358,7 +68096,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-or/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:40:33.855129+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Roseline Coffee",
+      "url": "https://roselinecoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "OR"
+      ],
+      "directory_names": [
+        "Roseline Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Rosella Coffee Company",
@@ -66136,7 +68888,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-wi/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:44:24.808486+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Ruby Coffee Roasters",
+      "url": "https://rubycoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "WI"
+      ],
+      "directory_names": [
+        "Ruby Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Runyon House Roasts",
@@ -66270,6 +69036,29 @@
     "checked_at": "2026-12-16T18:25:16.900011+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "S&W Craft Roasting",
+    "url": "https://www.swroasting.coffee",
+    "loffeelabs": {
+      "name": "S&W Craft Roasting",
+      "url": "https://www.swroasting.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "IN"
+      ],
+      "directory_names": [
+        "S&W Craft Roasting",
+        "SW Craft Roasting"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:08.131928+00:00",
+    "adapter_status": "Square Online SKU prices could not all be parsed"
   },
   {
     "name": "Sabbath Coffee Roasters",
@@ -66538,6 +69327,28 @@
     "checked_at": "2026-12-16T18:25:19.267917+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Saint Frank Coffee",
+    "url": "https://www.saintfrankcoffee.com",
+    "loffeelabs": {
+      "name": "Saint Frank Coffee",
+      "url": "https://www.saintfrankcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Saint Frank Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:08.309833+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Salt City Coffee",
@@ -68179,7 +70990,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ny/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:35:54.750297+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Sey Coffee",
+      "url": "https://www.seycoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Sey Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Shadrach, Meshach & ABeanToGo",
@@ -68322,7 +71147,22 @@
     "checked_at": "2026-12-13T23:41:20.892747+00:00",
     "adapter_status": "Live catalog verified and imported",
     "review_report": "reports/tests/shavicoffee.com/review.md",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Shavi Coffee Roasters USA",
+      "url": "https://shavicoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "DC"
+      ],
+      "directory_names": [
+        "Shavi Coffee Roasters USA"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
   },
   {
     "name": "Shaw's Coffee",
@@ -68700,7 +71540,20 @@
     "checked_at": "2026-12-13T23:44:04.436753+00:00",
     "adapter_status": "Live catalog verified and imported",
     "review_report": "reports/tests/shoebox.coffee/review.md",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Shoebox Coffee Roasters",
+      "url": "https://shoebox.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Shoebox Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
   },
   {
     "name": "Shop Two Coffee",
@@ -68901,7 +71754,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=3",
     "checked_at": "2026-12-16T18:25:30.950919+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Sightglass Coffee",
+      "url": "https://sightglasscoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Sightglass Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Sightseer Coffee",
@@ -69451,7 +72318,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-mn/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:34:27.284725+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "SK Coffee",
+      "url": "https://skcoffeeplease.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "VA"
+      ],
+      "directory_names": [
+        "SK Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Slate Coffee Bar",
@@ -70968,6 +73849,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-or/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "St. Kilda Coffee",
+    "url": "https://www.stkildacoffee.com",
+    "loffeelabs": {
+      "name": "St. Kilda Coffee",
+      "url": "https://www.stkildacoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "St. Kilda Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:08.994805+00:00",
+    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace, Square Online and WooCommerce Store API); a platform adapter is needed"
+  },
+  {
     "name": "St. Lawrence Valley Roasters",
     "url": "https://stlawrencevalleyroasters.com",
     "coffeebeaned": {
@@ -71134,6 +74037,28 @@
     "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ny/?crd_pp=100&crd_page=2"
+  },
+  {
+    "name": "Stamp Act Coffee",
+    "url": "https://stampactcoffee.com",
+    "loffeelabs": {
+      "name": "Stamp Act Coffee",
+      "url": "https://stampactcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "WA"
+      ],
+      "directory_names": [
+        "Stamp Act Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:09.283048+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Standing Stone Coffee Company",
@@ -71865,7 +74790,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=3",
     "checked_at": "2026-12-16T18:25:40.635261+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Steady State Roasting",
+      "url": "https://www.steadystateroasting.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Steady State Roasting"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Steam Dot Coffee",
@@ -71999,6 +74938,28 @@
     "checked_at": "2026-12-16T18:34:29.313839+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Stereoscope Coffee",
+    "url": "https://www.stereoscopecoffee.com",
+    "loffeelabs": {
+      "name": "Stereoscope Coffee",
+      "url": "https://www.stereoscopecoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Stereoscope Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:09.541217+00:00",
+    "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace, Square Online and WooCommerce Store API); a platform adapter is needed"
   },
   {
     "name": "Sterling Coffee Roasters",
@@ -72399,7 +75360,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-mi/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:33:51.573641+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Stovetop Roasters",
+      "url": "https://stovetoproasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "MI"
+      ],
+      "directory_names": [
+        "Stovetop Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Straight River Coffee",
@@ -72823,7 +75798,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=3",
     "checked_at": "2026-12-16T18:25:47.876339+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Stumptown Coffee",
+      "url": "https://www.stumptowncoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "OR"
+      ],
+      "directory_names": [
+        "Stumptown Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Sturbridge Coffee Roasters",
@@ -73106,7 +76095,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-mo/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:35:00.527390+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Sump Coffee",
+      "url": "https://www.sumpcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "MO"
+      ],
+      "directory_names": [
+        "Sump Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Sun Coffee Roasters",
@@ -73243,6 +76246,28 @@
     "country": "US"
   },
   {
+    "name": "Sunspell Coffee",
+    "url": "https://sunspell.coffee",
+    "loffeelabs": {
+      "name": "Sunspell Coffee",
+      "url": "https://sunspell.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "TX"
+      ],
+      "directory_names": [
+        "Sunspell Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "ZA",
+    "checked_at": "2026-12-30T22:45:09.829178+00:00",
+    "adapter_status": "US directory listing points to a storefront reporting ZA; identity/location review required"
+  },
+  {
     "name": "Superior Coffee Roasting Company",
     "url": "https://www.superiorcoffeeroasting.com",
     "coffeebeaned": {
@@ -73274,6 +76299,26 @@
     "checked_at": "2026-12-16T18:33:52.032564+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Superlost",
+    "url": "https://www.superlost.com",
+    "loffeelabs": {
+      "name": "Superlost",
+      "url": "https://www.superlost.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Superlost"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:09.863772+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Suprema Coffee Roastery",
@@ -73451,7 +76496,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-co/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:20:54.673036+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Sweet Bloom Coffee",
+      "url": "https://sweetbloomcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CO"
+      ],
+      "directory_names": [
+        "Sweet Bloom Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Sweet Maria's Coffee Warehouse",
@@ -73769,6 +76828,28 @@
     "country": "US"
   },
   {
+    "name": "Sybil Coffee",
+    "url": "https://www.sybilcoffee.com",
+    "loffeelabs": {
+      "name": "Sybil Coffee",
+      "url": "https://www.sybilcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Sybil Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:10.132695+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Tailored Coffee Roasters",
     "url": "https://tailoredcoffee.com",
     "coffeebeaned": {
@@ -73836,6 +76917,28 @@
     "country": "US"
   },
   {
+    "name": "Talking Crow Coffee Roasters",
+    "url": "https://talkingcrowcoffeeroasters.com",
+    "loffeelabs": {
+      "name": "Talking Crow Coffee Roasters",
+      "url": "https://talkingcrowcoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "AR"
+      ],
+      "directory_names": [
+        "Talking Crow Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:10.304981+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Tame Rabbit Specialty Coffee & Roaster",
     "url": "https://www.tamerabbit.com",
     "coffeebeaned": {
@@ -73900,7 +77003,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-me/?crd_pp=100&crd_page=1",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:29:24.697286+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Tandem Coffee Roasters",
+      "url": "https://www.tandemcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "ME"
+      ],
+      "directory_names": [
+        "Tandem Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Taos Roasters Inc",
@@ -74416,6 +77533,28 @@
     "checked_at": "2026-12-16T18:42:28.770076+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Thankfully Coffee",
+    "url": "https://www.thankfullycoffee.com",
+    "loffeelabs": {
+      "name": "Thankfully Coffee",
+      "url": "https://www.thankfullycoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "AL"
+      ],
+      "directory_names": [
+        "Thankfully Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:10.653657+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Thanksgiving Coffee Co.",
@@ -76520,7 +79659,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-va/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:45:25.595403+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "The Muse Coffee",
+      "url": "https://themusecoffee.co",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "VA"
+      ],
+      "directory_names": [
+        "The Muse Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "The North Star Coffee Company",
@@ -77589,6 +80742,28 @@
     "country": "US"
   },
   {
+    "name": "Thoughtful Coffee",
+    "url": "https://thoughtfulcoffee.co",
+    "loffeelabs": {
+      "name": "Thoughtful Coffee",
+      "url": "https://thoughtfulcoffee.co",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Thoughtful Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:10.950978+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Thread Coffee Roasters",
     "url": "https://threadcoffee.com",
     "coffeebeaned": {
@@ -78259,6 +81434,28 @@
     "country": "US"
   },
   {
+    "name": "Tiny Arms",
+    "url": "https://tinyarms.co/collections/coffee",
+    "loffeelabs": {
+      "name": "Tiny Arms Coffee",
+      "url": "https://tinyarms.co/collections/coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "MA"
+      ],
+      "directory_names": [
+        "Tiny Arms Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
+  },
+  {
     "name": "Tiny Footprint Coffee",
     "url": "https://www.tinyfootprintcoffee.com",
     "coffeebeaned": {
@@ -78601,6 +81798,50 @@
     "checked_at": "2026-12-16T18:26:35.135591+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Touchy",
+    "url": "https://touchycoffee.com",
+    "loffeelabs": {
+      "name": "Touchy Coffee",
+      "url": "https://touchycoffee.com/collections",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NY"
+      ],
+      "directory_names": [
+        "Touchy Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
+    "checked_at": "2026-12-30T22:44:13.951010+00:00"
+  },
+  {
+    "name": "Tradition Coffee Roasters",
+    "url": "https://traditioncoffeeroasters.com",
+    "loffeelabs": {
+      "name": "Tradition Coffee Roasters",
+      "url": "https://traditioncoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "HI"
+      ],
+      "directory_names": [
+        "Tradition Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:11.212944+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Trager Brothers Coffee Roaster",
@@ -80854,10 +84095,24 @@
       ]
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-co/?crd_pp=100&crd_page=1",
-    "checked_at": "2026-12-16T18:26:38.135991+00:00",
+    "checked_at": "2026-12-30T22:45:11.641971+00:00",
     "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead",
     "country": "US",
-    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-co/?crd_pp=100&crd_page=1"
+    "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-co/?crd_pp=100&crd_page=1",
+    "loffeelabs": {
+      "name": "Verb Coffee Roasters",
+      "url": "https://www.verbcoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CO"
+      ],
+      "directory_names": [
+        "Verb Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Verena Street Coffee Co.",
@@ -81124,7 +84379,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=3",
     "adapter_status": "CoffeeBeaned directory lead; catalog not checked",
     "checked_at": "2026-12-16T18:20:24.655110+00:00",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Verve Coffee Roasters",
+      "url": "https://www.vervecoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Verve Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Vessel Craft Coffee",
@@ -81191,7 +84460,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-nv/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:38:02.548462+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Vesta Coffee Roasters",
+      "url": "https://vestacoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "NV"
+      ],
+      "directory_names": [
+        "Vesta Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Veterans' Coffee Company",
@@ -81226,6 +84509,26 @@
     "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-fl/?crd_pp=100&crd_page=2"
+  },
+  {
+    "name": "Vibrant Coffee Roasters",
+    "url": "https://www.vibrantcoffeeroasters.com/shop/coffee",
+    "loffeelabs": {
+      "name": "Vibrant Coffee Roasters",
+      "url": "https://www.vibrantcoffeeroasters.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [],
+      "directory_names": [
+        "Vibrant Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:11.643474+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Victor Allen's Coffee",
@@ -81821,7 +85124,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-vt/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:45:31.612977+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Vivid Coffee Roasters",
+      "url": "https://vividcoffee.com/shop",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "VT"
+      ],
+      "directory_names": [
+        "Vivid Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Voltaire Coffee Roasters",
@@ -82977,6 +86294,28 @@
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-pa/?crd_pp=100&crd_page=1"
   },
   {
+    "name": "Whiptail Coffee",
+    "url": "https://www.whiptail.coffee/coffee",
+    "loffeelabs": {
+      "name": "Whiptail Coffee",
+      "url": "https://www.whiptail.coffee",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "CA"
+      ],
+      "directory_names": [
+        "Whiptail Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:12.508951+00:00",
+    "adapter_status": "Live catalog verified and imported"
+  },
+  {
     "name": "Whispering Bean Coffee Roasters",
     "url": "http://www.whisperingbeancoffee.com",
     "coffeebeaned": {
@@ -83244,6 +86583,28 @@
     "checked_at": "2026-12-16T18:36:57.350616+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "White Nene Coffee Roasters",
+    "url": "https://www.whitenenecoffee.com",
+    "loffeelabs": {
+      "name": "White Nene Coffee Roasters",
+      "url": "https://www.whitenenecoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "HI"
+      ],
+      "directory_names": [
+        "White Nene Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:12.519569+00:00",
+    "adapter_status": "No available priced coffee with a verified net bag size; retained as a directory lead"
   },
   {
     "name": "White Pine Coffee Roasters",
@@ -83748,7 +87109,21 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-wi/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:45:07.272582+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "loffeelabs": {
+      "name": "Wonderstate Coffee",
+      "url": "https://wonderstate.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "WI"
+      ],
+      "directory_names": [
+        "Wonderstate Coffee"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    }
   },
   {
     "name": "Wood-Fire Roasted Coffee Co",
@@ -83849,6 +87224,28 @@
     "checked_at": "2026-12-16T18:37:00.409826+00:00",
     "adapter_status": "Live catalog verified and imported",
     "country": "US"
+  },
+  {
+    "name": "Wooly Lamb Coffee Roasters",
+    "url": "https://www.woolylambcoffee.com",
+    "loffeelabs": {
+      "name": "Wooly Lamb Coffee Roasters",
+      "url": "https://www.woolylambcoffee.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "GA"
+      ],
+      "directory_names": [
+        "Wooly Lamb Coffee Roasters"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:12.722512+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "World Blend Coffee - Ice Cream",
@@ -84051,6 +87448,28 @@
     },
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-tx/?crd_pp=100&crd_page=2",
     "country": "US"
+  },
+  {
+    "name": "Yaggy Road Roasting Company",
+    "url": "https://www.yaggyroad.com",
+    "loffeelabs": {
+      "name": "Yaggy Road Roasting Company",
+      "url": "https://www.yaggyroad.com",
+      "directory": "Loffee Labs",
+      "directory_country": "US",
+      "directory_states": [
+        "IN"
+      ],
+      "directory_names": [
+        "Yaggy Road Roasting Company"
+      ],
+      "directory_checked_at": "2026-12-30T22:44:13.951010+00:00",
+      "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA"
+    },
+    "discovered_from": "https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA",
+    "country": "US",
+    "checked_at": "2026-12-30T22:45:12.823384+00:00",
+    "adapter_status": "Live catalog verified and imported"
   },
   {
     "name": "Yellow Brick Coffee",
@@ -84755,15 +88174,5 @@
     "adapter_status": "Squarespace detected, but no public shop collection was found; supply its shop URL",
     "country": "US",
     "country_source": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=3"
-  },
-  {
-    "name": "Mecca Coffee Company (Tulsa)",
-    "url": "https://meccacoffeeco.com",
-    "country": "US",
-    "city": "Tulsa",
-    "state": "Oklahoma",
-    "discovered_from": "https://meccacoffeeco.com/contact/",
-    "checked_at": "2026-12-16T19:45:21.390743+00:00",
-    "adapter_status": "Correct US business verified from published Tulsa addresses; priced catalogue not imported"
   }
 ]

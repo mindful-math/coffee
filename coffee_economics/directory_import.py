@@ -6,6 +6,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from datetime import datetime, timezone
 import json
+import re
 from pathlib import Path
 import time
 
@@ -57,10 +58,14 @@ def check_candidate(candidate, directory, details=False):
             roaster['directory_states'] = candidate['directory_states']
             roaster['directory_names'] = candidate['directory_names']
             country = roaster_place('', '', roaster.get('country',''))[2]
-            if candidate['directory_states'] and country and country != 'US':
+            result['reported_country'] = country
+            if (candidate.get('directory_country')=='US' or candidate['directory_states']) and country and country != 'US':
                 raise ValueError(f'US directory listing points to a storefront reporting {country}; identity/location review required')
             rows = fetch_roaster(roaster, session, details=details)
         raw = pd.DataFrame(rows, columns=COLUMNS)
+        snapshot = directory / f'{host}.csv'
+        raw.to_csv(snapshot,index=False)
+        result['snapshot']=str(snapshot)
         records = table_records(raw, [roaster])
         if not any(row['bag_quantity_g'] is not None for row in records):
             raise ValueError('No available priced coffee with a verified net bag size; retained as a directory lead')
@@ -143,12 +148,15 @@ def merge_candidates(existing, discovered, outcomes, roasters=()):
         row = by_host.setdefault(canonical_host, {'name':target['name'] if target else lead['name'],
                                                 'url':target['url'] if target else lead['url']})
         # Source information is additive; retain previous manual checks/corrections.
-        row['coffeebeaned'] = lead
+        row['loffeelabs' if lead.get('directory')=='Loffee Labs' else 'coffeebeaned'] = lead
         row.setdefault('discovered_from', lead['discovered_from'])
+        row.setdefault('country',lead.get('directory_country',''))
         result = outcomes.get(host, {})
         if result.get('status') == 'ok':
             row.update(checked_at=result['checked_at'], adapter_status='Live catalog verified and imported')
         elif result.get('status') == 'failed':
+            reported=result.get('reported_country') or (match[1] if (match:=re.search(r'storefront reporting ([A-Z]{2})',result.get('error',''))) else '')
+            if reported:row['country']=reported
             row.update(checked_at=result['checked_at'], adapter_status=result['error'])
         elif result.get('status') == 'existing':
             row.setdefault('adapter_status', 'Already registered; original catalog dates retained')
@@ -167,12 +175,27 @@ def integrate(report, outcomes_dir, root, site):
     previous = prior_inventory(root/'data', roasters=registry)
     existing_hosts = registered_hosts(registry)
     names = {r['name'] for r in registry}
+    owners={}
+    if not previous.empty:
+        shopify={r['name']:r for r in registry if r.get('type','shopify')=='shopify'}
+        for name,identifier in zip(previous['Roaster'],previous.get('Product ID',pd.Series('',index=previous.index))):
+            identifier=str(identifier)
+            if name in shopify and identifier.isdigit() and len(identifier)>=10:
+                owners.setdefault(identifier,set()).add(name)
     frames, statuses, added = [], [], []
     for host, result in sorted(outcomes.items()):
         if result['status'] != 'ok' or host in existing_hosts:
             continue
         roaster = dict(result['roaster'])
         raw = pd.read_csv(result['snapshot'], dtype={'Product ID':str, 'Variant ID':str}, keep_default_na=False)
+        identifiers={str(value) for value in raw.get('Product ID',[]) if str(value).isdigit() and len(str(value))>=10}
+        matches={name:sum(name in owners.get(identifier,set()) for identifier in identifiers) for name in names}
+        identity=max(matches,key=matches.get) if matches else None
+        if roaster.get('type','shopify')=='shopify' and identity and matches[identity]>=2:
+            target=next(r for r in registry if r['name']==identity)
+            target['previous_urls']=list(dict.fromkeys([*target.get('previous_urls',[]),result['url']]))
+            existing_hosts[host]=target
+            continue
         if roaster['name'] in names:
             roaster['name'] += f' ({host})'
         raw['Roaster'] = roaster['name']
@@ -214,7 +237,7 @@ def integrate(report, outcomes_dir, root, site):
         'checks_failed':sum(r['status']=='failed' for r in outcomes.values()),
         'unattempted':len(set(candidates)-set(outcomes)-set(registered_hosts(registry))),
         'available_offers':len(payload['offers'])}
-    write_json(root/'reports/coffeebeaned/import-summary.json', summary)
+    write_json(root/('reports/loffeelabs/import-summary.json' if report.get('directory')=='Loffee Labs' else 'reports/coffeebeaned/import-summary.json'), summary)
     return summary
 
 
