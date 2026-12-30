@@ -112,7 +112,8 @@ def table_records(raw, roasters):
         roaster_url = safe_url(registry.get(row.get("Roaster"), {}).get("url")) or (f"{base.scheme}://{base.netloc}" if url else "")
         currency = str(row.get("Currency", "")).upper() or "Unknown"
         normalized = round(price / weight * 250, 6) if weight else None
-        location = places(row)
+        cleared_fields = {field for field, value in correction['fields'].items() if not value} if correction else ()
+        location = places(row, cleared_fields=cleared_fields)
         varietals, process = varieties(row.get("Variety", "")), normalize_process(row.get("Process", ""))
         if not varietals or not process:
             explicit = extract_metadata(title=row.get('Bean Name',''), tags=row.get('Tags',''))

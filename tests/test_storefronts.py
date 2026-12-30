@@ -120,7 +120,7 @@ class StorefrontTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'currency'):
             fetch_roaster(roaster, session, delay=0, details=False)
 
-    def test_discovers_squarespace_shop_and_describes_square_limitation(self):
+    def test_discovers_squarespace_shop_and_rejects_incomplete_square_bootstrap(self):
         session = Mock()
         session.get.side_effect = [Mock(json=lambda: {}),
                                    Mock(text='<meta content="Squarespace"><a href="/coffee-shop">Shop</a>'),
@@ -128,7 +128,7 @@ class StorefrontTests(unittest.TestCase):
         result = discover('https://a.test', session)
         self.assertEqual(result, {'name': 'Test Coffee', 'url': 'https://a.test/coffee-shop', 'type': 'squarespace'})
         session.get.side_effect = [Mock(json=lambda: {}), Mock(text='window.__BOOTSTRAP_STATE__ = {"square":true}')]
-        with self.assertRaisesRegex(ValueError, 'Square Online detected'):
+        with self.assertRaisesRegex(ValueError, 'Square Online public storefront bootstrap is incomplete'):
             discover('https://a.test', session)
 
     def test_source_backed_override_wins_over_declared_field_and_can_clear_it(self):

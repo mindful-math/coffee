@@ -3,7 +3,7 @@
 from coffee_economics.paths import CONFIG, ROOT
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -35,7 +35,7 @@ EXCLUDE = re.compile(
     r"notebooks?|books?|syrups?|toffee|donations?|donate|magnets?|latte|beanie|"
     r"pitchers?|frothing|tampers?|repairs?|brush(?:es)?|gaskets?|cleaners?|soap|jars?|growlers?|capsules?|pods?|cards?|charms?|"
     r"backflush|descal(?:e|er|ing)|quinoa|chia|(?:black|red|pinto|kidney|garbanzo) beans?|chickpeas?|"
-    r"aeropress|moccamaster|technivorm|v60|french\s+press|espresso\s+machines?|coffee\s+makers?|"
+    r"aeropress|moccamaster|technivorm|v60|kalita\s+wave|coffee\s+servers?|french\s+press|espresso\s+machines?|coffee\s+makers?|"
     r"jute|steeped|sachets?|single[ -]+serve|concentrate|honor\s+cart|tin\s+sign|can\s+glass|third\s+wave\s+water|"
     r"cold\s+brew\s+(?:cans?|pouches|keg)|coffee\s+blossom\s+honey|minerals?|baristatears|naviduo|roasters?\s+choice)\b", re.I)
 EXCLUDE_TYPE = re.compile(r"\b(gear|brewing|drinkware|ceramics?|supplies|logoware|collateral|vinyl|wearables|education|cleaning|pastry|events?|referral|sundry|rtd|chilled|foods?|groceries|grocery|legumes|art|hardware|wines?|spirits?|beers?|teas?|cacao|wares?|parts?|service|nuts?|hoppers?|burrs?|portafilters?|boilers?|solenoids?|valves?|motors?|pumps?|thermostats?|sensors?|green|unroasted)\b", re.I)
@@ -49,7 +49,7 @@ def load_roasters(path=CONFIG / "roasters.json"):
     for roaster in roasters:
         if not roaster.get("enabled", True):
             continue
-        if roaster.get("type", "shopify") not in {"shopify", "squarespace", "woocommerce"}:
+        if roaster.get("type", "shopify") not in {"shopify", "squarespace", "woocommerce", "square_online"}:
             raise ValueError(f"Unsupported scraper for {roaster.get('name')}")
         if not roaster.get("name") or roaster["name"] in names:
             raise ValueError("Roaster names must be nonempty and unique")
@@ -212,17 +212,40 @@ def product_rows(product, roaster, currency, fetched_at):
     return rows
 
 
-def make_session():
-    session = requests.Session()
+class FetchBudgetExceeded(requests.Timeout):
+    """The per-roaster request budget has been used up."""
+
+
+class CatalogSession(requests.Session):
+    def __init__(self, budget_seconds=180):
+        super().__init__()
+        self.deadline = time.monotonic() + budget_seconds
+
+    def request(self, method, url, **kwargs):
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise FetchBudgetExceeded('Roaster fetch budget exhausted')
+        # Bound both connection setup and reads; do not repeat a timed-out read.
+        requested = kwargs.get('timeout', 20)
+        connect, read = requested if isinstance(requested, tuple) else (5, requested)
+        kwargs['timeout'] = (min(connect, 5, remaining), min(read, 20, remaining))
+        return super().request(method, url, **kwargs)
+
+
+def make_session(budget_seconds=180):
+    session = CatalogSession(budget_seconds)
     session.headers["User-Agent"] = USER_AGENT
-    retry = Retry(total=2, backoff_factor=1, status_forcelist=[429, 500, 502, 503, 504],
-                  allowed_methods=["GET"], respect_retry_after_header=True)
+    retry = Retry(total=1, connect=1, read=0, status=0, backoff_factor=0.5,
+                  allowed_methods=["GET"], respect_retry_after_header=False)
     session.mount("https://", HTTPAdapter(max_retries=retry))
     return session
 
 
 def fetch_roaster(roaster, session, delay=0.5, details=True):
     """Return a complete catalog or raise; never publish a half-fetched catalog."""
+    if roaster.get('type') == 'square_online':
+        from coffee_economics.storefronts import fetch_square_online
+        return fetch_square_online(roaster, session, delay, details)
     if roaster.get("type") == "squarespace":
         from coffee_economics.storefronts import fetch_squarespace
         return fetch_squarespace(roaster, session, delay, details)
@@ -369,6 +392,13 @@ def enrich_pages(rows, session, delay):
                         row[key] = catalog_evidence + '; Page: ' + value if key == 'Metadata evidence' else value
                 row["Page Checked At"] = checked_at
                 row["Page status"] = "Checked"
+        except FetchBudgetExceeded:
+            # Catalog prices/stock are complete. Only optional page enrichment stops.
+            for remaining_offers in by_url.values():
+                for row in remaining_offers:
+                    if row.get('Page status') == 'Not checked':
+                        row['Page status'] = 'Not checked: roaster fetch budget exhausted'
+            return
         except (requests.RequestException, ValueError) as error:
             for row in offers:
                 row["Page status"] = f"Failed: {error}"
@@ -380,10 +410,12 @@ def enrich_pages(rows, session, delay):
         time.sleep(delay)
 
 
-def collect(roasters, delay=0.5, details=True):
+def collect(roasters, delay=0.5, details=True, workers=8, roaster_timeout=180):
+    if not 1 <= workers <= 16 or not 0 < roaster_timeout < float('inf'):
+        raise ValueError('Use 1–16 workers and a positive finite roaster timeout')
     def check(roaster):
-        print(f"Fetching {roaster['name']}…", flush=True)
-        with make_session() as session:
+        started = time.monotonic()
+        with make_session(roaster_timeout) as session:
             try:
                 result = fetch_roaster(roaster, session, delay, details=details)
                 if not result:
@@ -392,17 +424,30 @@ def collect(roasters, delay=0.5, details=True):
                                  "available": sum(r["Available"] for r in result), "currency": result[0]["Currency"],
                                  "checked_at": datetime.now(timezone.utc).isoformat(),
                                  "pages_checked": len({r["URL"] for r in result if r.get("Page status") == "Checked"}),
-                                 "pages_failed": len({r["URL"] for r in result if r.get("Page status", "").startswith("Failed:")})}
+                                 "pages_failed": len({r["URL"] for r in result if r.get("Page status", "").startswith("Failed:")}),
+                                 "pages_skipped": len({r["URL"] for r in result if r.get('Page status', '').endswith('fetch budget exhausted')}),
+                                 "elapsed_seconds": round(time.monotonic() - started, 1)}
                 return result, status
             except (requests.RequestException, ValueError, TypeError, KeyError) as error:
-                print(f"  Failed: {error}", flush=True)
-                return [], {"roaster": roaster["name"], "status": "failed", "error": str(error)}
+                return [], {"roaster": roaster["name"], "status": "failed", "error": str(error),
+                            "checked_at": datetime.now(timezone.utc).isoformat(),
+                            "elapsed_seconds": round(time.monotonic() - started, 1)}
     rows, statuses = [], []
+    print(f'Fetching {len(roasters)} roasters with {workers} workers; {roaster_timeout:g}s request budget per roaster…', flush=True)
     # Independent sessions; each host still receives sequential, paced requests.
-    with ThreadPoolExecutor(max_workers=4) as executor:
-        for result, status in executor.map(check, roasters):
-            rows.extend(result)
-            statuses.append(status)
+    completed = {}
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        futures = {executor.submit(check, roaster): index for index, roaster in enumerate(roasters)}
+        for future in as_completed(futures):
+            result, status = future.result()
+            completed[futures[future]] = result, status
+            detail = (f"{status['variants']} variants; {status['pages_checked']} pages checked; "
+                      f"{status['pages_failed']} failed; {status['pages_skipped']} skipped") if status['status'] == 'ok' else status['error']
+            print(f"[{len(completed)}/{len(roasters)}] {status['roaster']}: {detail} ({status['elapsed_seconds']:g}s)", flush=True)
+    for index in sorted(completed):
+        result, status = completed[index]
+        rows.extend(result)
+        statuses.append(status)
     return pd.DataFrame(rows, columns=COLUMNS), statuses
 
 
@@ -421,8 +466,13 @@ def run_scraper():
     parser.add_argument("--roasters", type=Path, default=CONFIG / "roasters.json")
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--no-details", action="store_true", help="Catalog only; skip product-page metadata checks")
+    parser.add_argument('--workers', type=int, choices=range(1, 17), default=8, metavar='1..16')
+    parser.add_argument('--roaster-timeout', type=float, default=180, help='Per-roaster request budget in seconds (default: 180)')
     args = parser.parse_args()
-    df, statuses = collect(load_roasters(args.roasters), details=not args.no_details)
+    if not 0 < args.roaster_timeout < float('inf'):
+        parser.error('--roaster-timeout must be positive and finite')
+    df, statuses = collect(load_roasters(args.roasters), details=not args.no_details,
+                           workers=args.workers, roaster_timeout=args.roaster_timeout)
     if df.empty:
         print(json.dumps(statuses, indent=2))
         return 1

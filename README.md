@@ -55,7 +55,7 @@ Edit `config/pref.txt` for preference keywords and `config/roasters.json` for re
 - [Refreshes, offline recovery and cron](docs/refresh.md)
 - [Adding roasters, directory imports and audits](docs/roasters.md)
 - [Triage, corrections and the review desk](docs/triage.md)
-- [Comparison fields, filters, summaries and email setup](docs/comparison.md)
+- [Comparison fields, filters and methodology](https://github.com/mindful-math/mindful-math.github.io/blob/main/coffee/README.md)
 - [Development, module map and path migration](docs/development.md)
 
 `./weekly.sh`, `./test` and `./test.sh` remain compatibility shortcuts. Other old launchers now live under `scripts/`; for example `scripts/triage-ui.command` opens the review desk on macOS. Prefer `./coffee` for new commands and cron jobs. Direct Python execution uses modules, for example `venv/bin/python -m coffee_economics.weekly --help`.

@@ -1,6 +1,7 @@
 """Public Squarespace commerce adapter and storefront discovery."""
 
 from datetime import datetime, timezone
+import json
 import re
 from html import unescape
 import time
@@ -76,7 +77,10 @@ def discover(url, session, name=None):
                 return result
         raise ValueError('Squarespace detected, but no public shop collection was found; supply its shop URL')
     if '__bootstrap_state__' in text and ('square' in text or 'weebly' in text):
-        raise ValueError('Square Online detected; its catalog needs a separate adapter. No supported priced bean catalog was found; nothing added')
+        square_bootstrap(response.text)
+        title = soup.select_one('meta[property="og:site_name"]') or soup.find('title')
+        return {'name': name or (title.get('content') or title.get_text(strip=True) if title else urlsplit(url).hostname),
+                'url': base, 'type': 'square_online'}
     if 'woocommerce' in text:
         endpoint = base + '/wp-json/wc/store/v1/products'
         result = session.get(endpoint, params={'per_page': 1}, timeout=30)
@@ -86,7 +90,115 @@ def discover(url, session, name=None):
         site_name = soup.select_one('meta[property="og:site_name"]')
         return {'name': name or (site_name.get('content') if site_name else urlsplit(url).hostname),
                 'url': base, 'type': 'woocommerce'}
-    raise ValueError('No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed')
+    raise ValueError('No supported public catalog found (supported: Shopify, Squarespace, Square Online and WooCommerce Store API); a platform adapter is needed')
+
+
+def square_bootstrap(html):
+    assignment = re.search(r'window\.__BOOTSTRAP_STATE__\s*=\s*', html)
+    if not assignment:
+        raise ValueError('Square Online detected, but no public storefront bootstrap was found')
+    try:
+        payload, _ = json.JSONDecoder().raw_decode(html[assignment.end():])
+        user = str(payload['siteData']['user']['id'])
+        site = str(payload['siteData']['site']['properties']['classicSiteID'])
+        currency = payload['storeInfo']['currency']
+        locations = payload['storeInfo']['shipping_location_ids']
+        version = payload['featureFlags'].get('ecom.square-online-published-catalog-cache-version')
+        if not user.isdigit() or not site.isdigit() or not re.fullmatch(r'[A-Z]{3}', currency):
+            raise ValueError('Invalid public storefront identifiers or currency')
+        if len(locations) != 1 or not re.fullmatch(r'[A-Za-z0-9_-]+', locations[0]):
+            raise ValueError('Square Online needs one declared shipping location; refusing ambiguous prices')
+        return user, site, currency, locations[0], version
+    except (KeyError, TypeError, json.JSONDecodeError) as error:
+        raise ValueError('Square Online public storefront bootstrap is incomplete') from error
+
+
+def square_pages(session, url, params, delay):
+    seen = set()
+    for page in range(1, 101):
+        response = session.get(url, params={**params, 'page': page, 'per_page': 100}, timeout=20)
+        response.raise_for_status()
+        payload = response.json()
+        items = payload.get('data')
+        pagination = payload.get('meta', {}).get('pagination', {})
+        if (not isinstance(items, list) or pagination.get('current_page') != page
+                or not isinstance(pagination.get('total_pages'), int)):
+            raise ValueError('Unrecognized Square Online pagination; refusing a partial catalog')
+        for item in items:
+            identifier = item.get('id')
+            if not identifier or identifier in seen:
+                raise ValueError('Square Online repeated or omitted an item ID')
+            seen.add(identifier)
+            yield item
+        if page >= pagination['total_pages']:
+            if len(seen) != pagination.get('total'):
+                raise ValueError('Incomplete Square Online catalog')
+            return
+        time.sleep(delay)
+    raise ValueError('Square Online catalog exceeded 100 pages')
+
+
+def fetch_square_online(roaster, session, delay=0.5, details=True):
+    """Use the anonymous shipping catalog and SKU endpoints used by Square's UI."""
+    from coffee_economics.scrape import EXCLUDE, get_base_url, is_coffee, product_rows
+    base = get_base_url(roaster['url'])
+    response = session.get(base, timeout=20)
+    response.raise_for_status()
+    user, site, currency, location, version = square_bootstrap(response.text)
+    # Despite its /editor/ path, this exact CDN route serves the anonymous live
+    # storefront. No editor login, cookies, private API keys or browser state.
+    endpoint = f'https://cdn5.editmysite.com/app/store/api/v28/editor/users/{user}/sites/{site}'
+    params = {'cache-version': version} if version else {}
+    catalog = square_pages(session, endpoint + '/products',
+                           {**params, 'include': 'images,discounts,media_files',
+                            'has_categories': 1, 'fulfillments[]': 'shipping'}, delay)
+    fetched, rows = datetime.now(timezone.utc).isoformat(), []
+    for summary in catalog:
+        if summary.get('visibility') != 'visible' or EXCLUDE.search(summary.get('name', '')):
+            continue
+        identifier = summary['id']
+        if not re.fullmatch(r'[A-Za-z0-9_-]+', identifier):
+            raise ValueError('Invalid Square Online product ID')
+        product_url = endpoint + f'/store-locations/{location}/products/{identifier}'
+        time.sleep(delay)
+        response = session.get(product_url, params={**params, 'include': 'options,category,categories'}, timeout=20)
+        response.raise_for_status()
+        item = response.json()['data']
+        category = item.get('category', {}).get('data', {})
+        category_names = [category.get('name', ''), *[c.get('name', '') for c in category.get('ancestors', [])]]
+        if any(re.search(r'\bwholesale\b', value, re.I) for value in category_names):
+            continue
+        coffee_category = any(re.fullmatch(r'(?:retail )?(?:coffee|beans?|single origins?|blends?)', value, re.I) for value in category_names)
+        source_url = item.get('absolute_site_link', '')
+        if get_base_url(source_url) != base or not urlsplit(source_url).path.startswith('/product/'):
+            raise ValueError('Square Online product URL missing or changed host')
+        product = {'id': identifier, 'title': item.get('name', ''), 'source_url': source_url,
+                   'body_html': item.get('description') or item.get('short_description') or '',
+                   'product_type': 'Coffee' if coffee_category else item.get('product_type', ''),
+                   'published_at': item.get('created_date', ''), 'updated_at': item.get('updated_date', '')}
+        if not is_coffee(product):
+            continue
+        variants = []
+        time.sleep(delay)
+        for sku in square_pages(session, product_url + '/skus', {**params, 'include': 'product'}, delay):
+            if not isinstance(sku.get('sold_out'), bool) or sku.get('has_buyer_controlled_price'):
+                raise ValueError('Square Online SKU availability or price is not verifiable')
+            variants.append({'id': sku['id'], 'title': sku.get('name', ''),
+                             'price': sku.get('price', {}).get('current'),
+                             'available': sku['sold_out'] is False and sku.get('sellable') is True
+                             and sku.get('fulfillable') is True and item.get('fulfillable') is True})
+        if not variants:
+            raise ValueError('Square Online product has no public priced size options')
+        product['variants'] = variants
+        offers = product_rows(product, roaster, currency, fetched)
+        if len(offers) != len(variants):
+            raise ValueError('Square Online SKU prices could not all be parsed')
+        for row in offers:
+            row['Listing status'] = 'Current collection'
+            row['Page status'] = 'Checked' if details else 'Catalog only'
+            row['Page Checked At'] = fetched if details else ''
+        rows.extend(offers)
+    return rows
 
 
 def iso_date(value):

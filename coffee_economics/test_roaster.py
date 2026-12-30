@@ -1,4 +1,4 @@
-"""Test and import public Shopify, Squarespace, and WooCommerce coffee catalogs."""
+"""Test and import public Shopify, Squarespace, Square Online and WooCommerce coffee catalogs."""
 
 from coffee_economics.paths import CONFIG, ROOT
 

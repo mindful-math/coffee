@@ -3,6 +3,9 @@
 from coffee_economics.paths import CONFIG, ROOT
 
 import argparse
+from collections import defaultdict
+from functools import lru_cache
+from statistics import median as price_median
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -106,6 +109,35 @@ def rank_coffees(raw, preferences, bag_group="Standard offers", max_age_days=7):
     df["Peer roasters"] = 0
     df["Comparison"] = "Insufficient peers"
     df["Value"] = "Insufficient peers"
+    # Index peer cohorts once. Re-filtering the full catalogue for every coffee
+    # made report generation quadratic as the roaster registry grew.
+    groups = defaultdict(lambda: defaultdict(list))
+    def base_key(row):
+        return (row['Currency'], row['Bag group'], row['Decaf'], row['Coffee type'])
+    def cohort_keys(row):
+        base = base_key(row)
+        result = []
+        if row['_varieties'] and row['Process group'] != 'Unknown':
+            result.append((f"Variety + process: {row['Variety']} / {row['Process group']}",
+                           (*base, 'both', row['_varieties'], row['Process group'])))
+        if row['_varieties']:
+            result.append((f"Variety: {row['Variety']} (process may differ)", (*base, 'variety', row['_varieties'])))
+        if row['Process group'] != 'Unknown':
+            result.append((f"Process: {row['Process group']} (variety may differ)", (*base, 'process', row['Process group'])))
+        result += [(f'Keyword: {p}', (*base, 'keyword', p)) for p in row['_matches']]
+        return result
+    for _, row in df.iterrows():
+        if row['Freshness'] == 'Recent catalog check' and row['Currency'] != 'Unknown':
+            keys = [(*base_key(row), 'all'), *[key for _, key in cohort_keys(row)]]
+            for key in keys:
+                groups[key][row['Roaster']].append(row['Price /250g'])
+    aggregates = {key: {roaster: (len(prices), price_median(prices)) for roaster, prices in members.items()}
+                  for key, members in groups.items()}
+    @lru_cache(maxsize=None)
+    def peer_stats(key, own_roaster):
+        members = [stats for roaster, stats in aggregates.get(key, {}).items() if roaster != own_roaster]
+        return (sum(count for count, _ in members), len(members),
+                price_median([price for _, price in members]) if members else float('nan'))
     for index, row in df.iterrows():
         if row["Freshness"] != "Recent catalog check":
             df.at[index, "Comparison"] = row["Freshness"] + "; refresh before comparing"
@@ -115,38 +147,23 @@ def rank_coffees(raw, preferences, bag_group="Standard offers", max_age_days=7):
             df.at[index, "Comparison"] = "Currency unknown"
             df.at[index, "Value"] = "Not rated: currency unknown"
             continue
-        peers = df[(df["Roaster"] != row["Roaster"]) & (df["Currency"] == row["Currency"])
-                   & (df["Bag group"] == row["Bag group"]) & (df["Decaf"] == row["Decaf"])
-                   & (df["Coffee type"] == row["Coffee type"])
-                   & (df["Freshness"] == "Recent catalog check")]
-        # Same declared blend/lot category always; metadata cohorts precede flavor keywords.
-        same_variety = peers.loc[peers["_varieties"].map(lambda values: bool(row["_varieties"]) and values == row["_varieties"]).astype(bool)]
-        same_process = peers[peers["Process group"] == row["Process group"]]
-        cohorts = []
-        if row["_varieties"] and row["Process group"] != "Unknown":
-            cohorts.append((f"Variety + process: {row['Variety']} / {row['Process group']}",
-                            same_variety[same_variety["Process group"] == row["Process group"]]))
-        if row["_varieties"]:
-            cohorts.append((f"Variety: {row['Variety']} (process may differ)", same_variety))
-        if row["Process group"] != "Unknown":
-            cohorts.append((f"Process: {row['Process group']} (variety may differ)", same_process))
-        cohorts += [(f"Keyword: {p}", peers.loc[peers["_matches"].map(lambda values: p in values).astype(bool)]) for p in row["_matches"]]
-        cohorts = [(p, cohort) for p, cohort in cohorts if len(cohort) >= 3 and cohort["Roaster"].nunique() >= 2]
-        if cohorts:
-            comparison, peers = cohorts[0]
-        else:
-            comparison = f"{row['Coffee type']} / size band (variety/process uncontrolled)"
+        comparison = f"{row['Coffee type']} / size band (variety/process uncontrolled)"
+        stats = peer_stats((*base_key(row), 'all'), row['Roaster'])
+        for label, key in cohort_keys(row):
+            candidate = peer_stats(key, row['Roaster'])
+            if candidate[0] >= 3 and candidate[1] >= 2:
+                comparison, stats = label, candidate
+                break
         df.at[index, "Comparison"] = comparison
-        if len(peers) < 3 or peers["Roaster"].nunique() < 2:
+        count, roasters, median = stats
+        if count < 3 or roasters < 2:
             continue
         # Equal weight per roaster, rather than letting a large catalog dominate.
-        median = peers.groupby("Roaster")["Price /250g"].median().median()
         delta = (row["Price /250g"] / median - 1) * 100
         df.at[index, "Vs peers (%)"] = delta
         df.at[index, "Peer median /250g"] = median
-        df.at[index, "Peer coffees"] = len(peers)
-        df.at[index, "Peer roasters"] = peers["Roaster"].nunique()
-        df.at[index, "Comparison"] = comparison
+        df.at[index, "Peer coffees"] = count
+        df.at[index, "Peer roasters"] = roasters
         df.at[index, "Value"] = "Lower price" if delta <= -15 else "Higher price" if delta >= 15 else "Near peers"
     return df.sort_values(["Preference score", "Vs peers (%)", "Price /250g", "Roaster", "Bean Name"],
                           ascending=[False, True, True, True, True], na_position="last").drop(columns="_distance")
@@ -347,6 +364,8 @@ def main():
     parser.add_argument("--previous", type=Path, help="Explicit baseline (otherwise latest successful check per roaster)")
     parser.add_argument("--bag-group", choices=["standard", "retail", "small", "bulk", "all"], default="standard")
     parser.add_argument("--no-details", action="store_true", help="Skip product-page checks; use catalog metadata only")
+    parser.add_argument('--workers', type=int, choices=range(1, 17), default=8, metavar='1..16')
+    parser.add_argument('--roaster-timeout', type=float, default=180, help='Per-roaster request budget in seconds (default: 180)')
     parser.add_argument("--max-age-days", type=float, default=7, help="Maximum catalog age eligible for price ratings (default: 7)")
     parser.add_argument("--site-dir", type=Path, default=DEFAULT_SITE, help="Static coffee page directory")
     parser.add_argument("--no-site", action="store_true", help="Write comparison exports without updating the site")
@@ -354,6 +373,8 @@ def main():
     args = parser.parse_args()
     if not 0 < args.max_age_days < float("inf"):
         parser.error("--max-age-days must be positive and finite")
+    if not 0 < args.roaster_timeout < float('inf'):
+        parser.error('--roaster-timeout must be positive and finite')
     preferences = read_preferences(args.prefs)
     roasters = load_roasters(args.roasters)
     previous = read_snapshot(args.previous, roasters) if args.previous else prior_inventory(args.data_dir, args.from_csv, roasters=roasters)
@@ -363,7 +384,8 @@ def main():
         statuses = json.loads(status_path.read_text()) if status_path.exists() else [
             {"roaster": name, "status": "ok", "variants": len(group)} for name, group in raw.groupby("Roaster")]
     else:
-        raw, statuses = collect(roasters, details=not args.no_details)
+        raw, statuses = collect(roasters, details=not args.no_details,
+                                workers=args.workers, roaster_timeout=args.roaster_timeout)
         if raw.empty:
             print(json.dumps(statuses, indent=2))
             print("No catalogs fetched; existing reports were preserved.")

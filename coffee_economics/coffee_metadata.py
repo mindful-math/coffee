@@ -13,7 +13,7 @@ FIELDS = {
     "Region": r"region|area|location",
     "City": r"city|town|municipality",
     "Producer": r"producers?|farmers?",
-    "Farm": r"farm|estate",
+    "Farm": r"farms?(?:\(s\))?(?: name)?|estates?(?: name)?|finca|fazenda|hacienda",
     "Elevation": r"(?:growing )?(?:elevations?|altitudes?)(?: \(meters above sea level\))?",
     "Harvest": r"harvest(?:ed| (?:date|year|month|season|period|time))?|crop(?: (?:date|year|month|season|period))?",
     "Roast level": r"roast (?:level|profile)",
@@ -62,6 +62,17 @@ def clean_field(field, value):
         value = re.sub(r"[,\s]+Milling$", "", value, flags=re.I)
     if field == 'Process' and len(value) > 100 and re.search(r'^(?:For|This|The|In|Our|We)\b|[.!?]\s',value,re.I):
         return ''
+    if field == 'Farm':
+        # Keep the explicitly named farm before a sentence about its owner or
+        # geography. Do not turn the rest of that sentence into a farm facet.
+        value = re.split(r'[.!?]\s+(?=[A-Z])', value, maxsplit=1)[0]
+        value = re.split(r'\s+(?:is|was|has|covers|spans|located|situated|nestled)\b', value, maxsplit=1, flags=re.I)[0]
+        value = re.split(r'\s+The\s+.+?\s+Family\b', value, maxsplit=1, flags=re.I)[0]
+        value = re.sub(r'[,;/&]\s*(?:mixed|various|unknown)\s*$', '', value, flags=re.I)
+        if re.match(r'^(?:mixed|various|multiple|smallholders?|blend|pronounced)\b', value, re.I):
+            return ''
+        if re.search(r'\b(?:owns|operates|lives|sits|lies|pronounced|growing in|coffee growing|coffee producer)\b', value, re.I):
+            return ''
     if field in ['Origin','Region','City','Farm'] and re.search(r'\b(?:is|was|were|has|have|their|our|we|located|situated|nestled|where|which|this|these)\b',value,re.I):
         return ''
     if field == 'Harvest':
@@ -211,6 +222,14 @@ def extract_metadata(html="", title="", tags="", description=""):
             continue
         for block in blocks:
             match = re.search(rf"\b(?:{aliases})\s*[:|/–—-]\s*(.+?)(?=\s+(?:{LABELS})\s*[:|/–—-]|$)", block, re.I)
+            if field == 'Farm':
+                # Embedded dash text such as "Pacas Estate – Finca ..." is
+                # prose. Embedded technical fields need an explicit colon.
+                match = re.search(rf'\b(?:{aliases})\s*:\s*(.+?)(?=\s+(?:{LABELS})\s*[:|/–—-]|$)', block, re.I) or re.match(rf'(?:{aliases})\s+[|–—-]\s+(.+)', block, re.I)
+            if match and field == 'Farm' and match.start() and not re.search(rf'\b(?:{LABELS})\s*:', block[:match.start()], re.I):
+                # "He acquired five more farms: ..." is a narrative, not a
+                # declaration that this particular coffee comes from each one.
+                match = None
             if not match:
                 # Technical detail headings, e.g. SEY's VARIETAL <p>Field Blend</p>.
                 match = re.match(rf"(?:{aliases.upper()})\s+(.+)$", block)

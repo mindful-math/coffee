@@ -850,8 +850,8 @@
   },
   {
     "name": "Allelo Coffee",
-    "url": "https://www.allelocoffee.com/coffee-shop",
-    "type": "squarespace",
+    "url": "https://www.allelocoffee.com",
+    "type": "square_online",
     "city": "Washington",
     "state": "District of Columbia",
     "country": "US",
@@ -860,7 +860,13 @@
       "state": "District of Columbia",
       "country": "US",
       "location_source": "https://www.allelocoffee.com/"
-    }
+    },
+    "location_source": "https://www.allelocoffee.com/",
+    "latitude": 38.89511,
+    "longitude": -77.03637,
+    "location_accuracy": "city",
+    "geocoding_source": "https://geocoding-api.open-meteo.com/v1/search",
+    "location_checked_at": "2026-12-29T19:40:58.673291+00:00"
   },
   {
     "name": "Promethium Coffee",

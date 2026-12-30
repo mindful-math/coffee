@@ -221,6 +221,11 @@ PROCESS_WORDS = re.compile(r'\b(?:washed|wash|washing|natural|honey|ferment\w*|h
 
 
 def process(value):
+    return _process(str(value or ''))
+
+
+@lru_cache(maxsize=8192)
+def _process(value):
     value = clean_field('Process', value)
     value = re.sub(r'^Grade\s*(?:\d+\s*)?[-–—:/]\s*', '',value,flags=re.I)
     value = re.sub(r'^Comprised Of\s+', '',value,flags=re.I)
@@ -336,11 +341,30 @@ COUNTRIES = ('Bolivia', 'Brazil', 'Burundi', 'China', 'Colombia', 'Costa Rica', 
              'Yemen', 'Zambia', 'Zimbabwe')
 
 
-def places(row):
+@lru_cache(maxsize=8192)
+def description_places(description):
+    metadata = extract_metadata(description=description)
+    farm = metadata['Farm']
+    if not farm and re.match(r'^(?:Finca|Fazenda|Hacienda|Estate|Farm)\s+\S', metadata['Producer'], re.I):
+        farm = clean_field('Farm', metadata['Producer'])
+    return metadata['City'], farm
+
+
+def places(row, *, cleared_fields=()):
     origin = clean_field('Origin', row.get('Origin', ''))
     region = clean_field('Region', row.get('Region', ''))
-    city = clean_field('City', row.get('City', '') or extract_metadata(description=row.get('Description', ''))['City'])
-    farm = clean_field('Farm', row.get('Farm', ''))
+    city, farm = clean_field('City', row.get('City', '')), clean_field('Farm', row.get('Farm', ''))
+    if not city or not farm:
+        disclosed_city, disclosed_farm = description_places(str(row.get('Description', '') or ''))
+        city = city or (disclosed_city if 'City' not in cleared_fields else '')
+        farm = farm or (disclosed_farm if 'Farm' not in cleared_fields else '')
+    result = place_fields(origin, region, city, farm, str(row.get('Bean Name', '')), 'City' in cleared_fields)
+    # Cached values must not become shared mutable lists between exported rows.
+    return {field: list(value) if isinstance(value, list) else value for field, value in result.items()}
+
+
+@lru_cache(maxsize=8192)
+def place_fields(origin, region, city, farm, title, cleared_city):
     raw = ' · '.join(filter(None, [origin, city, region, farm]))
     text = key(origin + ' ' + region)
     text = re.sub(r'\bcolumbia\b', 'colombia', text)
@@ -352,7 +376,7 @@ def places(row):
         tail = key(farm.rsplit(',', 1)[-1])
         countries = [country for country in COUNTRIES if key(country) == tail]
     if not countries:
-        title = re.sub(r'\bcolumbia\b', 'colombia', key(row.get('Bean Name', '')))
+        title = re.sub(r'\bcolumbia\b', 'colombia', key(title))
         countries = [country for country in COUNTRIES if re.search(r'\b' + re.escape(key(country)) + r'\b', title)]
     address_regions = []
     parts = [p.strip() for p in farm.split(',')]
@@ -361,7 +385,8 @@ def places(row):
         address_regions = parts[1:-1]
         brazil_states = {'minas gerais','sao paulo','bahia','espirito santo','rio de janeiro','parana','goias','rondonia'}
         if len(parts) == 4 and key(parts[-1]) == 'brazil' and key(parts[-2]) in brazil_states:
-            city = city or parts[1]
+            if not cleared_city:
+                city = city or parts[1]
             address_regions = [parts[2]]
     if not region:
         # Preserve an origin's unlabeled place names as locality, never as city.
