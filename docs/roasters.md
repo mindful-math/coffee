@@ -29,7 +29,7 @@ Wonderstate Coffee and Taylor Lane use their current names. Registry `previous_n
 ./coffee audit
 ```
 
-This offline audit checks every exported varietal, process, roaster country and city for invalid values, metadata fragments, noncanonical spellings and violations of the US-only scope. It writes `reports/metadata-audit/audit.json` and `issues.csv`, including example source links, and exits nonzero if it finds problems. The publisher runs the same checks before replacing public data. Regression fixtures cover the actual elevation, crop, certification, process-rating, inline-span and ZIP-code failures found in the December 16 audit.
+This offline audit checks every exported varietal, process, farm, roaster country and city for invalid values, metadata fragments, noncanonical spellings and violations of the US-only scope. It writes `reports/metadata-audit/audit.json` and `issues.csv`, including example source links, and exits nonzero if it finds problems. The publisher runs the same checks before replacing public data. Regression fixtures cover the actual elevation, crop, certification, process-rating, inline-span and ZIP-code failures found in the December 16 audit.
 
 Varietal parsing stops at adjacent metadata headings. Certifications, bag sizes, elevations, crop years, species-only names and placeholders such as Varies become unknown. Genuine codes such as USDA 762, SL28 and JARC 74110 remain valid; unfamiliar explicitly disclosed cultivar names are retained without guessing a replacement. The [WCR catalogue](https://varieties.worldcoffeeresearch.org/about-the-catalog/whats-included) is not exhaustive; [Royal Coffee documents USDA 762](https://royalcoffee.com/blogs/blog/indonesian-coffee-cultivars-and-varieties). Stored descriptions cannot overwrite a better bounded source field with following tasting notes.
 
@@ -42,3 +42,30 @@ Roaster cities normalize case, punctuation and unambiguous local spelling varian
 Allelo moved from Squarespace's `/coffee-shop` collection to Square Online. Its registry now points to `https://www.allelocoffee.com` with `type: square_online`. The adapter reads the public storefront bootstrap, anonymous shipping catalog, product details and each SKU's actual price, labeled net bag size and stock flags. It validates pagination totals and rejects missing SKU prices, ambiguous shipping locations and partial catalogs. The live verification returned five coffees and ten size offers. It does not substitute product price ranges or shipping weights for variant prices and net coffee weights. Undisclosed farm/process/origin details remain unknown.
 
 Use `./coffee test URL --check-only --review` to inspect first, then `./coffee test URL` to update the registry, snapshot and local site. `./test URL` and `./test.sh URL` are compatibility shortcuts. Square Online support currently requires one explicitly declared shipping location; unsupported configurations fail with diagnostics.
+
+## Retail net weights
+
+Prices per 250g use `bag price / verified net grams * 250`. Size labels on the selected variant take precedence; descriptions must disclose a net/bag/package-size label or a complete short package declaration. Equivalent dual units such as `10 oz (280 g)` use the explicitly stated metric amount. Conflicting units and lists of sizes remain unknown. Farm/import narratives (`we bought two 60kg bags`), recipes and offers of other sizes do not establish the selected retail SKU's weight. Shopify grams remain unverified shipping weight unless a separate net-size declaration supports the bag quantity.
+
+Saved description-derived package weights are revalidated when building the table and weekly feed, so old parsing errors cannot survive an offline rebuild or a failed-store fallback. Historical derived sizes are corrected only for the exact roaster, URL, fetch time, bag label, price and currency; unsupported old narrative matches have their normalized price withheld. Source prices, fetch dates and original snapshots remain intact. The December 29 regression fixture covers Kafiex Rwanda: $22 / 280g × 250 = $19.642857.
+
+
+## Retail scope and purchase forms
+
+Green/unroasted coffee and quote-only importer catalogues are excluded. Royal Coffee and Copan Trade are disabled in the registry with product URLs recording the reason; directory leads also retain the exclusion so discovery does not add them back. A test of an explicitly excluded store reports the exclusion. Products tagged quoteOnly/offline-only or explicitly green coffee are rejected across storefronts. A bare color tag such as green is not sufficient evidence.
+
+`public_variant_selector` is available for stores whose public JSON also exposes private purchase variants. Old Bisbee uses its public cart form's option IDs. Those pages are mandatory even with `--no-details`: absent forms or failed requests fail the refresh, and unverified cached variants cannot enter the table. Only current public product/variant labels can remain in comparison history for these stores. Public prices are retained unchanged. A labeled real pound is 453.592g; $21.99 normalizes to $12.12 per 250g. Subscription gifts and clubs are excluded.
+
+Fractional weight labels (`1/2LB`, `1 1/2 lb`, `1½ lb`) are parsed before ordinary decimal quantities. Variant labels are revalidated on export, so retained Pangea half-pound observations become 226.796g rather than 907.185g. US state fields strip ZIPs before expanding abbreviations. Pangea's published Grand Junction, CO 81501 address overrides its stale Golden-area map; coordinates are resolved for the verified city.
+
+## Farm evidence
+
+Farm normalization rejects price widgets, narrative fragments, producer labels without a farm, and collectives or washing stations. Explicit Finca/Fazenda/Hacienda names can be recovered from origin, locality, producer or product title, with the source field recorded in `location_source`. Existing explicit corrections that clear Farm remain authoritative. Recognized farm/city/state/country addresses are separated; unlabeled place names remain locality rather than a guessed city. Missing farm values are not filled with producer names or geographic guesses.
+
+`./coffee audit` also reports farm missingness across all bag offers and unique `(roaster, product URL)` coffees in `reports/metadata-audit/audit.json`. These figures use the unfiltered catalogue; missing does not prove the roaster withheld information, because unchecked pages and unrecognized layouts also cause gaps. The audit rejects farm values containing prices, processing instructions, producer collectives or metadata fragments before an export replaces site data.
+
+## Live unknown-farm sample review
+
+A fixed-seed random sample of 24 unknown-farm product URLs was checked against live pages, with four separate diagnostic cases. Of the random sample, 19 pages did not name a growing farm (including three producer-group lots), two had extraction misses, one explicitly labeled a cooperative as Farm but was excluded by current farm-only normalization, one was a cleaning product, and one was a soft 404. Linked PDFs and image-only disclosures were not checked. The small sample does not establish population proportions. Local page-level evidence and findings are in `reports/farm-live-sample/review.md` and `review.json`.
+
+The parser now recognizes `td` metadata labels and bounded adjacent farm labels in flattened descriptions, recovering Free Space's El Vergel. A prose estate name is accepted only when the product title independently identifies it, recovering Wonderstate's Kamavindi Estate without confusing a seed-donor farm with the producing estate. Explicit Farm-clearing overrides remain authoritative. The website keeps Farm optional under Show additional data while coverage is sparse; country, varietal and process remain the initial missing-data requirements.

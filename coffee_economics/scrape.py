@@ -5,11 +5,13 @@ from coffee_economics.paths import CONFIG, ROOT
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
+from functools import lru_cache
 import json
 from pathlib import Path
 import re
 import time
 import unicodedata
+from fractions import Fraction
 from urllib.parse import urlparse, urljoin, unquote
 
 from bs4 import BeautifulSoup
@@ -24,9 +26,9 @@ USER_AGENT = "CoffeeEconomics/2.0 (personal coffee availability comparison)"
 COLUMNS = ["Roaster", "State", "Country", "Roaster city", "Bean Name", "Product type", "Product ID", "Variant ID", "Variant", "Price ($)",
            "Currency", "Weight (g)", "Weight source", "Price/Gram", "Available", "URL",
            "Description_Snippet", "Description", "Tags", "Listing status", *METADATA_COLUMNS, *DATE_COLUMNS]
-WEIGHT_RE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?|\.\d+)\s*-?\s*(kilograms?|kilos?|kg|grams?|gms?|grs?|g|ounces?|oz|pounds?|lbs?)\b", re.I)
+WEIGHT_RE = re.compile(r"(?<![\w./])(\d+\s+\d+/\d+|\d+/\d+|\d+\s*[¼½¾]|[¼½¾]|\d+(?:\.\d+)?|\.\d+)\s*-?\s*(kilograms?|kilos?|kg|grams?|gms?|grs?|g|ounces?|oz|pounds?|lbs?)\b", re.I)
 EXCLUDE = re.compile(
-    r"\b(subscription|instant|teas?|matcha|cascara|chocolate|cocoa|soda|milk|"
+    r"\b(subscription|coffee\s+club|give\s+(?:(?:a|one)\s+year|\d+\s+months?)|instant|teas?|matcha|cascara|chocolate|cocoa|soda|milk|"
     r"candles?|merch(?:andise)?|apparel|(?:t[ -]?|sweat)?shirts?|long sleeves?|handbooks?|unroasted|containers?|greeting cards?|hoodies?|hats?|caps?|mugs?|cups?|"
     r"brewers?|grinders?|kettles?|filters?|drippers?|accessor(?:y|ies)|equipment|"
     r"stickers?|posters?|totes?|spoons?|gift(?:\s*(?:cards?|sets?))?|bundles?|samplers?|samples?\s+sets?|"
@@ -68,7 +70,14 @@ def parse_weight(text):
     match = WEIGHT_RE.search(str(text))
     if not match:
         return 0.0
-    amount, unit = float(match[1]), match[2].lower()
+    value, unit = match[1].strip(), match[2].lower()
+    try:
+        if value[-1] in '¼½¾':
+            amount = float(value[:-1].strip() or 0) + {'¼': .25, '½': .5, '¾': .75}[value[-1]]
+        else:
+            amount = sum(float(Fraction(part)) for part in value.split())
+    except (ValueError, ZeroDivisionError):
+        return 0.0
     multiplier = 1000 if unit.startswith("k") else 28.349523125 if unit.startswith(("oz", "ounce")) else 453.59237 if unit.startswith(("lb", "pound")) else 1
     return amount * multiplier
 
@@ -83,36 +92,100 @@ def variant_weight(product, variant):
     if any(parse_weight(other.get('title', '')) for other in product.get('variants', [])):
         # A generic description cannot assign another size's weight to this option.
         return 0.0, 'unknown'
-    soup = BeautifulSoup(product.get('body_html') or '', 'html.parser')
-    text = soup.get_text(' ', strip=True)
-    # Only explicit package labels, never arbitrary masses in the farm narrative.
-    labeled = re.search(r'\b(?:net\s*(?:weight|wt)|bag\s*(?:size|weight)|all (?:bags|tubes) (?:are|contain))\s*[:=-]?\s*(' + WEIGHT_RE.pattern + ')', text, re.I)
-    if labeled:
-        weight = parse_weight(labeled[1])
-        if weight:
-            return weight, 'description net weight'
-    standalone = {round(parse_weight(el.get_text(' ', strip=True)), 6)
-                  for el in soup.find_all(['p', 'li', 'h3', 'h4'])
-                  if WEIGHT_RE.fullmatch(el.get_text(' ', strip=True).strip(' .'))
-                  and not re.search(r'\bshipping\b', el.parent.get_text(' ', strip=True)[:200], re.I)}
-    if len(standalone) == 1:
-        return standalone.pop(), 'description size label'
-    packages = {round(parse_weight(match[0]), 6) for match in re.finditer(
-        WEIGHT_RE.pattern + r'\s*(?:bags?|tins?|tubes?)\b', text, re.I)}
-    if len(packages) == 1:
-        return packages.pop(), 'description package size'
-    first = soup.find(['p', 'h1', 'h2', 'h3'])
-    opening = first.get_text(' ', strip=True) if first else text[:120]
-    title = product.get('title', '').strip()
-    if title and opening.casefold().startswith(title.casefold()):
-        suffix = opening[len(title):].strip(' -–:|')
-        if WEIGHT_RE.match(suffix):
-            return parse_weight(suffix), 'description product heading'
+    weight, source = description_weight(product.get('body_html') or '', product.get('title', ''))
+    if weight:
+        return weight, source
     try:
         weight = float(variant.get("grams") or 0)
         return (weight, "Shopify grams") if weight > 0 else (0.0, "unknown")
     except (ValueError, TypeError):
         return 0.0, "unknown"
+
+
+def package_weight(value):
+    """Read one declared size, preferring an equivalent explicit metric amount."""
+    first = WEIGHT_RE.match(value.strip())
+    if not first:
+        return 0.0
+    weight = parse_weight(first[0])
+    equivalent = re.match(r'\s*(?:\(\s*|/\s*|=\s*)(' + WEIGHT_RE.pattern + r')', value.strip()[first.end():])
+    if not equivalent:
+        return weight
+    second = WEIGHT_RE.fullmatch(equivalent[1])
+    other = parse_weight(second[0])
+    if not weight or abs(weight - other) / weight > 0.05:
+        return 0.0  # Multiple sizes or contradictory units, not one net weight.
+    return other if second[2].lower().startswith(('g', 'k')) else weight
+
+
+@lru_cache(maxsize=2048)
+def description_weight(html, title=''):
+    soup = BeautifulSoup(html, 'html.parser')
+    text = soup.get_text(' ', strip=True)
+    if re.search(r'\b(?:one|1)\s+real\s+(?:16\s*oz\.?\s+)?(?:pound|lb)\b', text, re.I):
+        return 453.592, 'description net weight'
+    labels = list(re.finditer(r'\b(?:net\s*(?:weight|wt\.?)|(?:bag|package|pack)\s*(?:size|weight)|all (?:bags|tins|tubes) (?:are|contain))\s*[:=-]?\s*(?=\d|\.\d)', text, re.I))
+    if labels:
+        sizes = {round(package_weight(text[label.end():]), 3) for label in labels
+                 if not re.search(r'\bshipping\s*$', text[max(0,label.start()-20):label.start()], re.I)}
+        if len(sizes) == 1 and 0 not in sizes:
+            return sizes.pop(), 'description net weight'
+        return 0.0, 'ambiguous package size'
+    standalone = {round(parse_weight(el.get_text(' ', strip=True)), 6)
+                  for el in soup.find_all(['p', 'li', 'h3', 'h4'])
+                  if WEIGHT_RE.fullmatch(el.get_text(' ', strip=True).strip(' .'))
+                  and not re.search(r'\b(?:shipping|recipe|brew guide|dose|water)\b', el.parent.get_text(' ', strip=True)[:200], re.I)}
+    # A complete, short package declaration is usable; a sentence about buying
+    # green coffee in 60kg sacks or other available sizes is not the retail SKU.
+    blocks = [el.get_text(' ', strip=True) for el in soup.find_all(['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'])
+              if not re.search(r'\b(?:shipping|recipe|brew guide|dose|water)\b', el.parent.get_text(' ', strip=True)[:200], re.I)]
+    if not blocks:
+        blocks = [text]
+    packages = {round(parse_weight(block), 6) for block in blocks if re.fullmatch(
+        WEIGHT_RE.pattern + r'\s*(?:bags?|tins?|tubes?)\.?', block, re.I)}
+    sizes = standalone | packages
+    if len(sizes) == 1:
+        return sizes.pop(), 'description size label' if standalone else 'description package label'
+    if len(sizes) > 1:
+        return 0.0, 'ambiguous package size'
+    first = soup.find(['p', 'h1', 'h2', 'h3'])
+    opening = first.get_text(' ', strip=True) if first else text[:120]
+    title = title.strip()
+    if title and opening.casefold().startswith(title.casefold()):
+        suffix = opening[len(title):].strip(' -–:|')
+        if WEIGHT_RE.match(suffix):
+            return parse_weight(suffix), 'description product heading'
+    return 0.0, 'unknown'
+
+
+def variant_labels_by_url(raw):
+    labels = {}
+    if 'Variant' in raw and 'URL' in raw:
+        for url, label in zip(raw['URL'].fillna(''), raw['Variant'].fillna('')):
+            labels.setdefault(url, set()).add(str(label))
+    return labels
+
+
+def resolved_weight(row, variant_labels=()):
+    """Revalidate retained description-derived sizes without changing observations."""
+    source = str(row.get('Weight source', '') or '')
+    original = row.get('Weight (g)', 0)
+    labeled = parse_weight(row.get('Variant', ''))
+    if labeled:
+        return round(labeled, 3), 'variant label'
+    if source == 'product title' and parse_weight(row.get('Bean Name', '')):
+        return round(parse_weight(row['Bean Name']), 3), source
+    if source in {'', 'unknown', 'Shopify grams'} or 'description' in source:
+        product = {'title': str(row.get('Bean Name', '') or ''),
+                   'body_html': str(row.get('Description', '') or ''),
+                   'variants': [{'title': label} for label in variant_labels]}
+        weight, evidence = variant_weight(product, {'title': str(row.get('Variant', '') or '')})
+        if weight:
+            return round(weight, 3), evidence
+        if (source.endswith('description package size') or
+                description_weight(product['body_html'], product['title'])[1] == 'ambiguous package size'):
+            return 0.0, 'unknown'  # The old broad narrative match is not evidence.
+    return original, source
 
 
 def is_coffee(product, trusted_collection=False):
@@ -125,15 +198,23 @@ def is_coffee(product, trusted_collection=False):
         tags = tags.split(",")
     excluded_tags = {"wholesale", "bundles", "bundle", "classes", "events", "ceramics", "merch", "subscriptions", "subscription", 'archive', 'archived', 'coffee-archive'}
     normalized_tags = {str(tag).strip().lower() for tag in tags}
+    if any(re.sub(r'[^a-z0-9]', '', tag) in {'quoteonly', 'offlineonly', 'requestquote'} for tag in normalized_tags):
+        return False
+    if re.search(r'\b(?:green[ _-]+coffee|unroasted)\b', f'{title} {kind} {" ".join(tags)}', re.I):
+        return False
     if normalized_tags & excluded_tags or any(tag.startswith(("wholesale-only", "dropship")) for tag in normalized_tags):
         return False
     if re.search(r'archiv',str(product.get('template_suffix','')),re.I):
+        return False
+    if re.search(r'\b(?:e2e[ -]+test|(?:espresso[ -]+)?cleaning[ -]+tablets?|cappuccino[ -]+mix|oatmilk|oat[ -]+milk|granulated[ -]+sugar|coffee[ -]+creamer|(?:caramel|chocolate)[ -]+sauce)\b', title, re.I):
         return False
     if EXCLUDE.search(title) or EXCLUDE.search(kind) or EXCLUDE_TYPE.search(kind) or MULTIPACK.search(title):
         return False
     if re.search(r'\bcacao\b',title,re.I) and not re.search(r'\bcoffees?\b',kind,re.I):
         return False
     text = BeautifulSoup(product.get("body_html") or "", "html.parser").get_text(" ", strip=True)
+    if re.search(r'\b(?:mineral concentrates?|water mineral drops?)\b', text[:400], re.I):
+        return False
     if re.search(r'\b(?:Camellia (?:sinensis|taliensis)|Yunnan large leaf)\b', text, re.I):
         return False
     if re.search(r'\b(?:local shops? use only|this (?:class|course|workshop)|in this (?:class|course|workshop))\b', title + ' ' + text, re.I):
@@ -274,8 +355,8 @@ def fetch_roaster(roaster, session, delay=0.5, details=True):
         if not products:
             if page == 1:
                 raise ValueError("Empty catalog; check the configured collection URL")
-            if details:
-                enrich_pages(rows, session, delay)
+            if details or roaster.get('public_variant_selector'):
+                enrich_pages(rows, session, delay, roaster)
             return rows
         ids = {str(p["id"]) for p in products}
         if ids & seen:
@@ -292,8 +373,8 @@ def fetch_roaster(roaster, session, delay=0.5, details=True):
             rows.extend(offers)
         time.sleep(delay)
         if len(products) < 250:
-            if details:
-                enrich_pages(rows, session, delay)
+            if details or roaster.get('public_variant_selector'):
+                enrich_pages(rows, session, delay, roaster)
             return rows
     raise ValueError("Catalog exceeded 100 pages")
 
@@ -344,9 +425,10 @@ def page_listing_status(soup, requested_url, final_url=None):
     return ''
 
 
-def enrich_pages(rows, session, delay):
-    """Fetch each in-stock product once. Detail failures do not invalidate its catalog."""
+def enrich_pages(rows, session, delay, roaster=None):
+    """Fetch stocked products; configured purchase-form verification is mandatory."""
     by_url = {}
+    public_selector = (roaster or {}).get('public_variant_selector')
     for row in rows:
         by_url.setdefault(row["URL"], []).append(row)
     for url, offers in by_url.items():
@@ -356,6 +438,15 @@ def enrich_pages(rows, session, delay):
             response = session.get(url, timeout=20)
             response.raise_for_status()
             soup = BeautifulSoup(response.text, "html.parser")
+            if public_selector:
+                public_ids = {option.get('value') for option in soup.select(public_selector) if option.get('value')}
+                if not public_ids:
+                    raise ValueError('Public purchase variants could not be verified')
+                for row in offers:
+                    listed = row['Variant ID'] in public_ids
+                    row['Listing status'] = 'Public purchase option' if listed else 'Not in public purchase form'
+                    if not listed:
+                        row['Available'] = False
             # Avoid recommendations, cart contents, and site navigation contaminating metadata.
             main = soup.find("main")
             content = main or soup
@@ -393,6 +484,8 @@ def enrich_pages(rows, session, delay):
                 row["Page Checked At"] = checked_at
                 row["Page status"] = "Checked"
         except FetchBudgetExceeded:
+            if public_selector:
+                raise ValueError('Request budget exhausted before required public purchase checks completed')
             # Catalog prices/stock are complete. Only optional page enrichment stops.
             for remaining_offers in by_url.values():
                 for row in remaining_offers:
@@ -400,6 +493,8 @@ def enrich_pages(rows, session, delay):
                         row['Page status'] = 'Not checked: roaster fetch budget exhausted'
             return
         except (requests.RequestException, ValueError) as error:
+            if public_selector:
+                raise ValueError(f'Required public purchase check failed for {url}: {error}') from error
             for row in offers:
                 row["Page status"] = f"Failed: {error}"
                 response = getattr(error,'response',None)

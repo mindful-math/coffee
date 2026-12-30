@@ -40,6 +40,8 @@ def probe(url, registry, name=None, details=True):
         raise ValueError("Use the storefront or shop collection URL, not a single product")
     url = urlunsplit((parts.scheme, parts.netloc, parts.path.rstrip("/"), "", ""))
     existing = next((r for r in registry if host(url) in website_domains(r)), None)
+    if existing and existing.get('enabled') is False and existing.get('excluded_reason'):
+        raise ValueError(existing['excluded_reason'])
     with make_session() as session:
         roaster = dict(existing) if existing else discover(url, session, name)
         if not existing and any(r["name"] == roaster["name"] for r in registry):

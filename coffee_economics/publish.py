@@ -15,7 +15,7 @@ from xml.etree import ElementTree as ET
 import pandas as pd
 
 from coffee_economics.coffee_metadata import clean_field, extract_metadata, process_group, known_varieties, disclosed_harvest
-from coffee_economics.scrape import MULTIPACK, EXCLUDE_VARIANT, is_coffee, parse_weight
+from coffee_economics.scrape import MULTIPACK, EXCLUDE_VARIANT, is_coffee, parse_weight, resolved_weight, variant_labels_by_url
 from coffee_economics.normalization import places, process as normalize_process, varieties, roast_level, roaster_place, blend_status, multiple_varieties
 from coffee_economics.coverage_report import coverage_records, merge_coverage
 from coffee_economics.roaster_rules import corrected_metadata, variety_conflict, extracted_metadata, active_override
@@ -71,11 +71,36 @@ def deduplicate(records):
     return sorted(newest.values(), key=lambda row: (row["roaster"].casefold(), row["coffee"].casefold(), row["bag_quantity_g"] or 0, row["bag_price"] or 0))
 
 
+def repair_history_weights(history, observations):
+    """Correct derived sizes for the exact dated bag/price, never another variant."""
+    def identity(row):
+        return (row.get('roaster'), row.get('coffee_url'), timestamp(row.get('date_fetched')),
+                row.get('bag_label', ''), number(row.get('bag_price')), row.get('currency'))
+    checked = {identity(row): row for row in observations}
+    fields = ['bag_quantity_g', 'price_per_250g', 'price_per_250g_usd', 'weight_source', 'shipping_weight_g']
+    for row in history:
+        correction = checked.get(identity(row))
+        if correction:
+            row.update({field: correction.get(field) for field in fields})
+        elif str(row.get('weight_source', '')).endswith('description package size'):
+            # The broad historical "X kg bags" match cannot establish a retail
+            # size without its original description. Keep price/date, withhold ratio.
+            row.update(bag_quantity_g=None, price_per_250g=None, price_per_250g_usd=None,
+                       weight_source='unknown: historical package size needs revalidation')
+    return history
+
+
 def table_records(raw, roasters):
     registry = {r["name"]: r for r in roasters}
     raw = rename_inventory(raw, name_aliases(roasters))
+    variant_labels = variant_labels_by_url(raw)
     records = []
     for row in raw.fillna("").to_dict("records"):
+        settings = registry.get(row.get('Roaster'), {})
+        if settings.get('enabled') is False:
+            continue
+        if settings.get('public_variant_selector') and row.get('Listing status') != 'Public purchase option':
+            continue
         if str(row.get("Available", "")).lower() not in {"true", "1", "1.0", "yes"}:
             continue
         if registry.get(row.get('Roaster'),{}).get('current_product_selector') and row.get('Listing status') != 'Current collection':
@@ -97,7 +122,9 @@ def table_records(raw, roasters):
         declared_varietals = varieties(row.get('Variety', ''))
         correction = active_override(row, registry.get(row.get('Roaster'), {}))
         row = corrected_metadata(row, registry.get(row.get('Roaster'), {}))
-        price, weight = number(row.get("Price ($)")), number(row.get("Weight (g)"))
+        resolved, weight_source = resolved_weight(row, variant_labels.get(row.get('URL'), ()))
+        row['Weight source'] = weight_source
+        price, weight = number(row.get("Price ($)")), number(resolved)
         labeled_weight = parse_weight(row.get('Variant', '')) or parse_weight(row.get('Bean Name', ''))
         if labeled_weight and row.get('Weight source') in {'unknown', 'Shopify grams', ''}:
             weight = round(labeled_weight, 3)
@@ -332,6 +359,14 @@ def publish(raw, statuses, previous, roasters, source, output, site_dir=DEFAULT_
             snapshots.extend(table_records(frame[frame['Roaster'].isin(successful)], roasters))
         if snapshots:
             history = snapshots
+    # Public-form-only stores cannot retain private feed-only variants in exports.
+    scoped_labels = {}
+    for row in records:
+        if registry.get(row['roaster'], {}).get('public_variant_selector'):
+            scoped_labels.setdefault(row['roaster'], set()).add((row['coffee_url'], row.get('bag_label', '')))
+    history = [row for row in history if not registry.get(row.get('roaster'), {}).get('public_variant_selector')
+               or (row.get('coffee_url'), row.get('bag_label', '')) in scoped_labels.get(row.get('roaster'), set())]
+    history = repair_history_weights(history, previous_records + records)
     for row in history:
         city, region, country = roaster_place(row.get('roaster_city',''),row.get('roaster_region',''),row.get('roaster_country',''))
         if not country and row.get('roaster') in registry:

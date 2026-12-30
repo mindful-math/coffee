@@ -14,7 +14,7 @@ import unicodedata
 
 import pandas as pd
 
-from coffee_economics.scrape import collect, load_roasters, save_snapshot
+from coffee_economics.scrape import collect, load_roasters, save_snapshot, resolved_weight, variant_labels_by_url
 from coffee_economics.roaster_identity import name_aliases, rename_inventory, rename_statuses
 from coffee_economics.coffee_metadata import (DATE_COLUMNS, METADATA_COLUMNS, extract_metadata,
                              process_group, variety_key)
@@ -56,7 +56,11 @@ def prepare_inventory(raw, max_age_days=7, now=None):
         if column not in df:
             df[column] = ""
         df[column] = df[column].fillna("").astype(str)
+    variant_labels = variant_labels_by_url(df)
     for index, row in df.iterrows():
+        weight, source = resolved_weight(row, variant_labels.get(row['URL'], ()))
+        df.at[index, 'Weight (g)'] = float('nan') if source == 'Shopify grams' else weight
+        df.at[index, 'Weight source'] = source
         if not row["Coffee type"]:
             metadata = extract_metadata(title=row["Bean Name"], tags=row["Tags"], description=row["Description"])
             for key, value in metadata.items():

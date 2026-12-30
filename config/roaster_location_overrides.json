@@ -29,5 +29,13 @@
     "country": "US",
     "postal_code": "14850",
     "location_source": "https://coffeebeaned.com/coffee-roaster-list/us-ny/?crd_pp=100&crd_page=1"
+  },
+  "pangeacoffeeroasters.com": {
+    "city": "Grand Junction",
+    "state": "Colorado",
+    "country": "US",
+    "postal_code": "81501",
+    "location_source": "https://www.pangeacoffeeroasters.com/shop?format=json",
+    "note": "Published address is Grand Junction, CO 81501; the storefront map still points near Golden. Use verified city coordinates."
   }
 }

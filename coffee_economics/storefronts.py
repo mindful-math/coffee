@@ -70,6 +70,13 @@ def discover(url, session, name=None):
                 if len(address) >= 2:
                     result.update(city=address[0].strip(), state=address[1].strip(),
                                   country=location.get('addressCountry', ''))
+                    postal = re.search(r'\b\d{5}(?:-\d{4})?$', result['state'])
+                    if postal:
+                        result['postal_code'] = postal[0]
+                        result['state'] = result['state'][:postal.start()].strip(' ,')
+                    from coffee_economics.normalization import roaster_place
+                    result['city'], result['state'], result['country'] = roaster_place(
+                        result['city'], result['state'], result['country'])
                 if result.get('country') and not re.fullmatch(r'[A-Za-z]{2}',str(result['country'])):
                     if re.fullmatch(r'\d{5}(?:-\d{4})?',str(result['country'])):
                         result['postal_code'] = str(result['country'])

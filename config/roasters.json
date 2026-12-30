@@ -5343,7 +5343,10 @@
     ],
     "directory_names": [
       "Copan Trade LLC"
-    ]
+    ],
+    "enabled": false,
+    "excluded_reason": "Green-coffee importer; outside roasted retail coffee comparison",
+    "scope_source": "https://copantrade.com/products/espresso-blend"
   },
   {
     "name": "Copper Canyon Roasters",
@@ -12185,7 +12188,14 @@
     ],
     "directory_names": [
       "Old Bisbee Roasters"
-    ]
+    ],
+    "public_variant_selector": "form[action=\"/cart/add\"] select[name=\"id\"] option[value]",
+    "purchase_scope_source": "https://oldbisbeeroasters.com/products/bali-blue-krishna",
+    "latitude": 31.44815,
+    "longitude": -109.92841,
+    "location_accuracy": "city",
+    "geocoding_source": "https://geocoding-api.open-meteo.com/v1/search",
+    "location_checked_at": "2026-12-30T02:44:54.209679+00:00"
   },
   {
     "name": "Old City Coffee",
@@ -12554,12 +12564,9 @@
     "name": "Pangea Coffee Roasters",
     "url": "https://www.pangeacoffeeroasters.com/shop",
     "type": "squarespace",
-    "latitude": 39.7541844,
-    "longitude": -105.22318569999999,
-    "location_accuracy": "storefront map",
     "location_source": "https://www.pangeacoffeeroasters.com/shop?format=json",
     "city": "Grand Junction",
-    "state": "CO 81501",
+    "state": "Colorado",
     "country": "US",
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-co/?crd_pp=100&crd_page=1",
     "directory_states": [
@@ -12567,7 +12574,21 @@
     ],
     "directory_names": [
       "Pangea Coffee Roasters"
-    ]
+    ],
+    "postal_code": "81501",
+    "location_override": {
+      "city": "Grand Junction",
+      "state": "Colorado",
+      "country": "US",
+      "postal_code": "81501",
+      "location_source": "https://www.pangeacoffeeroasters.com/shop?format=json",
+      "note": "Published address is Grand Junction, CO 81501; the storefront map still points near Golden. Use verified city coordinates."
+    },
+    "latitude": 39.06387,
+    "longitude": -108.55065,
+    "location_accuracy": "city",
+    "geocoding_source": "https://geocoding-api.open-meteo.com/v1/search",
+    "location_checked_at": "2026-12-30T02:45:01.089685+00:00"
   },
   {
     "name": "Pannikin Coffee & Tea",
@@ -14284,7 +14305,10 @@
     ],
     "directory_names": [
       "Royal Coffee"
-    ]
+    ],
+    "enabled": false,
+    "excluded_reason": "Green-coffee importer; outside roasted retail coffee comparison",
+    "scope_source": "https://royalcoffee.com/products/42836"
   },
   {
     "name": "Rusty's Hawaiian LLC",
@@ -17564,7 +17588,12 @@
     "country": "US",
     "location_source": "https://www.kafiex.com/meta.json",
     "discovered_from": "https://roastmag.squarespace.com/roasteroftheyear",
-    "award_list_source": "https://roastmag.squarespace.com/roasteroftheyear"
+    "award_list_source": "https://roastmag.squarespace.com/roasteroftheyear",
+    "latitude": 45.63873,
+    "longitude": -122.66149,
+    "location_accuracy": "city",
+    "geocoding_source": "https://geocoding-api.open-meteo.com/v1/search",
+    "location_checked_at": "2026-12-30T02:23:03.421023+00:00"
   },
   {
     "name": "Dear Green",

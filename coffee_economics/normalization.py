@@ -4,7 +4,7 @@ import re
 import unicodedata
 from functools import lru_cache
 
-from coffee_economics.coffee_metadata import clean_field, extract_metadata
+from coffee_economics.coffee_metadata import clean_field, extract_metadata, named_farm
 
 
 def key(value):
@@ -311,6 +311,7 @@ def roaster_place(city, region, country):
          'West Virginia','Wisconsin','Wyoming']))
     region = str(region).strip()
     if country == 'US':
+        region = re.sub(r'[,\s]+\d{5}(?:-\d{4})?$', '', region).strip()
         region = states.get(region.upper(), region)
     if not re.fullmatch(r'[A-Z]{2}',country) or country in {'XX','ZZ'}:
         country = ''
@@ -358,9 +359,42 @@ def places(row, *, cleared_fields=()):
         disclosed_city, disclosed_farm = description_places(str(row.get('Description', '') or ''))
         city = city or (disclosed_city if 'City' not in cleared_fields else '')
         farm = farm or (disclosed_farm if 'Farm' not in cleared_fields else '')
+    farm_evidence = ''
+    if not farm and 'Farm' not in cleared_fields:
+        candidates = [(field, row.get(field, '')) for field in ['Origin', 'Region', 'Producer']]
+        title = str(row.get('Bean Name', ''))
+        if re.search(r'\b(?:Finca|Fazenda|Hacienda)\s+', title, re.I):
+            # A bounded description name avoids appending lot/process names from
+            # the product title. Require its meaningful words to occur in that title.
+            disclosed = named_farm(row.get('Description', ''))
+            words = set(key(disclosed).split()) - {'finca','fazenda','hacienda','el','la','los','las','de','del','do','dos','da','das'}
+            if words and words <= set(key(title).split()):
+                candidates.append(('Description', disclosed))
+        candidates.append(('Bean Name', title))
+        for field, value in candidates:
+            explicit = named_farm(value)
+            if explicit:
+                farm, farm_evidence = explicit, f'Farm explicitly named in {field}: {explicit}'
+                break
+    if not farm and 'Farm' not in cleared_fields:
+        # A suffix estate name in prose is usable only when the product title
+        # independently identifies that estate. Seed donors and nearby estates
+        # mentioned in the story must not become this coffee's origin.
+        title_words = set(re.findall(r'\w+', key(row.get('Bean Name', ''))))
+        for match in re.finditer(r"\b([A-Z][\w’'-]*(?:\s+[A-Z][\w’'-]*){0,4})\s+Estate\b", str(row.get('Description', ''))):
+            estate = re.split(r"[’']s\s+", match[1])[-1]
+            words = set(re.findall(r'\w+', key(estate)))
+            if words and words <= title_words and not words & {'our','this','the','their','his','her'}:
+                farm = clean_field('Farm', estate + ' Estate')
+                if farm:
+                    farm_evidence = f'Farm explicitly named in Description and product title: {farm}'
+                    break
     result = place_fields(origin, region, city, farm, str(row.get('Bean Name', '')), 'City' in cleared_fields)
     # Cached values must not become shared mutable lists between exported rows.
-    return {field: list(value) if isinstance(value, list) else value for field, value in result.items()}
+    result = {field: list(value) if isinstance(value, list) else value for field, value in result.items()}
+    if farm_evidence:
+        result['location_source'] += ' · ' + farm_evidence
+    return result
 
 
 @lru_cache(maxsize=8192)
@@ -393,6 +427,8 @@ def place_fields(origin, region, city, farm, title, cleared_city):
         region = re.sub(r'\bcolumbia\b', 'Colombia', origin, flags=re.I)
         for country in countries:
             region = re.sub(r'\b' + re.escape(country) + r'\b', '', region, flags=re.I)
+        if farm:
+            region = re.sub(r'^' + re.escape(farm) + r'\s*[,;:-]?\s*', '', region, flags=re.I)
         region = re.sub(r'\b\d+%|[&/]', '', region).strip(' ,;:-')
     # Administrative levels are not guessed from unlabeled origin strings.
     def place(value):

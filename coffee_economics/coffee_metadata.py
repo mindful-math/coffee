@@ -69,6 +69,12 @@ def clean_field(field, value):
         value = re.split(r'\s+(?:is|was|has|covers|spans|located|situated|nestled)\b', value, maxsplit=1, flags=re.I)[0]
         value = re.split(r'\s+The\s+.+?\s+Family\b', value, maxsplit=1, flags=re.I)[0]
         value = re.sub(r'[,;/&]\s*(?:mixed|various|unknown)\s*$', '', value, flags=re.I)
+        if (re.search(r'[$€£]|\b(?:regular price|sale price|add to cart|quantity|coffee heritage|coffee business|fresh chicken|food supplies|shelters|varietals?|variet(?:y|ies)|elevation|altitude|aroma|flavou?r|acidity|to[ -]cup|sanctuary|dedicated|preserving|smallholder|cooperative|farmers|washing station|wet mill|coffee company|process(?:ing)?|processes cherries|brings in|co[ -]?op|coop|collective|group|growers|cup|direct trade|not specified)\b', value, re.I)
+                or len(value) > 100 or re.search(r'\b\d+(?:\.\d+)?\s*(?:lbs?|oz|kg|grams?)\b',value,re.I)
+                or re.fullmatch(r'(?:natural|washed|honey|anaerobic|wet hulled)',value,re.I)):
+            return ''
+        if re.match(r'^Producer\s*:', value, re.I):
+            return ''
         if re.match(r'^(?:mixed|various|multiple|smallholders?|blend|pronounced)\b', value, re.I):
             return ''
         if re.search(r'\b(?:owns|operates|lives|sits|lies|pronounced|growing in|coffee growing|coffee producer)\b', value, re.I):
@@ -78,6 +84,38 @@ def clean_field(field, value):
     if field == 'Harvest':
         return disclosed_harvest(value)
     return clean(value)
+
+
+def named_farm(value):
+    """Recover an explicitly named farm, not an unlabelled place or a person."""
+    match = re.search(r'\b(Finca|Fazenda|Hacienda)\s+(.+)', str(value), re.I)
+    if not match or len(re.findall(r'\b(?:Finca|Fazenda|Hacienda)\s+', str(value), re.I)) > 1:
+        return ''  # Several farms require a bounded declaration, not a guessed first one.
+    tail = re.split(r'[,;:|()/]|[–—]|\s+-\s*|[.!?](?:\s|$)', match[2], maxsplit=1)[0]
+    stops = {'origin','region','country','producer','elevation','altitude','variety','varietal','varieties',
+             'gesha','geisha','bourbon','caturra','catuai','pacamara','sidra','typica','washed','natural',
+             'honey','anaerobic','process','coffee','roast','roasted','whole','filter','espresso','in','is',
+             'was','has','from','with','and','by','for','this','a','the','when','where','sits',
+             'pink','red','yellow','cold','lychee','peach','dual','fermentation','thermal','shock',
+             'pulped','macerated','argon','lot','microlot','micro-lot','blend','bag','organic',
+             'shb','shg','ep','ss','fc','reserve','light','medium','dark','garnica','parainema'}
+    stops.update(word.casefold() for variety in VARIETIES for word in variety.split())
+    articles = {'el','la','los','las','de','del','do','dos','da','das'}
+    words = []
+    for word in tail.split():
+        token = word.strip('.–—-"“”')
+        if not token or token.casefold() in stops or re.search(r'\d',token):
+            break
+        if not token[0].isupper() and token.casefold() not in articles:
+            break
+        words.append(token)
+        if len(words) > 6:
+            return ''
+    while words and words[-1].casefold() in articles | {'y'}:
+        words.pop()
+    if not words or all(word.casefold() in articles for word in words):
+        return ''
+    return clean_field('Farm', match[1].title() + ' ' + ' '.join(words))
 
 
 def known_varieties(value):
@@ -175,7 +213,7 @@ def extract_metadata(html="", title="", tags="", description=""):
             evidence.extend(f'{field} from technical label: {value}' for field, value in combined.items() if value)
             break
     technical_labels = []
-    for element in soup.find_all(['label','dt','th','strong','b','h2','h3','h4','p','span','div']):
+    for element in soup.find_all(['label','dt','th','td','strong','b','h2','h3','h4','p','span','div']):
         label_text = clean(element.get_text(' ',strip=True))
         if 0 < len(label_text) <= 45 and any(re.fullmatch(aliases,label_text,re.I) for aliases in FIELDS.values()):
             technical_labels.append((element,label_text))
@@ -188,7 +226,7 @@ def extract_metadata(html="", title="", tags="", description=""):
             if not re.fullmatch(aliases, label_text, re.I):
                 continue
             candidates = []
-            if label.name in ['dt','th']:
+            if label.name in ['dt','th','td']:
                 sibling = label.find_next_sibling('dd' if label.name == 'dt' else 'td')
                 if sibling:
                     candidates.append(sibling.get_text(' ', strip=True))
@@ -230,6 +268,10 @@ def extract_metadata(html="", title="", tags="", description=""):
                 # "He acquired five more farms: ..." is a narrative, not a
                 # declaration that this particular coffee comes from each one.
                 match = None
+            if not match and field == 'Farm':
+                # Retained descriptions flatten HTML table cells into adjacent
+                # title-case labels. Bound the value with the next metadata label.
+                match = re.search(r'\bFarm(?: Name)?\s+([^:]{1,100}?)(?=\s+(?:Variet(?:y|al)|Altitude|Elevation|Process(?:ing)?|Region|Origin|Producer)\s*(?::|\s))', block)
             if not match:
                 # Technical detail headings, e.g. SEY's VARIETAL <p>Field Blend</p>.
                 match = re.match(rf"(?:{aliases.upper()})\s+(.+)$", block)

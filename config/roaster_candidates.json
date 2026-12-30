@@ -20550,7 +20550,9 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-tx/?crd_pp=100&crd_page=1",
     "checked_at": "2026-12-16T18:42:06.896513+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "excluded_from_catalogue": true,
+    "excluded_reason": "Green-coffee importer; outside roasted retail coffee comparison"
   },
   {
     "name": "Copper Canyon Roasters",
@@ -65828,7 +65830,9 @@
     "discovered_from": "https://coffeebeaned.com/coffee-roaster-list/us-ca/?crd_pp=100&crd_page=3",
     "checked_at": "2026-12-16T18:25:16.244054+00:00",
     "adapter_status": "Live catalog verified and imported",
-    "country": "US"
+    "country": "US",
+    "excluded_from_catalogue": true,
+    "excluded_reason": "Green-coffee importer; outside roasted retail coffee comparison"
   },
   {
     "name": "Royal Coffee New York",

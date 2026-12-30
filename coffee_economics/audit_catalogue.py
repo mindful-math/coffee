@@ -8,6 +8,7 @@ import csv,json,re
 from pathlib import Path
 from coffee_economics.normalization import varieties,process,roaster_place
 from coffee_economics.catalogue_data import unpack_payload
+from coffee_economics.coffee_metadata import clean_field
 
 
 def audit_issues(offers,countries=()):
@@ -28,6 +29,9 @@ def audit_issues(offers,countries=()):
         value=row.get('process','')
         if value and (process(value)!=value or re.search(r'\b(?:certifi\w*|growing elevations?|appearance|roast\w*|elevations?|altitude|cupping|notes|varietals?|species|crop|grade)\b',value,re.I)):
             add('process',value,'Unusable method or adjacent metadata in process facet')
+        farm=row.get('origin_farm','')
+        if farm and not clean_field('Farm',farm):
+            add('origin_farm',farm,'Unusable farm name or adjacent metadata in farm facet')
         country=row.get('roaster_country','')
         if country and not re.fullmatch(r'[A-Z]{2}',country):
             add('roaster_country',country,'Country must be an ISO country code, never a ZIP')
@@ -52,12 +56,18 @@ def main(argv=None):
     issues=audit_issues(data['offers'],countries)
     facets={field:sorted({v for row in data['offers'] for v in (row.get('varietals',[]) if field=='varietal' else [row.get(field,'')]) if v})
             for field in ['varietal','process','roaster_country','roaster_city']}
-    report={'offers':len(data['offers']),'country_scope':countries,'facet_counts':{k:len(v) for k,v in facets.items()},'issues':issues,'facets':facets}
+    unique={(row.get('roaster'),row.get('coffee_url')):row for row in data['offers']}
+    def completeness(rows):
+        total=len(rows);missing=sum(not row.get('origin_farm') for row in rows)
+        return {'total':total,'known':total-missing,'missing':missing,'missing_percent':round(missing/total*100,2) if total else 0}
+    farm_coverage={'bag_offers':completeness(data['offers']),'unique_coffees':completeness(list(unique.values()))}
+    report={'farm_coverage':farm_coverage,'offers':len(data['offers']),'country_scope':countries,'facet_counts':{k:len(v) for k,v in facets.items()},'issues':issues,'facets':facets}
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     with (args.output/'issues.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=['field','value','reason','offers','example_roaster','example_coffee_url']);writer.writeheader();writer.writerows(issues)
     print(f"{len(data['offers'])} offers; {len(issues)} invalid facet values. Report: {args.output/'audit.json'}")
+    print(f"Farm missing: {farm_coverage['unique_coffees']['missing_percent']}% of unique coffees; {farm_coverage['bag_offers']['missing_percent']}% of bag offers (unfiltered).")
     return bool(issues)
 
 if __name__=='__main__':raise SystemExit(main())
